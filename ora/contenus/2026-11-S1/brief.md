@@ -212,3 +212,9 @@ Trois posts distincts. **Modèles compatibles** (réponse du propriétaire) : au
 - **Post 2 — visuel prêt (2026-11-27)** : `ORA_PRODUIT_CABLE-USBC-LIGHTNING_POST_261127_v03.png` (`cable-lightning-post.html`), photo du fournisseur agrandie ×4 par IA (Real-ESRGAN, `tools/agrandir_ia.py`) puis détourée, sans boîte ni logo ; prix : 750 gourdes (dans le texte), titre « Lightning d’un côté. / USB-C de l’autre. », sous-titre « 1 mètre · iPhone 5 à 14 Pro Max · Compatible, neuf ». Texte : Lightning d’un côté, USB-C de l’autre. Câble 1 mètre. Disponible. / Pour les iPhone à port Lightning, de l’iPhone 5 à l’iPhone 14 Pro Max. Il se branche sur un chargeur USB-C. / Modèle compatible, neuf. 750 gourdes. / Pour commander : WhatsApp +509 4630 2424 · Gérald Bataille.
 - Post 3 : Deux ports, un seul chargeur. 35 W. Disponible. / USB-C jusqu’à 35 W, USB-A jusqu’à 15 W. Prise plate, comme les prises d’ici. / Modèle compatible, neuf. [PRIX] / Pour commander : WhatsApp +509 4630 2424 · Gérald Bataille.
 
+## WhatsApp Business — message d’accueil (2026-11-29)
+
+À coller dans Outils professionnels › Message d’accueil ; `[LIEN DE LA CHAÎNE]` à remplacer.
+- Courte : Bonjour, ici ORA. Votre message est bien reçu, nous vous répondons ici même. / En attendant, nos produits disponibles et nos astuces sont sur la chaîne WhatsApp ORA : [LIEN DE LA CHAÎNE]
+- Avec la promesse de clarté : Bonjour, ici ORA. Votre message est bien reçu, nous vous répondons ici même. / En attendant, nos produits disponibles sont sur la chaîne WhatsApp ORA, avec pour chacun son état et son origine : original ou compatible. / [LIEN DE LA CHAÎNE]
+
