@@ -227,13 +227,13 @@
   #ir-fond { position: absolute; inset: -200px; pointer-events: none; will-change: transform, background; }
   #ir-fond i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--blanc); }
   #intro-r { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
-  #ir-poub { position: absolute; left: 540px; top: 1330px; width: 300px; height: 300px; margin: -150px 0 0 -150px; color: var(--blanc); transform-origin: 50% 80%; will-change: transform; }
+  #ir-poub { position: absolute; left: 540px; top: 1250px; width: 300px; height: 300px; margin: -150px 0 0 -150px; color: var(--blanc); transform-origin: 50% 80%; will-change: transform; }
   #ir-photo { position: absolute; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 40px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.6); will-change: transform; }
   #ir-photo svg { display: block; width: 100%; height: 100%; }
   #ir-onde { position: absolute; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 40px; opacity: 0; }
   #ir-30 { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; opacity: 0; will-change: transform; }
   #ir-30 b { display: block; font-size: 210px; font-weight: 700; color: var(--cuivre); line-height: 1; letter-spacing: -.02em; }
-  #ir-30 span { display: block; font-size: 46px; font-weight: 600; margin-top: 14px; }
+  #ir-30 span { display: none; }   /* les sous-titres disent « pour la récupérer » */
   #ir-retour { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 22px; overflow: hidden; opacity: 0; box-shadow: 0 16px 40px rgba(0,0,0,.6); z-index: 4; }
 </style>
 </head>
@@ -336,40 +336,41 @@ const g1 = albV[1]; g1.id = 'g-1jour'; g1.querySelector('em').textContent = '1 j
 const libV = [...document.querySelectorAll('#p-phototheque .ph-grille .vig')];
 libV[9].id = 'v-retour'; libV[9].insertAdjacentHTML('afterbegin', PHOTO());
 
-// ---------- Scénario (temps de la version muette) ----------
-const I = 3.0, O = I, FIN = 13.6 + O;
-window.ORA_DURATION = FIN + 3.0;
-const CHUTE = 0.85, SORT = 1.4, HAUT = 1.85, SLAM = 1.95, RETOUR = 10.0 + O, FONTE = 12.3 + O;
+// ---------- Scénario : calé sur la voix du propriétaire (prise du 29 nov., +8 %, pauses resserrées) ; temps vidéo = temps voix ----------
+const I = 5.75, FIN = 26.3;
+window.ORA_DURATION = 31.47;
+const ANTI = 0.95, CHUTE = 1.55, TREMBLE = 1.75, SORT = 2.3, HAUT = 2.75, SLAM = 3.96, RECUP = 4.5, RETOUR = 21.2, FONTE = 25.5;
 // Plans de l'ouverture : [début, zoom, x, y à amener au centre, y à l'écran]
-const PLANS = [[0, 1.15, 540, 1000, 1080],     // la photo, en grand
-               [0.95, 1.8, 540, 1290, 1150],   // gros plan sur la corbeille : elle bouge
-               [1.45, 1.0, 540, 1000, 1000],   // plan large : la photo ressort, « 30 jours »
-               [2.5, 1.1, 540, 1060, 1060]];   // léger rapproché jusqu'au téléphone
+const PLANS = [[0, 1.0, 540, 1000, 1000],     // « Une photo » : la photo, en grand
+               [1.6, 1.8, 540, 1250, 1150],    // « par erreur » : gros plan sur la corbeille, elle bouge
+               [2.35, 1.0, 540, 1000, 1000],   // « pas totalement perdue » : la photo ressort
+               [3.4, 1.12, 540, 1060, 1060],   // « Vous avez 30 jours » : rapproché, puis « 30 jours » arrive fort
+               [4.5, 1.0, 540, 1080, 1060]];   // « pour la récupérer »
 document.getElementById('ir-fond').innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
 
 const CFG = {
   textes: [
-    { a: 0, b: 1.45, label: 'iPhone · Photos', titre: 'Effacée|par erreur.', visible: true },
-    { a: 1.0, b: I, titre: 'Pas perdue.', retard: 0 },
-    { a: O + 0.3, b: O + 3.9, label: 'Étape 1', titre: 'Collections ›|Suppr. récemment' },
-    { a: O + 3.9, b: O + 5.7, label: 'Sous chaque photo', titre: 'Les jours|qu’il lui reste.' },
-    { a: O + 5.7, b: O + 9.5, label: 'Étape 2', titre: 'Sélect., la photo,|··· › Récupérer' },
-    { a: O + 9.5, b: O + 11.3, titre: 'Elle revient,|à sa date.', sous: 'Dans Photothèque.' },
-    { a: O + 11.3, b: FIN, label: 'Attention', titre: 'Après 30 jours,|c’est fini.', sous: 'Pareil si l’album a été vidé.', retard: 0.2 },
+    { a: 0, b: 2.0, label: 'iPhone · Photos', titre: 'Effacée|par erreur.', visible: true },
+    { a: 2.0, b: I, titre: 'Pas perdue.' },
+    { a: I + 0.3, b: 12.9, label: 'Étape 1', titre: 'Collections ›|Suppr. récemment' },
+    { a: 12.9, b: 15.1, label: 'Sous chaque photo', titre: 'Les jours|qu’il lui reste.' },
+    { a: 15.1, b: 19.9, label: 'Étape 2', titre: 'Sélect., la photo,|··· › Récupérer' },
+    { a: 19.9, b: 22.9, titre: 'Elle revient,|à sa date.', sous: 'Dans Photothèque.' },
+    { a: 22.9, b: FIN, label: 'Attention', titre: 'Après 30 jours,|c’est fini.', sous: 'Pareil si l’album a été vidé.', retard: 0.2 },
     { a: FIN, b: 99, centre: true, titre: 'La tech, en clair.', sous: 'Envoyez-la à quelqu’un|qui efface trop vite.', retard: 0.5 },
   ],
-  nav: [[0, 'p-accueil', 0], [O + 1.0, 'p-phototheque', 0], [O + 1.45, 'p-collections', 0], [O + 2.7, 'p-verrou', 1], [O + 3.9, 'p-album', 0],
-        [O + 9.6, 'p-phototheque', 0], [O + 11.4, 'p-album', 0]],
-  defil: [[0, 'p-collections', 0], [O + 1.6, 'p-collections', 'sec-autres:330']],
-  taps: [[O + 0.8, '#app-photos'], [O + 1.3, '#tab-col-lib'], [O + 2.45, '#r-supp'], [O + 3.1, '#r-afficher'], [O + 5.9, '#b-select'],
-         [O + 6.5, '#g-photo'], [O + 7.3, '#b-menu'], [O + 8.0, '#b-recup'], [O + 8.7, '#b-conf-r'], [O + 9.4, '#tab-lib-alb']],
-  surbrillance: [[O + 0.5, O + 0.95, '#app-photos', 'hl-ic'], [O + 2.0, O + 2.7, '#r-supp', 'hl-txt'], [O + 2.9, O + 3.2, '#r-afficher', 'hl-txt'],
-                 [O + 4.5, O + 5.7, '#g-photo', 'hl-j'], [O + 5.75, O + 6.0, '#b-select', 'hl-txt'], [O + 7.15, O + 7.4, '#b-menu', 'hl-txt'],
-                 [O + 7.8, O + 8.1, '#b-recup', 'hl-txt'], [O + 8.5, O + 8.8, '#b-conf-r', 'hl-txt'], [O + 11.8, O + 12.35, '#g-1jour', 'hl-j']],
-  camera: [[0, 0.72, '#phone', 1200], [O + 1.0, 0.62, '#phone', 1060], [O + 1.9, 1.0, '#r-supp', 1260], [O + 2.7, 0.72, '#phone', 1200],
-           [O + 4.1, 1.5, '#g-photo', 1450], [O + 5.7, 1.05, '#g-photo', 1330], [O + 9.6, 1.4, '#v-retour', 1380], [O + 11.4, 1.5, '#g-1jour', 1430]],
+  nav: [[0, 'p-accueil', 0], [7.2, 'p-phototheque', 0], [8.45, 'p-collections', 0], [9.85, 'p-verrou', 1], [11.6, 'p-album', 0],
+        [20.8, 'p-phototheque', 0], [22.9, 'p-album', 0]],
+  defil: [[0, 'p-collections', 0], [8.6, 'p-collections', 'sec-autres:330']],
+  taps: [[7.0, '#app-photos'], [8.3, '#tab-col-lib'], [9.6, '#r-supp'], [10.5, '#r-afficher'], [15.9, '#b-select'],
+         [17.0, '#g-photo'], [18.3, '#b-menu'], [19.45, '#b-recup'], [20.0, '#b-conf-r'], [20.6, '#tab-lib-alb']],
+  surbrillance: [[6.6, 7.05, '#app-photos', 'hl-ic'], [9.0, 9.85, '#r-supp', 'hl-txt'], [10.25, 10.55, '#r-afficher', 'hl-txt'],
+                 [13.4, 15.1, '#g-photo', 'hl-j'], [15.5, 15.95, '#b-select', 'hl-txt'], [17.9, 18.35, '#b-menu', 'hl-txt'],
+                 [19.1, 19.5, '#b-recup', 'hl-txt'], [19.8, 20.05, '#b-conf-r', 'hl-txt'], [23.3, 25.5, '#g-1jour', 'hl-j']],
+  camera: [[0, 0.72, '#phone', 1200], [7.2, 0.62, '#phone', 1060], [8.9, 1.0, '#r-supp', 1260], [9.85, 0.72, '#phone', 1200],
+           [12.9, 1.2, '#g-photo', 1320], [15.1, 1.05, '#g-photo', 1330], [20.8, 1.1, '#v-retour', 1220], [22.9, 1.2, '#g-1jour', 1250]],
   fin: FIN,
-  sons: { souffles: [0.95, 1.45, I, O + 3.9, O + 5.7, O + 9.5, O + 11.3, FIN], crans: [CHUTE, HAUT, SLAM, RETOUR, FONTE], impact: FIN + 0.9 },
+  sons: { souffles: [1.6, 2.35, I, 12.9, 15.1, 19.9, 22.9, FIN], crans: [CHUTE, HAUT, SLAM, RETOUR, FONTE], impact: FIN + 0.9 },
   apres: t => {
     const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
     const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
@@ -379,24 +380,24 @@ const CFG = {
 
     // ---- Ouverture (identité de mouvement ORA : sortie expo, 0,15 / 0,3 / 0,55 s, ~6 % de dépassement ; 3 couches) ----
     // 1. La photo : anticipation (elle se tasse et monte), chute accélérée dans la corbeille ; puis elle ressort (dépassement) et se pose en haut
-    const ph = $('#ir-photo'); let px = 540, py = 880, ps = 1, pr = 0, po = 1, sx = 1, sy = 1;
-    if (t < 0.3) { py = 880 - 8 * Math.sin(t * 6); }
-    else if (t < 0.4) { const a = expo((t - 0.3) / 0.1); py = 880 - 24 * a; sx = 1 + 0.04 * a; sy = 1 - 0.06 * a; }
-    else if (t < CHUTE) { const k = inq((t - 0.4) / (CHUTE - 0.4)); py = 856 + (1280 - 856) * k; ps = 1 - 0.74 * k; pr = -18 * k; po = k > 0.85 ? 1 - (k - 0.85) / 0.15 : 1; }
+    const ph = $('#ir-photo'); let px = 540, py = 850, ps = 1, pr = 0, po = 1, sx = 1, sy = 1;
+    if (t < ANTI) { py = 850 - 8 * Math.sin(t * 6); }
+    else if (t < ANTI + 0.1) { const a = expo((t - ANTI) / 0.1); py = 850 - 24 * a; sx = 1 + 0.04 * a; sy = 1 - 0.06 * a; }
+    else if (t < CHUTE) { const k = inq((t - ANTI - 0.1) / (CHUTE - ANTI - 0.1)); py = 826 + (1220 - 826) * k; ps = 1 - 0.74 * k; pr = -18 * k; po = k > 0.85 ? 1 - (k - 0.85) / 0.15 : 1; }
     else if (t < SORT) { po = 0; }
     else { const k = back((t - SORT) / 0.45, 1.0), e = expo((t - SORT) / 0.45);
-           py = 1280 + (800 - 1280) * k; ps = 0.26 + (0.86 - 0.26) * k; pr = -18 * (1 - e); po = clamp((t - SORT) / 0.08); py -= 6 * Math.sin(Math.max(0, t - HAUT) * 3); }
+           py = 1220 + (760 - 1220) * k; ps = 0.26 + (0.86 - 0.26) * k; pr = -18 * (1 - e); po = clamp((t - SORT) / 0.08); py -= 6 * Math.sin(Math.max(0, t - HAUT) * 3); }
     ph.style.opacity = po; ph.style.transform = `translate(${px}px, ${py}px) rotate(${pr}deg) scale(${ps * sx}, ${ps * sy})`;
     // 2. Réactions : la corbeille encaisse (chute), tremble (quelque chose dedans), recrache ; onde cuivre quand la photo est revenue
     const poub = $('#ir-poub');
     const choc = t >= CHUTE && t < CHUTE + 0.2 ? Math.sin(Math.PI * (t - CHUTE) / 0.2) : 0;
-    const tremble = t >= 1.0 && t < SORT ? Math.sin((t - 1.0) * 60) * (0.4 + (t - 1.0) / (SORT - 1.0)) : 0;
+    const tremble = t >= TREMBLE && t < SORT ? Math.sin((t - TREMBLE) * 60) * (0.4 + (t - TREMBLE) / (SORT - TREMBLE)) : 0;
     const crache = t >= SORT && t < SORT + 0.2 ? Math.sin(Math.PI * (t - SORT) / 0.2) : 0;
     poub.style.transform = `scale(${1 + 0.07 * choc - 0.06 * crache}, ${1 - 0.05 * choc + 0.08 * crache}) rotate(${-3 * choc + 4 * tremble}deg)`;
-    poub.style.opacity = 1 - out((t - 1.65) / 0.3);
+    poub.style.opacity = 1 - out((t - (SORT + 0.25)) / 0.3);
     const on = $('#ir-onde'), ko = clamp((t - HAUT) / 0.45);
     on.style.opacity = t >= HAUT && ko < 1 ? 1 : 0;
-    on.style.transform = `translate(${px}px, 800px) scale(${0.86 + 0.25 * expo(ko)})`;
+    on.style.transform = `translate(${px}px, 760px) scale(${0.86 + 0.25 * expo(ko)})`;
     on.style.boxShadow = `0 0 0 ${6 * (1 - ko)}px rgba(184,115,51,${0.9 * (1 - ko)})`;
     ph.style.boxShadow = t >= HAUT ? `0 24px 60px rgba(0,0,0,.6), 0 0 0 ${5 * out((t - HAUT) / 0.15)}px var(--cuivre)` : '0 24px 60px rgba(0,0,0,.6)';
     // 3. « 30 jours » : arrive fort (dépassement), secousse courte à l'impact
@@ -427,41 +428,45 @@ const CFG = {
 
     // ---- Tuto ----
     // Face ID après « Afficher l'album »
-    const fi = $('#faceid'), f0 = O + 3.2;
+    const fi = $('#faceid'), f0 = 10.6;
     fi.style.opacity = t > f0 && t < f0 + 0.7 ? Math.min(out((t - f0) / .15), 1 - clamp((t - f0 - 0.5) / .2)) : 0;
     fi.querySelector(':scope > svg').style.opacity = t < f0 + 0.3 ? 1 : 0; $('#fi-coche').style.opacity = t >= f0 + 0.3 ? 1 : 0;
     // mode sélection : « Sélect. » → la photo cochée → « ··· » → Récupérer → confirmation
-    const sel = t >= O + 6.0 && t < O + 9.0;
+    const sel = t >= 16.0 && t < 20.3;
     $('#b-select').style.opacity = sel ? 0 : 1;
     $('#b-menu').style.opacity = sel ? 1 : 0;
     $('#alb-onglets').style.opacity = sel ? 0 : 1;
     $('#sel-pill').style.opacity = sel ? 1 : 0;
-    const coche = t >= O + 6.6 && t < O + 8.8;
+    const coche = t >= 17.1 && t < 20.1;
     $('#g-photo').classList.toggle('coche', coche);
     $('#sel-n').textContent = coche ? '1 photo sélectionnée' : 'Sélectionner des éléments';
-    const mm = t >= O + 7.4 && t < O + 8.05 ? out((t - O - 7.4) / .2) : 0;
+    const mm = t >= 18.4 && t < 19.5 ? out((t - 18.4) / .2) : 0;
     const menu = $('#menu-g'); menu.style.opacity = mm; menu.style.transform = `scale(${.9 + .1 * mm})`;
-    const cc = t >= O + 8.1 && t < O + 8.75 ? out((t - O - 8.1) / .25) : 0;
+    const cc = t >= 19.55 && t < 20.05 ? out((t - 19.55) / .25) : 0;
     const cf = $('#confirm-g'); cf.style.opacity = cc; cf.style.transform = `translateY(${(1 - cc) * -20}px)`;
     // la photo quitte l'album (elle s'envole), les suivantes remontent d'une case
-    const kq = clamp((t - O - 8.8) / 0.35), gpe = $('#g-photo');
+    const kq = clamp((t - 20.1) / 0.35), gpe = $('#g-photo');
     gpe.style.opacity = 1 - kq; gpe.style.transform = kq > 0 ? `translateY(${-60 * expo(kq)}px) scale(${1 - 0.3 * kq})` : '';
-    const kr = out((t - O - 9.05) / 0.3), w = gpe.offsetWidth + 3;
+    const kr = out((t - 20.35) / 0.3), w = gpe.offsetWidth + 3;
     albV.forEach((v, i) => { if (i > 5) v.style.transform = kr > 0 ? (i % 4 ? `translateX(${-w * kr}px)` : `translate(${3 * w * kr}px, ${-w * kr}px)`) : ''; });
     // la dernière : « 1 jour », puis elle disparaît pour de bon
     const kf = clamp((t - FONTE) / 0.5), g1e = $('#g-1jour');
     g1e.style.opacity = 1 - kf; g1e.style.filter = kf > 0 ? `blur(${10 * kf}px) grayscale(1)` : '';
     g1e.style.transform = kf > 0 ? `scale(${1 - 0.15 * expo(kf)})` : '';
-    $('#alb-n').textContent = t >= FONTE + 0.3 ? '246 éléments' : t >= O + 8.9 ? '247 éléments' : '248 éléments';
+    $('#alb-n').textContent = t >= FONTE + 0.3 ? '246 éléments' : t >= 20.2 ? '247 éléments' : '248 éléments';
     // retour dans Photothèque : la photo surgit à sa place (dépassement), onde cuivre
     const vr = $('#v-retour'), img = vr.querySelector('.img'), kv = (t - RETOUR) / 0.3;
     img.style.opacity = t >= RETOUR ? 1 : 0;
     img.style.transform = t >= RETOUR ? `scale(${1.25 - 0.25 * back(kv, 1.6)})` : '';
     const ov = clamp((t - RETOUR) / 0.45);
-    vr.style.boxShadow = t >= RETOUR && t < O + 11.3 ? `inset 0 0 0 5px var(--cuivre), 0 0 0 ${16 * expo(ov)}px rgba(184,115,51,${0.8 * (1 - ov)})` : '';
+    vr.style.boxShadow = t >= RETOUR && t < 22.9 ? `inset 0 0 0 5px var(--cuivre), 0 0 0 ${16 * expo(ov)}px rgba(184,115,51,${0.8 * (1 - ov)})` : '';
     vr.style.zIndex = t >= RETOUR ? 2 : '';
   },
 };
+// Voix du propriétaire (prise du 29 nov., Adobe Podcast), +8 %, pauses resserrées, traitement « pièce vide » ; scénario déjà en temps voix
+CFG.voix = { src: 'voix/photo-recuperer_voix-proprietaire_v1.flac', reperes: [[0, 0], [31.47, 31.47]] };
+// Sous-titres (temps vidéo = temps voix) ; cuivre = mots-clés
+CFG.mots = [[0.277, 0.614, "Une", 0], [0.614, 0.988, "photo", 0], [0.988, 1.474, "effacée", 0], [1.474, 2.111, "par erreur", 1], [2.111, 2.373, "n’est pas", 0], [2.373, 2.897, "totalement", 0], [2.897, 3.406, "perdue", 1], [3.406, 3.961, "Vous avez", 0], [3.961, 4.516, "30 jours", 1], [4.516, 4.959, "pour la", 0], [4.959, 5.468, "récupérer", 0], [5.468, 6.368, "Et comment ?", 0], [6.487, 6.993, "Ouvrez", 0], [6.993, 7.503, "Photos", 1], [7.503, 8.066, "touchez", 0], [8.066, 8.834, "Collections", 1], [8.834, 9.04, "puis", 0], [9.04, 9.52, "Supprimés", 1], [9.52, 10.42, "récemment", 1], [10.511, 11.004, "Face ID", 1], [11.004, 11.529, "ou votre code", 0], [11.529, 12.054, "et l’album", 0], [12.054, 12.936, "s’ouvre", 0], [12.936, 13.413, "Sous chaque", 0], [13.413, 13.787, "photo", 0], [13.787, 14.162, "les jours", 1], [14.162, 14.502, "qui lui", 0], [14.502, 15.151, "restent", 0], [15.151, 15.954, "Touchez", 0], [15.954, 16.464, "Sélectionner", 1], [16.464, 16.848, "puis", 0], [16.848, 17.53, "la photo", 0], [17.53, 18.028, "les trois", 0], [18.028, 18.854, "petits points", 1], [18.854, 19.438, "puis", 0], [19.438, 19.943, "Récupérer", 1], [19.943, 20.541, "Elle revient", 0], [20.541, 20.781, "dans vos", 0], [20.781, 21.179, "photos", 0], [21.179, 21.578, "à la date", 1], [21.578, 21.938, "où elle", 0], [21.938, 22.336, "a été", 0], [22.336, 22.984, "prise", 0], [22.984, 23.289, "Après", 0], [23.289, 24.141, "30 jours", 1], [24.141, 24.349, "ou si", 0], [24.349, 24.696, "l’album", 0], [24.696, 25.007, "a été", 0], [25.007, 25.517, "vidé", 0], [25.517, 26.417, "c’est fini", 1], [26.552, 27.214, "Enregistrez", 1], [27.214, 28.114, "cette vidéo", 0]];
 SCENE(CFG);
 </script>
 </body>

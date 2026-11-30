@@ -149,6 +149,7 @@ Statut 2026-11-27 : v02 sans voix (titre « Planifier un message » remonté à 
 
 Choisi d'après les recherches réelles du public (« recupere photo », « photo supprimer iphone »). Écrans repris de la partie 1 (vérifiés), **sans nouvelle vidéo d'écran** : la copine vérifie seulement le brouillon fini. Page `contenus/2026-11-S1/photo-recuperer.html`, brouillon `…PHOTO-RECUPERER_TUTO_261127_v01.mp4`.
 Ouverture : la photo tombe dans la corbeille, la corbeille tremble, la photo ressort (onde cuivre), « 30 jours » arrive fort ; un plan par seconde, couches LottieFiles.
+**Voix reçue le 2026-11-30** (prise du 29, vocal WhatsApp + Adobe Podcast ; le propriétaire dit « n'est pas totalement perdue » et « Et comment ? ») → `…TUTO-VOIX_261130_v01.mp4` (31,5 s), même méthode que le tuto WhatsApp (temps vidéo = temps voix). Leçon : les gros plans (jours restants, photo revenue, « 1 jour ») se placent au-dessus de la bande des sous-titres (y < 1400). Doute de transcription sur « Après trente jours » (entendu « trois / quatre ») : réécoute demandée.
 **Non vérifié (à confirmer)** : avec une photo cochée, « ··· » propose « Récupérer » ; la confirmation « Récupérer la photo » ; « 1 photo sélectionnée » ; la photo revient à sa date. Les 30 jours : fiche Apple 104967 ; le libellé exact du menu n'a pas pu être lu sur le site d'Apple.
 
 ## Images produits : agrandir et détourer (2026-11-27)
