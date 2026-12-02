@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ORA — tuto zaza, épisode 2 : full ou pas full</title>
+<link rel="stylesheet" href="../../templates/ora.css">
+<!--
+  Série « Zaza », épisode 2 (9:16, brouillon sans voix ; la voix du propriétaire recalera les écrans).
+  Écrans vérifiés sur captures iOS 27.0.1 FR du 2 déc. 2026 (iPhone de la copine) : Réglages (bloc compte, Mode Avion, Wi-Fi,
+  Bluetooth, Données cellulaires, Partage de connexion, Batterie ; Général, Accessibilité, Apparence, Bouton Action, Caméra,
+  Centre de contrôle…, recherche flottante), Général (carte d'en-tête + description ; Informations, Mise à jour logicielle,
+  Stockage de l'iPhone ; AppleCare et garantie ; AirDrop…), Informations (… SEID, EID, « Verrouillage de l'opérateur » :
+  « Aucune restriction » ; puis la ligne « … - Digicel » : Réseau, Opérateur, IMEI, ICCID).
+  Toutes les valeurs personnelles (nom, numéros, IMEI, EID, adresses) sont fictives ou floutées.
+  Rendu : node ora/tools/render.mjs ora/contenus/2026-11-S1/zaza-full.html sortie.mp4
+-->
+<style>
+  .canvas { --W: 1080; --H: 1920; }
+  /* ---------- Textes ORA ---------- */
+  .texte { position: absolute; left: var(--marge); right: var(--marge); top: 262px; }
+  .bloc { position: absolute; left: 0; right: 0; top: 0; }
+  .bloc .label { margin-bottom: 20px; }
+  .bloc .titre { font-size: calc(var(--H) * 0.06px); }
+  .bloc .sous { font-size: 50px; font-weight: 300; line-height: 1.3; margin-top: 16px; color: var(--gris); }
+  .ligne { display: block; overflow: hidden; padding-bottom: .12em; }
+  .ligne > span { display: block; will-change: transform; }
+  .bloc.centre { top: 290px; text-align: center; }
+  #logoV { position: absolute; left: 50%; top: 880px; width: 260px; margin-left: -130px; opacity: 0; }
+  #contact { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; opacity: 0; }
+  #contact .cta { font-size: 40px; }
+  #contact .lieu { font-size: 30px; color: var(--gris); margin-top: 14px; font-weight: 300; }
+  #noir { position: absolute; inset: 0; background: var(--noir); }
+
+  /* ---------- Téléphone : interface iOS 27 (captures fournies), palette ORA ---------- */
+  #camera { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+  .phone {
+    position: absolute; left: 190px; top: 720px; width: 700px; height: 1518px;
+    border-radius: 108px; background: #000; padding: 14px;
+    box-shadow: 0 0 0 2px #2a2a2a, 0 0 0 8px #141414, 0 0 0 9px #3a3a3a;
+  }
+  .ecran { position: relative; width: 100%; height: 100%; border-radius: 96px; overflow: hidden; background: #000;
+           font-family: -apple-system, "Jost", sans-serif; color: var(--blanc); }
+  .ilot { position: absolute; left: 50%; top: 24px; width: 180px; height: 52px; margin-left: -90px; border-radius: 30px; background: #000; z-index: 6; box-shadow: 0 0 0 1px #111; }
+  .statut { position: absolute; left: 0; right: 0; top: 0; height: 100px; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px 58px 0 76px; font: 600 30px/1 "Jost", sans-serif; }
+  .statut .ic { display: flex; gap: 10px; align-items: center; }
+  .barres { display: flex; gap: 4px; align-items: flex-end; height: 22px; }
+  .barres i { width: 6px; background: var(--blanc); border-radius: 2px; }
+  .barres i.off { background: rgba(250,250,250,.35); }
+  .pct { min-width: 52px; height: 26px; padding: 0 6px; border-radius: 8px; background: var(--blanc); color: #000; font: 700 20px/26px "Jost", sans-serif; text-align: center; position: relative; }
+  .pct::after { content: ""; position: absolute; right: -6px; top: 8px; width: 3px; height: 10px; border-radius: 0 2px 2px 0; background: rgba(250,250,250,.5); }
+
+  .page { position: absolute; inset: 0; background: #000; padding-top: 104px; will-change: transform; }
+  .nav { position: relative; height: 104px; display: flex; align-items: center; padding: 0 26px; }
+  .nav .rond { width: 78px; height: 78px; border-radius: 50%; background: #262626; box-shadow: inset 0 1px 0 rgba(250,250,250,.12); display: grid; place-items: center; color: var(--blanc); }
+  .nav .milieu { position: absolute; left: 0; right: 0; text-align: center; font-size: 32px; font-weight: 600; pointer-events: none; }
+  .grand-titre { font-size: 66px; font-weight: 700; letter-spacing: -.01em; padding: 40px 40px 26px; }
+  .groupe { margin: 0 26px 30px; background: #1C1C1C; border-radius: 40px; overflow: hidden; }
+  .row { position: relative; display: flex; align-items: center; gap: 22px; min-height: 84px; padding: 0 30px; font-size: 30px; }
+  .row + .row::before { content: ""; position: absolute; left: 104px; right: 0; top: 0; height: 1px; background: #333; }
+  .row.sans-icone + .row.sans-icone::before { left: 30px; }
+  .row .icone { width: 52px; height: 52px; border-radius: 14px; background: #2e2e2e; display: grid; place-items: center; color: var(--blanc); flex: none; }
+  .row .nom { flex: 1; white-space: nowrap; }
+  .row .val { color: var(--gris); white-space: nowrap; }
+  .row .fl { color: #5a5a5a; font-size: 38px; margin-left: 6px; }
+  .compte { display: flex; align-items: center; gap: 24px; padding: 22px 30px; }
+  .avatar { width: 92px; height: 92px; border-radius: 50%; background: #3a3a3a; display: grid; place-items: center; font-size: 36px; font-weight: 600; color: var(--blanc); flex: none; }
+  .compte .nom { font-size: 34px; font-weight: 600; }
+  .compte .sous-c { font-size: 25px; color: var(--gris); margin-top: 4px; }
+  .compte .fl { margin-left: auto; color: #5a5a5a; font-size: 38px; }
+  .toggle { width: 98px; height: 58px; border-radius: 30px; background: #3a3a3a; position: relative; flex: none; }
+  .toggle::after { content: ""; position: absolute; left: 4px; top: 4px; width: 62px; height: 50px; border-radius: 26px; background: var(--blanc); }
+  .toggle.on { background: var(--blanc); } .toggle.on::after { left: 32px; background: #000; }
+  .note { color: var(--gris); font-size: 24px; line-height: 1.35; padding: 0 56px 26px; margin-top: -18px; }
+  .recherche { position: absolute; left: 34px; right: 34px; bottom: 44px; height: 92px; border-radius: 46px; background: rgba(46,46,46,.92); box-shadow: inset 0 1px 0 rgba(250,250,250,.12); display: flex; align-items: center; gap: 16px; padding: 0 30px; color: var(--gris); font-size: 30px; z-index: 3; }
+  .recherche .m { margin-left: auto; color: var(--blanc); }
+  .carte { margin: 20px 26px 30px; background: #1C1C1C; border-radius: 40px; padding: 30px; }
+  .carte .gros { font-size: 72px; font-weight: 700; } .carte .gros small { font-size: 36px; }
+  .carte .info { font-size: 24px; color: var(--gris); margin-top: 4px; }
+  .jauge { height: 14px; border-radius: 7px; background: #333; margin-top: 20px; overflow: hidden; } .jauge b { display: block; height: 100%; width: 92%; background: var(--blanc); border-radius: 7px; }
+  .graph { padding: 26px 30px 30px; }
+  .g-titre { font-size: 26px; font-weight: 600; margin-bottom: 4px; } .g-sous { font-size: 22px; color: var(--gris); margin-bottom: 18px; }
+  .barres-g { display: flex; align-items: flex-end; gap: 14px; height: 150px; }
+  .barres-g i { flex: 1; background: #555; border-radius: 6px 6px 0 0; } .barres-g i.auj { background: var(--blanc); }
+  .hl { outline: 4px solid var(--cuivre); outline-offset: -4px; border-radius: 40px; }
+  .row.hl { border-radius: 0; }
+  .flou { filter: blur(9px); }
+  .lettre { font-weight: 400; } .lettre.on { color: var(--cuivre); font-weight: 700; }
+
+  /* écran d'accueil */
+  .accueil { padding-top: 0; background: radial-gradient(ellipse 90% 60% at 30% 18%, #262626 0%, #121212 45%, #0A0A0A 75%); }
+  .widgets { position: absolute; left: 34px; right: 34px; top: 118px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  .widget { display: grid; gap: 10px; justify-items: center; }
+  .widget em { font-style: normal; font-size: 22px; color: var(--blanc); }
+  .w-cal, .w-pile { width: 100%; aspect-ratio: 1; border-radius: 58px; background: rgba(40,40,40,.92); box-shadow: inset 0 1px 0 rgba(250,250,250,.14); padding: 30px; display: flex; flex-direction: column; gap: 4px; }
+  .w-cal small { font-size: 22px; font-weight: 700; letter-spacing: .04em; color: var(--gris); }
+  .w-cal b { font-size: 76px; font-weight: 500; line-height: 1; }
+  .w-cal span { margin-top: auto; font-size: 22px; color: var(--gris); }
+  .w-pile b { font-size: 60px; font-weight: 600; margin-top: auto; } .w-pile span { font-size: 22px; color: var(--gris); }
+  .w-pile i { display: block; height: 12px; border-radius: 6px; background: #3a3a3a; margin-top: 12px; overflow: hidden; } .w-pile u { display: block; height: 100%; background: var(--blanc); }
+  .grille { position: absolute; left: 34px; right: 34px; top: 520px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 30px; justify-items: center; }
+  .app { display: grid; gap: 10px; justify-items: center; }
+  .app span { font-size: 21px; color: var(--blanc); white-space: nowrap; }
+  .tuile { width: 124px; height: 124px; border-radius: 30px; background: linear-gradient(160deg, #303030, #1a1a1a); box-shadow: inset 0 1px 0 rgba(250,250,250,.16); display: grid; place-items: center; color: var(--blanc); position: relative; }
+  .tuile.cal { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+  .tuile.cal small { font-size: 20px; font-weight: 700; color: var(--gris); } .tuile.cal b { font-size: 56px; font-weight: 400; line-height: 1; }
+  .tuile.hl-ic { box-shadow: 0 0 0 5px var(--cuivre), inset 0 1px 0 rgba(250,250,250,.16); }
+  .recherche-a { position: absolute; left: 50%; transform: translateX(-50%); bottom: 236px; height: 56px; padding: 0 26px; border-radius: 28px; background: rgba(40,40,40,.9); display: flex; align-items: center; gap: 10px; color: var(--blanc); font-size: 24px; }
+  .dock { position: absolute; left: 26px; right: 26px; bottom: 40px; height: 172px; border-radius: 64px; background: rgba(38,38,38,.88); box-shadow: inset 0 1px 0 rgba(250,250,250,.14); display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; }
+  /* clavier téléphone */
+  .saisie { height: 260px; display: flex; align-items: flex-end; justify-content: center; font-size: 84px; font-weight: 300; letter-spacing: .04em; padding-bottom: 30px; }
+  .pave { display: grid; grid-template-columns: repeat(3, 170px); gap: 34px 46px; justify-content: center; margin-top: 30px; }
+  .touche { width: 170px; height: 170px; border-radius: 50%; background: #333; display: grid; place-items: center; font-size: 72px; font-weight: 300; }
+  .touche small { display: block; font-size: 20px; letter-spacing: .2em; color: var(--blanc); margin-top: -18px; text-align: center; }
+  .feuille { position: absolute; left: 50px; right: 50px; top: 420px; background: #1C1C1C; border-radius: 44px; padding: 44px 44px 30px; opacity: 0; transform: scale(.94); }
+  .feuille h3 { margin: 0 0 26px; font-size: 34px; font-weight: 600; text-align: center; }
+  .feuille .l { font-size: 28px; color: var(--gris); margin-bottom: 6px; }
+  .feuille .v { font-size: 36px; margin-bottom: 26px; letter-spacing: .04em; }
+  .feuille .ok { border-top: 1px solid #333; margin: 6px -44px 0; padding-top: 26px; text-align: center; font-size: 32px; font-weight: 600; }
+
+  .doigt { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: rgba(250,250,250,.35); box-shadow: 0 0 0 2px rgba(250,250,250,.5); opacity: 0; z-index: 9; pointer-events: none; }
+
+  /* ---------- Photos iOS 27.1 ---------- */
+  .onglets { position: absolute; left: 30px; right: 30px; bottom: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+  .ong-g { display: flex; padding: 6px; border-radius: 60px; background: rgba(40,40,40,.92); box-shadow: inset 0 1px 0 rgba(250,250,250,.12); }
+  .ong { width: 180px; height: 104px; border-radius: 52px; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--blanc); }
+  .ong small { font-size: 19px; font-weight: 600; }
+  .ong.on { background: #3a3a3a; }
+  .ong-r { width: 116px; height: 116px; border-radius: 50%; background: rgba(40,40,40,.92); box-shadow: inset 0 1px 0 rgba(250,250,250,.12); display: grid; place-items: center; }
+  .rond-s { width: 78px; height: 78px; border-radius: 50%; background: #262626; display: grid; place-items: center; font-size: 30px; letter-spacing: 2px; }
+  .ph-sec { position: relative; }
+  .ph-sec .pli { position: absolute; right: 40px; top: 36px; width: 52px; height: 52px; border-radius: 50%; background: #1d1d1d; font-style: normal; display: grid; place-items: center; font-size: 26px; }
+  .ph-voy { position: relative; width: 240px; margin-left: 40px; } .ph-voy .vig { border-radius: 26px; } .ph-voy em { position: absolute; left: 18px; bottom: 14px; font-style: normal; font-size: 24px; }
+  .ph-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; padding: 0 34px 0 40px; }
+  .pil { position: relative; display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 20px; border-radius: 20px; background: #1d1d1d; font-size: 27px; white-space: nowrap; overflow: hidden; }
+  .pil svg { flex: none; color: var(--gris); }
+  .pil .cad { margin-left: auto; color: var(--gris); display: grid; }
+  .ph-fonds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 34px 0 40px; } .ph-fonds .vig { aspect-ratio: .56; border-radius: 26px; }
+  .faceid { position: absolute; left: 50%; top: 14px; width: 170px; height: 170px; margin: 0 0 0 -85px; border-radius: 60px; background: #000 !important; background: rgba(40,40,40,.95); display: grid; place-items: center; opacity: 0; z-index: 6; }
+  .alb-sous { display: flex; align-items: center; gap: 10px; padding: 6px 40px 26px; font-size: 30px; font-weight: 600; }
+  .alb-sous svg:last-child { color: var(--gris); }
+  .nav .tri { position: absolute; right: 190px; }
+  .pill-menu { opacity: 0; }
+  .vig .ck { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--blanc); color: #000; display: grid; place-items: center; opacity: 0; }
+  .vig.coche .ck { opacity: 1; } .vig.coche { filter: brightness(.75); }
+  .onglets-wrap { position: absolute; inset: auto 0 0 0; height: 200px; }
+  .sel-pill { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); height: 84px; padding: 0 34px; border-radius: 42px; background: rgba(40,40,40,.95); display: grid; place-items: center; font-size: 30px; font-weight: 600; white-space: nowrap; opacity: 0; z-index: 4; }
+  .menu-g { position: absolute; right: 22px; top: 130px; width: 470px; border-radius: 44px; background: rgba(36,36,36,.97); box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: 18px 0; display: grid; opacity: 0; transform: scale(.9); transform-origin: top right; z-index: 5; }
+  .menu-g span { display: flex; align-items: center; gap: 22px; height: 84px; padding: 0 38px; font-size: 32px; }
+  .menu-g .danger, .confirm-g .danger { color: var(--blanc); font-weight: 700; }
+  .confirm-g { position: absolute; left: 22px; right: 22px; top: 130px; border-radius: 44px; background: rgba(36,36,36,.97); box-shadow: 0 20px 50px rgba(0,0,0,.6); padding: 36px 30px 30px; display: grid; gap: 26px; opacity: 0; transform: translateY(-20px); z-index: 5; }
+  .confirm-g p { margin: 0; font-size: 28px; line-height: 1.35; color: var(--blanc); padding: 0 10px; }
+  .confirm-g span { height: 92px; border-radius: 46px; background: #3a3a3a; display: grid; place-items: center; font-size: 30px; }
+
+  /* ---------- Stockage iPhone ---------- */
+  .contenu { will-change: transform; }
+  .stock { margin-top: 20px; }
+  .st-haut { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; }
+  .st-haut span { color: var(--gris); font-size: 26px; }
+  .st-barre { display: flex; gap: 3px; height: 30px; margin: 22px 0 18px; border-radius: 8px; overflow: hidden; background: #2a2a2a; }
+  .seg { display: block; height: 100%; }
+  .s-photos { background: var(--blanc); } .s-apps { background: #8A8A8A; } .s-ios { background: #5a5a5a; } .s-sys { background: #3e3e3e; }
+  #seg-photos { width: 60%; } .seg.s-apps { width: 15%; } .seg.s-ios { width: 12%; } .seg.s-sys { width: 9%; }
+  .st-leg { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 22px; color: var(--gris); }
+  .st-leg .pt { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+  .app-st { min-height: 100px; }
+  .app-st .icone b { font-size: 26px; }
+  .app-st .nom small { display: block; font-size: 22px; color: var(--gris); margin-top: 2px; }
+  /* ---------- Photos ---------- */
+  .ph-entete { display: flex; align-items: center; gap: 16px; padding: 124px 34px 24px; }
+  .ph-titre { font-size: 66px; font-weight: 700; flex: 1; }
+  .ph-rech { display: flex; align-items: center; gap: 8px; height: 62px; padding: 0 22px; border-radius: 31px; background: #2a2a2a; font-size: 26px; font-weight: 600; }
+  .ph-av { width: 62px; height: 62px; border-radius: 50%; background: #3a3a3a; }
+  .ph-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .vig { display: block; aspect-ratio: 1; position: relative; }
+  .vig em { position: absolute; left: 8px; bottom: 6px; font-style: normal; font-size: 22px; font-weight: 600; color: var(--blanc); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .ph-sec { font-size: 40px; font-weight: 700; padding: 40px 40px 18px; }
+  .ph-sec span { color: var(--gris); }
+  .ph-row .pic { width: 46px; display: grid; place-items: center; color: var(--blanc); }
+  .ph-row .val svg { display: block; color: var(--gris); }
+  .ph-albums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 26px; }
+  .ph-albums .vig { border-radius: 26px; }
+  .gt2 { font-size: 58px; font-weight: 700; line-height: 1.05; padding: 10px 40px 0; }
+  .verrou { display: grid; justify-items: center; gap: 26px; margin-top: 360px; text-align: center; padding: 0 60px; color: var(--gris); }
+  .verrou p { margin: 0; font-size: 36px; font-weight: 700; color: var(--blanc); line-height: 1.25; }
+  .verrou span { font-size: 30px; font-weight: 600; color: var(--blanc); text-decoration: underline; text-underline-offset: 6px; }
+  .nav .pill { position: absolute; right: 26px; height: 66px; padding: 0 26px; border-radius: 33px; background: #262626; box-shadow: inset 0 1px 0 rgba(250,250,250,.12); display: grid; place-items: center; font-size: 26px; font-weight: 600; }
+  .alb-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .vide { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 34px; font-weight: 600; color: var(--gris); opacity: 0; }
+  .barre-outils { position: absolute; left: 26px; right: 26px; bottom: 44px; height: 92px; border-radius: 46px; background: rgba(46,46,46,.95); box-shadow: inset 0 1px 0 rgba(250,250,250,.12); display: flex; justify-content: space-between; align-items: center; padding: 0 36px; font-size: 28px; font-weight: 600; opacity: 0; z-index: 3; }
+  .barre-outils span { padding: 10px 6px; border-radius: 20px; }
+  .feuille-a { position: absolute; left: 22px; right: 22px; bottom: 30px; background: #1f1f1f; border-radius: 44px; padding: 34px 30px 26px; display: grid; gap: 14px; text-align: center; transform: translateY(120%); z-index: 4; box-shadow: 0 -10px 40px rgba(0,0,0,.6); }
+  .feuille-a p { margin: 0 0 6px; font-size: 24px; color: var(--gris); }
+  .feuille-a span { height: 86px; border-radius: 43px; display: grid; place-items: center; font-size: 30px; font-weight: 600; background: #2e2e2e; }
+  .feuille-a .danger { color: var(--blanc); font-weight: 700; }
+  .hl-txt { outline: 4px solid var(--cuivre); outline-offset: 4px; }
+
+  /* ---------- Écran d'accueil iOS 27.1 (d'après capture) ---------- */
+  #p-accueil .widgets { top: 112px; gap: 34px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #p-accueil .widget em { font-size: 22px; }
+  .w-meteo, .w-photo { width: 100%; aspect-ratio: 1; border-radius: 56px; }
+  .w-meteo { background: linear-gradient(170deg, #4a4a4a, #2c2c2c); padding: 26px 28px; display: flex; flex-direction: column; color: var(--blanc); box-shadow: inset 0 1px 0 rgba(250,250,250,.16); }
+  .w-meteo b { font-size: 26px; font-weight: 600; } .w-meteo strong { font-size: 76px; font-weight: 300; line-height: 1; margin: 2px 0 auto; }
+  .w-meteo span { font-size: 24px; font-weight: 500; } .w-meteo svg { margin-bottom: 4px; }
+  .w-photo { background: radial-gradient(circle at 45% 40%, #7a7a7a 0%, #4a4a4a 45%, #262626 100%); box-shadow: inset 0 1px 0 rgba(250,250,250,.12); }
+  #p-accueil .grille { top: 470px; row-gap: 22px; }
+  .tuile.i27 { background: linear-gradient(165deg, #2e2e2e, #121212); overflow: hidden; padding: 0; }
+  .tuile.i27 svg { display: block; }
+  .tuile.i27.cal small { color: var(--gris); font-size: 22px; font-weight: 600; margin-bottom: -2px; } .tuile.i27.cal b { font-size: 64px; font-weight: 400; }
+  #p-accueil .recherche-a { bottom: 190px; }
+  #p-accueil .dock { bottom: 24px; height: 150px; border-radius: 58px; }
+
+  /* ---------- Ouverture « poubelle » ---------- */
+  #intro { position: absolute; inset: 0; pointer-events: none; }
+  #poubelle { position: absolute; left: 540px; top: 1180px; width: 300px; height: 300px; margin: -150px 0 0 -150px; color: var(--blanc); transform-origin: 50% 80%; }
+  #vols .vol { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.5); opacity: 0; }
+  #intro-jours { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; opacity: 0; }
+  #intro-jours b { display: block; font-size: 64px; font-weight: 700; color: var(--cuivre); letter-spacing: -.01em; }
+  #intro-jours span { display: block; font-size: 32px; font-weight: 300; color: var(--gris); margin-top: 6px; }
+  .icone.logo-app { padding: 4px; } .icone.logo-app svg { width: 100%; height: 100%; display: block; }
+  /* ---------- Réglages iOS 27 (d'après captures du 2 déc.) ---------- */
+  .compte { display: flex; align-items: center; gap: 24px; padding: 22px 30px; }
+  .compte .avatar { width: 104px; height: 104px; border-radius: 50%; background: #3a3a3a; display: grid; place-items: center; font-size: 38px; font-weight: 600; flex: none; }
+  .compte .n { font-size: 34px; font-weight: 700; } .compte .s { font-size: 24px; color: var(--gris); margin-top: 4px; }
+  .compte .fl { margin-left: auto; color: #5a5a5a; font-size: 38px; }
+  .entete { margin: 26px 26px 30px; background: #1C1C1C; border-radius: 40px; padding: 34px 34px 36px; }
+  .entete .ic { width: 112px; height: 112px; border-radius: 26px; background: #2e2e2e; display: grid; place-items: center; color: #9a9a9a; }
+  .entete b { display: block; font-size: 48px; font-weight: 700; margin: 26px 0 10px; }
+  .entete p { margin: 0; font-size: 27px; line-height: 1.4; color: var(--gris); }
+  #p-infos .row { font-size: 25px; min-height: 76px; }   /* proportions de la capture : nom et valeur tiennent sur une ligne */
+  .barre-fixe { position: absolute; left: 0; right: 0; top: 0; height: 240px; background: linear-gradient(#000 72%, rgba(0,0,0,0)); z-index: 4; pointer-events: none; }
+  .barre-fixe .nav { position: absolute; left: 0; right: 0; top: 104px; }
+  .row.hl-v { box-shadow: inset 0 0 0 4px var(--cuivre); }
+  .row.hl-v .val { color: var(--cuivre); font-weight: 600; }
+  .sec-titre { font-size: 26px; font-weight: 600; color: var(--gris); padding: 6px 56px 14px; }
+  .row .val.long { font-size: 26px; }
+
+  /* ---------- Cartes de cas (par-dessus le téléphone) ---------- */
+  .carte-p { position: absolute; left: 90px; right: 90px; height: 150px; border-radius: 34px; background: #1a1a1a; box-shadow: inset 0 1px 0 rgba(250,250,250,.1), 0 18px 40px rgba(0,0,0,.6);
+             display: flex; align-items: center; gap: 28px; padding: 0 36px; opacity: 0; z-index: 12; }
+  .carte-p .k { font: 600 34px "Jost", sans-serif; color: var(--gris); min-width: 300px; }
+  .carte-p .k i { font-style: normal; color: var(--blanc); }
+  .carte-p .r { font: 700 40px "Jost", sans-serif; }
+  .carte-p .r.ok { color: var(--cuivre); }
+  .carte-p .ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 700 34px "Jost", sans-serif; }
+  .carte-p .ico.ok { background: var(--cuivre); color: #000; } .carte-p .ico.non { box-shadow: inset 0 0 0 3px #8a8a8a; color: #bdbdbd; }
+
+  /* ---------- Ouverture : la puce, deux issues, dix secondes ---------- */
+  #if-fond { position: absolute; inset: -200px; pointer-events: none; }
+  #if-fond i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--blanc); }
+  #intro-f { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+  #if-sim { position: absolute; left: 0; top: 0; width: 330px; height: 440px; margin: -220px 0 0 -165px; will-change: transform; }
+  #if-sim svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+  .if-cas { position: absolute; top: 760px; width: 400px; height: 470px; border-radius: 48px; background: #151515; box-shadow: inset 0 1px 0 rgba(250,250,250,.08);
+            display: grid; justify-items: center; align-content: center; gap: 26px; opacity: 0; will-change: transform; }
+  #if-full { left: 80px; } #if-pas { right: 80px; }
+  .if-cas .tel { width: 150px; height: 250px; border-radius: 30px; box-shadow: inset 0 0 0 5px #4a4a4a; display: grid; place-items: center; }
+  .if-cas b { font: 700 52px "Jost", sans-serif; }
+  #if-full b { color: var(--cuivre); }
+  .if-cas .marque { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 700 36px "Jost", sans-serif; }
+  #if-full .marque { background: var(--cuivre); color: #000; } #if-pas .marque { box-shadow: inset 0 0 0 4px #8a8a8a; color: #bdbdbd; }
+  #if-10 { position: absolute; left: 0; right: 0; top: 760px; display: grid; justify-items: center; opacity: 0; }
+  #if-10 .anneau { position: relative; width: 420px; height: 420px; border-radius: 50%; display: grid; place-items: center; }
+  #if-anneau { position: absolute; inset: 0; border-radius: 50%; }
+  #if-10 b { font: 700 200px/1 "Jost", sans-serif; color: var(--cuivre); letter-spacing: -.02em; }
+  #if-10 span { font: 600 46px "Jost", sans-serif; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <div id="camera">
+    <div class="phone" id="phone"><div class="ecran" id="ecran">
+      <div class="ilot"></div>
+      <div class="statut"><span>9:41</span><span class="ic"><span class="barres"><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i class="off" style="height:21px"></i></span><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><span class="pct">92</span></span></div>
+
+      <div class="page accueil" id="p-accueil">
+        <!-- Écran d'accueil iOS 27.1 : disposition et dessins des icônes d'après capture (palette ORA) -->
+        <div class="widgets">
+          <div class="widget"><div class="w-meteo"><b>Delmas ➚</b><strong>31°</strong><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span>Nuageux</span><span>↑ 32° ↓ 24°</span></div><em>Météo</em></div>
+          <div class="widget"><div class="w-photo"></div><em>Photos</em></div>
+        </div>
+        <div class="grille"><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="13" y="31" width="47" height="38" rx="10" fill="#FAFAFA"/><path d="M63 44 L84 32.5 Q88 30.5 88 35 V65 Q88 69.5 84 67.5 L63 56 Z" fill="#FAFAFA"/></svg></div><span>FaceTime</span></div><div class="app"><div class="tuile i27 cal"><small>Sam.</small><b>7</b></div><span>Calendrier</span></div><div class="app"><div class="tuile i27" id="app-photos"><svg viewBox="0 0 100 100" width="100%" height="100%"><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(0 50 50)" fill="#FAFAFA" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(45 50 50)" fill="#d6d6d6" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(90 50 50)" fill="#a8a8a8" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(135 50 50)" fill="#7a7a7a" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(180 50 50)" fill="#a8a8a8" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(225 50 50)" fill="#d6d6d6" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(270 50 50)" fill="#FAFAFA" fill-opacity=".82"/><ellipse cx="50" cy="29" rx="11.5" ry="19" transform="rotate(315 50 50)" fill="#d6d6d6" fill-opacity=".82"/><circle cx="50" cy="50" r="4.5" fill="#141414"/></svg></div><span>Photos</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="36" fill="#a8a8a8"/><circle cx="50" cy="50" r="31" fill="#1c1c1c"/><circle cx="50" cy="50" r="24" fill="#2c2c2c"/><circle cx="50" cy="50" r="15" fill="#0c0c0c"/><circle cx="50" cy="50" r="9" fill="#262626"/><ellipse cx="42" cy="41" rx="6" ry="3.5" fill="#FAFAFA" fill-opacity=".7" transform="rotate(-35 42 41)"/><circle cx="58" cy="58" r="2.2" fill="#FAFAFA" fill-opacity=".4"/></svg></div><span>Caméra</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="14" y="27" width="72" height="47" rx="9" fill="#FAFAFA"/><path d="M17 31 L50 56 L83 31" fill="none" stroke="#9a9a9a" stroke-width="3.2" stroke-linejoin="round"/></svg></div><span>Mail</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="0" y="0" width="100" height="29" fill="#d6d6d6"/><circle cx="8" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="14" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="20" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="26" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="32" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="38" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="44" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="50" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="56" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="62" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="68" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="74" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="80" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="86" cy="34" r="1.6" fill="#7a7a7a"/><circle cx="92" cy="34" r="1.6" fill="#7a7a7a"/><line x1="12" y1="56" x2="88" y2="56" stroke="#7a7a7a" stroke-width="3"/><line x1="12" y1="74" x2="88" y2="74" stroke="#7a7a7a" stroke-width="3"/></svg></div><span>Notes</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="25" cy="31" r="7.5" fill="#FAFAFA"/><line x1="40" y1="31" x2="84" y2="31" stroke="#7a7a7a" stroke-width="3"/><circle cx="25" cy="50" r="7.5" fill="#a8a8a8"/><line x1="40" y1="50" x2="84" y2="50" stroke="#7a7a7a" stroke-width="3"/><circle cx="25" cy="69" r="7.5" fill="#d6d6d6"/><line x1="40" y1="69" x2="84" y2="69" stroke="#7a7a7a" stroke-width="3"/></svg></div><span>Rappels</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="40" fill="#0b0b0b" stroke="#4a4a4a" stroke-width="1"/><line x1="50.0" y1="13.0" x2="50.0" y2="17.0" stroke="#FAFAFA" stroke-width="1.6"/><line x1="53.9" y1="13.2" x2="53.7" y2="15.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="57.7" y1="13.8" x2="57.3" y2="15.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="61.4" y1="14.8" x2="60.8" y2="16.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="65.0" y1="16.2" x2="64.2" y2="18.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="68.5" y1="18.0" x2="66.5" y2="21.4" stroke="#FAFAFA" stroke-width="1.6"/><line x1="71.7" y1="20.1" x2="70.6" y2="21.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="74.8" y1="22.5" x2="73.4" y2="24.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="77.5" y1="25.2" x2="76.0" y2="26.6" stroke="#FAFAFA" stroke-width="0.8"/><line x1="79.9" y1="28.3" x2="78.3" y2="29.4" stroke="#FAFAFA" stroke-width="0.8"/><line x1="82.0" y1="31.5" x2="78.6" y2="33.5" stroke="#FAFAFA" stroke-width="1.6"/><line x1="83.8" y1="35.0" x2="82.0" y2="35.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="85.2" y1="38.6" x2="83.3" y2="39.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="86.2" y1="42.3" x2="84.2" y2="42.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="86.8" y1="46.1" x2="84.8" y2="46.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="87.0" y1="50.0" x2="83.0" y2="50.0" stroke="#FAFAFA" stroke-width="1.6"/><line x1="86.8" y1="53.9" x2="84.8" y2="53.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="86.2" y1="57.7" x2="84.2" y2="57.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="85.2" y1="61.4" x2="83.3" y2="60.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="83.8" y1="65.0" x2="82.0" y2="64.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="82.0" y1="68.5" x2="78.6" y2="66.5" stroke="#FAFAFA" stroke-width="1.6"/><line x1="79.9" y1="71.7" x2="78.3" y2="70.6" stroke="#FAFAFA" stroke-width="0.8"/><line x1="77.5" y1="74.8" x2="76.0" y2="73.4" stroke="#FAFAFA" stroke-width="0.8"/><line x1="74.8" y1="77.5" x2="73.4" y2="76.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="71.7" y1="79.9" x2="70.6" y2="78.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="68.5" y1="82.0" x2="66.5" y2="78.6" stroke="#FAFAFA" stroke-width="1.6"/><line x1="65.0" y1="83.8" x2="64.2" y2="82.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="61.4" y1="85.2" x2="60.8" y2="83.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="57.7" y1="86.2" x2="57.3" y2="84.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="53.9" y1="86.8" x2="53.7" y2="84.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="50.0" y1="87.0" x2="50.0" y2="83.0" stroke="#FAFAFA" stroke-width="1.6"/><line x1="46.1" y1="86.8" x2="46.3" y2="84.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="42.3" y1="86.2" x2="42.7" y2="84.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="38.6" y1="85.2" x2="39.2" y2="83.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="35.0" y1="83.8" x2="35.8" y2="82.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="31.5" y1="82.0" x2="33.5" y2="78.6" stroke="#FAFAFA" stroke-width="1.6"/><line x1="28.3" y1="79.9" x2="29.4" y2="78.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="25.2" y1="77.5" x2="26.6" y2="76.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="22.5" y1="74.8" x2="24.0" y2="73.4" stroke="#FAFAFA" stroke-width="0.8"/><line x1="20.1" y1="71.7" x2="21.7" y2="70.6" stroke="#FAFAFA" stroke-width="0.8"/><line x1="18.0" y1="68.5" x2="21.4" y2="66.5" stroke="#FAFAFA" stroke-width="1.6"/><line x1="16.2" y1="65.0" x2="18.0" y2="64.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="14.8" y1="61.4" x2="16.7" y2="60.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="13.8" y1="57.7" x2="15.8" y2="57.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="13.2" y1="53.9" x2="15.2" y2="53.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="13.0" y1="50.0" x2="17.0" y2="50.0" stroke="#FAFAFA" stroke-width="1.6"/><line x1="13.2" y1="46.1" x2="15.2" y2="46.3" stroke="#FAFAFA" stroke-width="0.8"/><line x1="13.8" y1="42.3" x2="15.8" y2="42.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="14.8" y1="38.6" x2="16.7" y2="39.2" stroke="#FAFAFA" stroke-width="0.8"/><line x1="16.2" y1="35.0" x2="18.0" y2="35.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="18.0" y1="31.5" x2="21.4" y2="33.5" stroke="#FAFAFA" stroke-width="1.6"/><line x1="20.1" y1="28.3" x2="21.7" y2="29.4" stroke="#FAFAFA" stroke-width="0.8"/><line x1="22.5" y1="25.2" x2="24.0" y2="26.6" stroke="#FAFAFA" stroke-width="0.8"/><line x1="25.2" y1="22.5" x2="26.6" y2="24.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="28.3" y1="20.1" x2="29.4" y2="21.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="31.5" y1="18.0" x2="33.5" y2="21.4" stroke="#FAFAFA" stroke-width="1.6"/><line x1="35.0" y1="16.2" x2="35.8" y2="18.0" stroke="#FAFAFA" stroke-width="0.8"/><line x1="38.6" y1="14.8" x2="39.2" y2="16.7" stroke="#FAFAFA" stroke-width="0.8"/><line x1="42.3" y1="13.8" x2="42.7" y2="15.8" stroke="#FAFAFA" stroke-width="0.8"/><line x1="46.1" y1="13.2" x2="46.3" y2="15.2" stroke="#FAFAFA" stroke-width="0.8"/><text x="50.0" y="28.5" font-size="12" font-family="-apple-system,Jost,sans-serif" font-weight="500" fill="#FAFAFA" text-anchor="middle">12</text><text x="76.0" y="54.5" font-size="12" font-family="-apple-system,Jost,sans-serif" font-weight="500" fill="#FAFAFA" text-anchor="middle">3</text><text x="50.0" y="80.5" font-size="12" font-family="-apple-system,Jost,sans-serif" font-weight="500" fill="#FAFAFA" text-anchor="middle">6</text><text x="24.0" y="54.5" font-size="12" font-family="-apple-system,Jost,sans-serif" font-weight="500" fill="#FAFAFA" text-anchor="middle">9</text><line x1="50" y1="50" x2="38" y2="42" stroke="#FAFAFA" stroke-width="3.2" stroke-linecap="round"/><line x1="50" y1="50" x2="72" y2="48" stroke="#FAFAFA" stroke-width="2.4" stroke-linecap="round"/><line x1="44" y1="36" x2="58" y2="74" stroke="#a8a8a8" stroke-width="1.2"/><circle cx="50" cy="50" r="2.6" fill="#FAFAFA"/></svg></div><span>Horloge</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M30 39 C27 37.5 22.5 37 19.5 39.5 C15.5 43 15.5 51 18.5 57 C20.5 61 23 64 26 64 C27.5 64 28.5 63 30 63 C31.5 63 32.5 64 34 64 C37 64 39.5 60.5 41 57 C37.5 55 36.5 51 37.5 48 C38 46 39.5 44.5 40.5 43.5 C38.5 40.5 35.5 39 33 39 C31.5 39 31 39.5 30 39.5 Z M30.5 37 C30.5 33.5 32.5 31.5 35.5 31 C35.5 34 33.5 36.5 30.5 37 Z" fill="#FAFAFA"/><text x="45" y="62" font-size="30" font-weight="600" font-family="-apple-system,Jost,sans-serif" fill="#FAFAFA" letter-spacing="-1">tv</text></svg></div><span>TV</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="38" fill="#4a4a4a"/><path d="M30 60 A22 22 0 1 1 70 60" fill="none" stroke="#FAFAFA" stroke-width="5" stroke-linecap="round"/><path d="M39 56 A12 12 0 1 1 61 56" fill="none" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="47" r="7" fill="#FAFAFA"/><rect x="45" y="57" width="10" height="24" rx="5" fill="#FAFAFA"/></svg></div><span>Podcasts</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><g stroke="#FAFAFA" stroke-width="7.5" stroke-linecap="round"><line x1="35" y1="74" x2="56" y2="30"/><line x1="65" y1="74" x2="44" y2="30"/><line x1="25" y1="61" x2="75" y2="61"/></g></svg></div><span>App Store</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="0" y="0" width="100" height="100" fill="#1d1d1d"/><path d="M66 -5 A40 40 0 0 1 105 30" fill="none" stroke="#4a4a4a" stroke-width="5"/><path d="M76 -5 A30 30 0 0 1 105 20" fill="none" stroke="#4a4a4a" stroke-width="4"/><rect x="40" y="-5" width="18" height="110" fill="#a8a8a8" transform="rotate(-8 50 50)"/><circle cx="50" cy="58" r="21" fill="#FAFAFA"/><circle cx="50" cy="58" r="16" fill="#d6d6d6"/><path d="M50 46 L59 68 L50 63 L41 68 Z" fill="#141414"/></svg></div><span>Plans</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 80 C24 63 16 50 16 38 C16 27 24 20 33 20 C41 20 47 25 50 31 C53 25 59 20 67 20 C76 20 84 27 84 38 C84 50 76 63 50 80 Z" fill="#FAFAFA"/></svg></div><span>Santé</span></div><div class="app"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="16" y="20" width="68" height="22" rx="6" fill="#7a7a7a"/><rect x="16" y="28" width="68" height="22" rx="6" fill="#a8a8a8"/><rect x="16" y="36" width="68" height="22" rx="6" fill="#d6d6d6"/><path d="M14 46 H38 Q42 46 44 50 Q50 58 56 50 Q58 46 62 46 H86 V74 Q86 82 78 82 H22 Q14 82 14 74 Z" fill="#FAFAFA"/></svg></div><span>Cartes</span></div><div class="app"><div class="tuile i27" id="app-reglages"><svg viewBox="0 0 100 100" width="100%" height="100%"><polygon points="48.39,8.03 51.61,8.03 52.90,13.11 54.83,13.32 55.70,8.39 58.88,8.95 59.26,14.18 61.13,14.71 62.84,10.01 65.87,11.11 65.34,16.33 67.08,17.18 69.59,12.85 72.38,14.46 70.96,19.51 72.52,20.65 75.74,16.81 78.21,18.89 75.93,23.61 77.28,25.00 81.11,21.79 83.19,24.26 80.12,28.51 81.21,30.12 85.54,27.62 87.15,30.41 83.40,34.07 84.18,35.84 88.89,34.13 89.99,37.16 85.65,40.11 86.12,41.99 91.05,41.12 91.61,44.30 86.83,46.45 86.96,48.39 91.97,48.39 91.97,51.61 86.89,52.90 86.68,54.83 91.61,55.70 91.05,58.88 85.82,59.26 85.29,61.13 89.99,62.84 88.89,65.87 83.67,65.34 82.82,67.08 87.15,69.59 85.54,72.38 80.49,70.96 79.35,72.52 83.19,75.74 81.11,78.21 76.39,75.93 75.00,77.28 78.21,81.11 75.74,83.19 71.49,80.12 69.88,81.21 72.38,85.54 69.59,87.15 65.93,83.40 64.16,84.18 65.87,88.89 62.84,89.99 59.89,85.65 58.01,86.12 58.88,91.05 55.70,91.61 53.55,86.83 51.61,86.96 51.61,91.97 48.39,91.97 47.10,86.89 45.17,86.68 44.30,91.61 41.12,91.05 40.74,85.82 38.87,85.29 37.16,89.99 34.13,88.89 34.66,83.67 32.92,82.82 30.41,87.15 27.62,85.54 29.04,80.49 27.48,79.35 24.26,83.19 21.79,81.11 24.07,76.39 22.72,75.00 18.89,78.21 16.81,75.74 19.88,71.49 18.79,69.88 14.46,72.38 12.85,69.59 16.60,65.93 15.82,64.16 11.11,65.87 10.01,62.84 14.35,59.89 13.88,58.01 8.95,58.88 8.39,55.70 13.17,53.55 13.04,51.61 8.03,51.61 8.03,48.39 13.11,47.10 13.32,45.17 8.39,44.30 8.95,41.12 14.18,40.74 14.71,38.87 10.01,37.16 11.11,34.13 16.33,34.66 17.18,32.92 12.85,30.41 14.46,27.62 19.51,29.04 20.65,27.48 16.81,24.26 18.89,21.79 23.61,24.07 25.00,22.72 21.79,18.89 24.26,16.81 28.51,19.88 30.12,18.79 27.62,14.46 30.41,12.85 34.07,16.60 35.84,15.82 34.13,11.11 37.16,10.01 40.11,14.35 41.99,13.88 41.12,8.95 44.30,8.39 46.45,13.17 48.39,13.04" fill="#a8a8a8"/><circle cx="50" cy="50" r="31" fill="#2b2b2b"/><circle cx="50" cy="50" r="27" fill="none" stroke="#a8a8a8" stroke-width="3"/><path d="M50 50 L50.0 24.0" stroke="#a8a8a8" stroke-width="4.5" stroke-linecap="round"/><path d="M50 50 L72.5 63.0" stroke="#a8a8a8" stroke-width="4.5" stroke-linecap="round"/><path d="M50 50 L27.5 63.0" stroke="#a8a8a8" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="50" r="7" fill="#a8a8a8"/><circle cx="50" cy="50" r="3" fill="#2b2b2b"/></svg></div><span>Réglages</span></div></div>
+        <div class="recherche-a"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Recherche</span></div>
+        <div class="dock"><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M30 20 C26 20 22 24 22 30 C24 56 44 76 70 78 C76 78 80 74 80 70 V62 C80 59 78 57 75 56 L66 53 C63 52 61 53 59 55 L55 59 C46 54 41 49 36 40 L40 36 C42 34 43 32 42 29 L39 20 C38 17 36 15 33 15 Z" fill="#FAFAFA" transform="translate(0 4)"/></svg></div><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="38" fill="#d6d6d6"/><circle cx="50" cy="50" r="35" fill="#e9e9e9"/><line x1="50.0" y1="16.0" x2="50.0" y2="20.0" stroke="#7a7a7a" stroke-width="1"/><line x1="55.3" y1="16.4" x2="55.0" y2="18.4" stroke="#7a7a7a" stroke-width="1"/><line x1="60.5" y1="17.7" x2="59.9" y2="19.6" stroke="#7a7a7a" stroke-width="1"/><line x1="65.4" y1="19.7" x2="64.5" y2="21.5" stroke="#7a7a7a" stroke-width="1"/><line x1="70.0" y1="22.5" x2="68.8" y2="24.1" stroke="#7a7a7a" stroke-width="1"/><line x1="74.0" y1="26.0" x2="71.2" y2="28.8" stroke="#7a7a7a" stroke-width="1"/><line x1="77.5" y1="30.0" x2="75.9" y2="31.2" stroke="#7a7a7a" stroke-width="1"/><line x1="80.3" y1="34.6" x2="78.5" y2="35.5" stroke="#7a7a7a" stroke-width="1"/><line x1="82.3" y1="39.5" x2="80.4" y2="40.1" stroke="#7a7a7a" stroke-width="1"/><line x1="83.6" y1="44.7" x2="81.6" y2="45.0" stroke="#7a7a7a" stroke-width="1"/><line x1="84.0" y1="50.0" x2="80.0" y2="50.0" stroke="#7a7a7a" stroke-width="1"/><line x1="83.6" y1="55.3" x2="81.6" y2="55.0" stroke="#7a7a7a" stroke-width="1"/><line x1="82.3" y1="60.5" x2="80.4" y2="59.9" stroke="#7a7a7a" stroke-width="1"/><line x1="80.3" y1="65.4" x2="78.5" y2="64.5" stroke="#7a7a7a" stroke-width="1"/><line x1="77.5" y1="70.0" x2="75.9" y2="68.8" stroke="#7a7a7a" stroke-width="1"/><line x1="74.0" y1="74.0" x2="71.2" y2="71.2" stroke="#7a7a7a" stroke-width="1"/><line x1="70.0" y1="77.5" x2="68.8" y2="75.9" stroke="#7a7a7a" stroke-width="1"/><line x1="65.4" y1="80.3" x2="64.5" y2="78.5" stroke="#7a7a7a" stroke-width="1"/><line x1="60.5" y1="82.3" x2="59.9" y2="80.4" stroke="#7a7a7a" stroke-width="1"/><line x1="55.3" y1="83.6" x2="55.0" y2="81.6" stroke="#7a7a7a" stroke-width="1"/><line x1="50.0" y1="84.0" x2="50.0" y2="80.0" stroke="#7a7a7a" stroke-width="1"/><line x1="44.7" y1="83.6" x2="45.0" y2="81.6" stroke="#7a7a7a" stroke-width="1"/><line x1="39.5" y1="82.3" x2="40.1" y2="80.4" stroke="#7a7a7a" stroke-width="1"/><line x1="34.6" y1="80.3" x2="35.5" y2="78.5" stroke="#7a7a7a" stroke-width="1"/><line x1="30.0" y1="77.5" x2="31.2" y2="75.9" stroke="#7a7a7a" stroke-width="1"/><line x1="26.0" y1="74.0" x2="28.8" y2="71.2" stroke="#7a7a7a" stroke-width="1"/><line x1="22.5" y1="70.0" x2="24.1" y2="68.8" stroke="#7a7a7a" stroke-width="1"/><line x1="19.7" y1="65.4" x2="21.5" y2="64.5" stroke="#7a7a7a" stroke-width="1"/><line x1="17.7" y1="60.5" x2="19.6" y2="59.9" stroke="#7a7a7a" stroke-width="1"/><line x1="16.4" y1="55.3" x2="18.4" y2="55.0" stroke="#7a7a7a" stroke-width="1"/><line x1="16.0" y1="50.0" x2="20.0" y2="50.0" stroke="#7a7a7a" stroke-width="1"/><line x1="16.4" y1="44.7" x2="18.4" y2="45.0" stroke="#7a7a7a" stroke-width="1"/><line x1="17.7" y1="39.5" x2="19.6" y2="40.1" stroke="#7a7a7a" stroke-width="1"/><line x1="19.7" y1="34.6" x2="21.5" y2="35.5" stroke="#7a7a7a" stroke-width="1"/><line x1="22.5" y1="30.0" x2="24.1" y2="31.2" stroke="#7a7a7a" stroke-width="1"/><line x1="26.0" y1="26.0" x2="28.8" y2="28.8" stroke="#7a7a7a" stroke-width="1"/><line x1="30.0" y1="22.5" x2="31.2" y2="24.1" stroke="#7a7a7a" stroke-width="1"/><line x1="34.6" y1="19.7" x2="35.5" y2="21.5" stroke="#7a7a7a" stroke-width="1"/><line x1="39.5" y1="17.7" x2="40.1" y2="19.6" stroke="#7a7a7a" stroke-width="1"/><line x1="44.7" y1="16.4" x2="45.0" y2="18.4" stroke="#7a7a7a" stroke-width="1"/><path d="M50 50 L73 27 L54 54 Z" fill="#141414"/><path d="M50 50 L27 73 L46 46 Z" fill="#a8a8a8"/><circle cx="50" cy="50" r="2.4" fill="#FAFAFA"/></svg></div><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 20 C27 20 14 34 14 48 C14 57 19 64 27 69 C26 75 22 79 18 81 C26 81 33 78 37 74 C41 75 45 76 50 76 C73 76 86 62 86 48 C86 34 73 20 50 20 Z" fill="#FAFAFA"/></svg></div><div class="tuile i27"><svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M40 30 L72 22 V62" fill="none" stroke="#FAFAFA" stroke-width="6" stroke-linejoin="round"/><line x1="40" y1="30" x2="40" y2="70" stroke="#FAFAFA" stroke-width="6"/><ellipse cx="32" cy="70" rx="9" ry="7" fill="#FAFAFA" transform="rotate(-18 32 70)"/><ellipse cx="64" cy="62" rx="9" ry="7" fill="#FAFAFA" transform="rotate(-18 64 62)"/></svg></div></div>
+      </div>
+
+      <!-- Réglages (iOS 27.0.1, capture du 2 déc.) -->
+      <div class="page" id="p-reglages" style="padding-top:60px"><div class="contenu">
+        <div class="grand-titre">Réglages</div>
+        <div class="groupe"><div class="compte"><span class="avatar">JM</span><span><div class="n">Jean M.</div><div class="s">Compte Apple, iCloud+ et autres</div></span><span class="fl">›</span></div></div>
+        <div class="groupe" id="g-reg1"></div>
+        <div class="groupe" id="g-reg2"></div>
+      </div><div class="recherche"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Recherche</span><span class="m"><svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg></span></div></div>
+
+      <!-- Général (iOS 27.0.1 : carte d'en-tête avec description) -->
+      <div class="page" id="p-general"><div class="contenu">
+        <div class="nav"><span class="rond"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></span><span class="milieu"></span></div>
+        <div class="entete"><div class="ic" id="ic-gen"></div><b>Général</b><p>Gérez la configuration de votre iPhone et vos préférences générales pour ce dernier, telles que ses mises à jour logicielles, sa langue d’utilisation, les fonctionnalités CarPlay et AirDrop, et bien d’autres.</p></div>
+        <div class="groupe" id="g-gen1"></div>
+        <div class="groupe" id="g-gen2"></div>
+        <div class="groupe" id="g-gen3"></div>
+      </div></div>
+
+      <!-- Informations (iOS 27.0.1) : valeurs fictives ou floutées -->
+      <div class="page" id="p-infos"><div class="contenu">
+        <div style="height:104px"></div>
+        <div class="groupe" style="margin-top:20px">
+          <div class="row sans-icone"><span class="nom">Nom</span><span class="val">iPhone</span><span class="fl">›</span></div>
+          <div class="row sans-icone"><span class="nom">Version d’iOS</span><span class="val">27.0.1</span><span class="fl">›</span></div>
+          <div class="row sans-icone"><span class="nom">Nom du modèle</span><span class="val">iPhone 13 Pro</span></div>
+          <div class="row sans-icone"><span class="nom">N° du modèle</span><span class="val">MLTP3LL/A</span></div>
+          <div class="row sans-icone"><span class="nom">Numéro de série</span><span class="val flou">F2LXK9QW1N</span></div>
+        </div>
+        <div class="groupe">
+          <div class="row sans-icone"><span class="nom">Morceaux</span><span class="val">0</span></div>
+          <div class="row sans-icone"><span class="nom">Vidéos</span><span class="val">486</span></div>
+          <div class="row sans-icone"><span class="nom">Photos</span><span class="val">5 212</span></div>
+          <div class="row sans-icone"><span class="nom">Apps</span><span class="val">52</span></div>
+          <div class="row sans-icone"><span class="nom">Capacité</span><span class="val">128 Go</span></div>
+          <div class="row sans-icone"><span class="nom">Disponible</span><span class="val">18,6 Go</span></div>
+        </div>
+        <div class="groupe">
+          <div class="row sans-icone"><span class="nom">Adresse Wi-Fi</span><span class="val flou">4A:1F:9C:20:B3:7E</span></div>
+          <div class="row sans-icone"><span class="nom">Bluetooth</span><span class="val flou">4A:1F:9C:20:B3:7F</span></div>
+          <div class="row sans-icone"><span class="nom">Progr. interne du modem</span><span class="val">3.40.02</span></div>
+          <div class="row sans-icone"><span class="nom">SEID</span><span class="val"></span><span class="fl">›</span></div>
+          <div class="row sans-icone" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding-top:16px;padding-bottom:16px"><span class="nom">EID</span><span class="val long flou">89049032005008882600031287440219</span></div>
+          <div class="row sans-icone" id="r-verrou"><span class="nom">Verrouillage de l’opérateur</span><span class="val" id="v-verrou">Aucune restriction</span></div>
+        </div>
+        <div class="sec-titre">Principal - Digicel</div>
+        <div class="groupe">
+          <div class="row sans-icone"><span class="nom">Réseau</span><span class="val">Digicel</span></div>
+          <div class="row sans-icone"><span class="nom">Opérateur</span><span class="val">Digicel 72.0</span></div>
+          <div class="row sans-icone"><span class="nom">IMEI</span><span class="val flou">35 418209 662041 7</span></div>
+          <div class="row sans-icone"><span class="nom">ICCID</span><span class="val flou">8950900012345678901</span></div>
+        </div>
+      </div><div class="barre-fixe"><div class="nav"><span class="rond"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></span><span class="milieu">Informations</span></div></div></div>
+
+    </div></div>
+    <div class="doigt" id="doigt"></div>
+  </div>
+  <!-- Ouverture : la puce ; deux issues (full / pas full) ; dix secondes pour vérifier -->
+  <div id="if-fond"></div>
+  <div id="intro-f">
+    <div id="if-sim"><svg viewBox="0 0 150 200"><path d="M14 0h96l40 40v146c0 7.7-6.3 14-14 14H14c-7.7 0-14-6.3-14-14V14C0 6.3 6.3 0 14 0z" fill="#d9d9d9"/>
+      <rect x="35" y="70" width="80" height="64" rx="10" fill="#B87333"/><path d="M35 92h28M35 112h28M87 92h28M87 112h28M75 70v64" stroke="#7a4a20" stroke-width="3"/></svg></div>
+    <div class="if-cas" id="if-full"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#cfcfcf" d="M2 22h20V2z"/></svg></div><b>Full</b><span class="marque">✓</span></div>
+    <div class="if-cas" id="if-pas"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#5a5a5a" d="M2 22h20V2z"/><path d="M14 14l6 6M20 14l-6 6" stroke="#cfcfcf" stroke-width="2"/></svg></div><b>Pas full</b><span class="marque">✕</span></div>
+    <div id="if-10"><div class="anneau"><i id="if-anneau"></i><b>10 s</b></div><span>pour vérifier</span></div>
+  </div>
+  <div class="carte-p" id="cp-ok" style="top:1050px"><span class="ico ok">✓</span><span class="k">« <i>Aucune restriction</i> »</span><span class="r ok">Full</span></div>
+  <div class="carte-p" id="cp-non" style="top:1220px"><span class="ico non">✕</span><span class="k">Autre chose</span><span class="r">Bloqué</span></div>
+  <div class="carte-p" id="cp-puce" style="top:1050px"><span class="ico ok">1</span><span class="k" style="min-width:0"><i>Votre puce dedans</i></span></div>
+  <div class="carte-p" id="cp-appel" style="top:1220px"><span class="ico ok">2</span><span class="k" style="min-width:0"><i>Un appel, avant de payer</i></span></div>
+  <div class="texte" id="textes"></div>
+  <img id="logoV" src="../../logo/svg/ORA_logo_vertical_cuivre-sur-noir.svg" alt="ORA">
+  <div id="contact"><div class="cta">WhatsApp +509 4630 2424</div><div class="lieu">Delmas, Haïti</div></div>
+  <div id="noir"></div>
+</div>
+<script src="../../templates/moteur-tuto-ios.js"></script>
+<script>
+// ---------- Icônes des réglages (monochromes, palette ORA) ----------
+const ic = (d, s = 34) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path fill="currentColor" d="${d}"/></svg>`;
+const D = {
+  avion: 'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z',
+  wifi: 'M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z',
+  bt: 'M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z',
+  cell: 'M2 22h20V2z',
+  lien: 'M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z',
+  batt: 'M2 8.5C2 7.67 2.67 7 3.5 7h15c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5h-15C2.67 17 2 16.33 2 15.5v-7zM21 10h1v4h-1z',
+  gear: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',
+  acces: 'M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z',
+  appar: 'M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm1-17.93c3.94.49 7 3.85 7 7.93s-3.05 7.44-7 7.93V4.07z',
+  action: 'M10 17l5-5-5-5v10zM4 4h2v16H4z',
+  cam: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z',
+  ctrl: 'M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z',
+  tel: 'M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z',
+  stock: 'M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z',
+  bouclier: 'M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z',
+  airdrop: 'M12 2C6.48 2 2 6.48 2 12c0 3.7 2.01 6.92 4.99 8.65l1-1.73C5.61 17.53 4 14.96 4 12c0-4.42 3.58-8 8-8s8 3.58 8 8c0 2.96-1.61 5.53-4 6.92l1 1.73c2.99-1.73 5-4.95 5-8.65 0-5.52-4.48-10-10-10zm-2 10c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2z',
+  airplay: 'M6 22h12l-6-6zM21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v-2H3V5h18v12h-4v2h4c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z',
+  pip: 'M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z',
+  carplay: 'M8 5v14l11-7z',
+};
+const R = (id, d, nom, val = '', fl = '›', extra = '') => `<div class="row"${id ? ` id="${id}"` : ''}><span class="icone">${ic(d)}</span><span class="nom">${nom}</span>${val ? `<span class="val">${val}</span>` : ''}${extra}${fl ? `<span class="fl">${fl}</span>` : ''}</div>`;
+document.getElementById('g-reg1').innerHTML = R('', D.avion, 'Mode Avion', '', '', '<span class="toggle"></span>') + R('', D.wifi, 'Wi-Fi', 'Maison') + R('', D.bt, 'Bluetooth', 'Oui')
+  + R('', D.cell, 'Données cellulaires') + R('', D.lien, 'Partage de connexion') + R('', D.batt, 'Batterie');
+document.getElementById('g-reg2').innerHTML = R('r-general', D.gear, 'Général') + R('', D.acces, 'Accessibilité') + R('', D.appar, 'Apparence') + R('', D.action, 'Bouton Action')
+  + R('', D.cam, 'Caméra') + R('', D.ctrl, 'Centre de contrôle');
+document.getElementById('ic-gen').innerHTML = ic(D.gear, 84);
+document.getElementById('g-gen1').innerHTML = R('r-infos', D.tel, 'Informations') + R('', D.gear, 'Mise à jour logicielle') + R('', D.stock, 'Stockage de l’iPhone');
+document.getElementById('g-gen2').innerHTML = R('', D.bouclier, 'AppleCare et garantie');
+document.getElementById('g-gen3').innerHTML = R('', D.airdrop, 'AirDrop') + R('', D.airplay, 'AirPlay et Continuité') + R('', D.pip, 'Image dans l’image') + R('', D.cam, 'Capture d’écran') + R('', D.carplay, 'CarPlay');
+
+// ---------- Scénario (temps de la version muette ; la voix recalera) ----------
+const I = 3.0, O = I, FIN = 12.0 + O;
+window.ORA_DURATION = FIN + 3.0;
+const SIM_IN = 0.95, FULL = 1.15, PAS = 1.35, DIX = 2.1, VERR = O + 4.6, CAS = O + 6.0, ASTUCE = O + 9.0;
+const PLANS = [[0, 1.0, 540, 1000, 1000],     // la puce, en grand
+               [1.05, 1.0, 540, 1000, 1000],  // deux issues : full / pas full
+               [2.0, 1.0, 540, 1000, 1000]];  // dix secondes
+document.getElementById('if-fond').innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
+
+const CFG = {
+  textes: [
+    { a: 0, b: 2.0, label: 'Zaza · avant d’acheter', titre: 'Full|ou pas full.', visible: true },
+    { a: 1.9, b: I, titre: 'Ça se vérifie.' },
+    { a: O + 0.3, b: O + 4.4, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
+    { a: O + 4.4, b: CAS, label: 'La ligne', titre: 'Verrouillage|de l’opérateur' },
+    { a: CAS, b: ASTUCE, label: 'Aucune restriction', titre: 'Il est full.', sous: 'Sinon, seul l’opérateur|peut le débloquer.', retard: 1.0 },
+    { a: ASTUCE, b: FIN, label: 'Avant de payer', titre: 'Votre puce,|un appel.' },
+    { a: FIN, b: 99, centre: true, titre: 'La tech, en clair.', sous: 'Envoyez-la à quelqu’un|qui cherche un iPhone.', retard: 0.5 },
+  ],
+  nav: [[0, 'p-accueil', 0], [O + 1.0, 'p-reglages', 0], [O + 2.2, 'p-general', 1], [O + 3.3, 'p-infos', 1]],
+  defil: [[0, 'p-infos', 0], [O + 3.9, 'p-infos', 'r-verrou:560']],
+  taps: [[O + 0.8, '#app-reglages'], [O + 2.0, '#r-general'], [O + 3.1, '#r-infos']],
+  surbrillance: [[O + 0.5, O + 0.95, '#app-reglages', 'hl-ic'], [O + 1.6, O + 2.2, '#r-general', 'hl'], [O + 2.7, O + 3.3, '#r-infos', 'hl'], [VERR, FIN, '#r-verrou', 'hl-v']],
+  camera: [[0, 0.72, '#phone', 1200], [O + 1.0, 0.62, '#phone', 1180], [VERR - 0.2, 1.1, '#r-verrou', 1300], [CAS, 0.55, '#phone', 1250]],
+  fin: FIN,
+  sons: { souffles: [1.05, 2.0, I, O + 4.4, CAS, ASTUCE, FIN], crans: [SIM_IN, FULL, PAS, DIX, VERR + 0.2], impact: FIN + 0.9 },
+  apres: t => {
+    const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
+    const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+    const back = (x, o = 1.2) => { x = clamp(x); return 1 + (o + 1) * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
+    const $ = s => document.querySelector(s);
+    // ---- Ouverture (identité de mouvement ORA : sortie expo, ~6 % de dépassement, anticipation, impacts) ----
+    // 1. La puce : flotte, se tasse (anticipation), puis file vers la case « Full »
+    const sim = $('#if-sim'); let sy = 960 - 10 * Math.sin(t * 4), sx = 540, ss = 1, sr = -8 + 4 * Math.sin(t * 2), so = 1;
+    if (t >= SIM_IN - 0.12 && t < SIM_IN) { const a = (t - SIM_IN + 0.12) / 0.12; ss = 1 - 0.06 * a; }
+    if (t >= SIM_IN) { const k = expo((t - SIM_IN) / 0.3); sx = 540 + (280 - 540) * k; sy = 960 + (900 - 960) * k; ss = 1 - 0.75 * k; sr = -8 * (1 - k); so = 1 - clamp((t - SIM_IN - 0.2) / 0.12); }
+    sim.style.opacity = so; sim.style.transform = `translate(${sx}px, ${sy}px) rotate(${sr}deg) scale(${ss})`;
+    // 2. Les deux issues surgissent l'une après l'autre (décalage 0,2 s), avec dépassement
+    [['#if-full', FULL], ['#if-pas', PAS]].forEach(([s, a]) => { const k = back((t - a) / 0.3, 1.6); const e = $(s); e.style.opacity = clamp((t - a) / 0.08) * (1 - clamp((t - DIX + 0.1) / 0.15)); e.style.transform = `translateY(${(1 - Math.min(k, 1)) * 60}px) scale(${0.7 + 0.3 * k})`; });
+    // 3. « 10 s » : arrive fort, l'anneau cuivre se remplit
+    const k10 = back((t - DIX) / 0.3, 1.6), d = $('#if-10');
+    d.style.opacity = clamp((t - DIX) / 0.06); d.style.transform = `scale(${t < DIX ? 1.4 : 1.4 - 0.4 * k10})`;
+    const p = clamp((t - DIX) / 0.8);
+    $('#if-anneau').style.background = `conic-gradient(var(--cuivre) ${p * 360}deg, rgba(184,115,51,.15) 0)`;
+    $('#if-anneau').style.webkitMask = 'radial-gradient(circle, transparent 196px, #000 197px)'; $('#if-anneau').style.mask = 'radial-gradient(circle, transparent 196px, #000 197px)';
+    // caméra de l'ouverture : petit recul avant chaque coup, arrivée avec dépassement, secousse sur « 10 s »
+    let pi = 0; while (pi + 1 < PLANS.length && t >= PLANS[pi + 1][0]) pi++;
+    const sec = t >= DIX && t < DIX + 0.3 ? Math.sin((t - DIX) * 55) * 10 * (1 - (t - DIX) / 0.3) : 0;
+    const suiv = PLANS[pi + 1] ? PLANS[pi + 1][0] : 99, recul = 1 - 0.035 * Math.sin(Math.PI * clamp((t - (suiv - 0.1)) / 0.1));
+    const pl = PLANS[pi], cs = pl[1] * recul;
+    $('#intro-f').style.transform = `translate(${540 - pl[2] * cs + sec}px, ${pl[4] - pl[3] * cs}px) scale(${cs})`;
+    // ambiance : halo cuivre qui dérive, poussière qui monte
+    const fin0 = 1 - out((t - (I - 0.35)) / 0.45), gx = 50 + 18 * Math.sin(t * 0.7), gy = 55 + 12 * Math.cos(t * 0.5);
+    $('#if-fond').style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(184,115,51,${0.11 + 0.03 * Math.sin(t * 2)}) 0%, rgba(184,115,51,0) 38%)`;
+    $('#if-fond').style.opacity = fin0;
+    document.querySelectorAll('#if-fond i').forEach((q, i) => { const yy = 2300 - ((t * (30 + (i % 5) * 9) + i * 117) % 2400), xx = (i * 211) % 1480 + 16 * Math.sin(t * 0.9 + i);
+      q.style.transform = `translate(${xx}px, ${yy}px) scale(${0.6 + (i % 4) * 0.25})`; q.style.opacity = 0.08 + (i % 5) * 0.04; });
+    $('#intro-f').style.opacity = fin0;
+    const tel = $('#phone');
+    if (t < I + 0.2) { const m = out((t - (I - 0.3)) / 0.5); tel.style.transform = `translateY(${(1 - m) * 900}px)`; tel.style.opacity = m; }
+    // ---- Cartes de cas : glissent (décalage 0,15 s) ----
+    const carte = (s, a, b) => { const k = expo((t - a) / 0.4), q = clamp((t - b) / 0.25); $(s).style.opacity = t >= a && t < b + 0.25 ? Math.min(1, k * 2) * (1 - q) : 0; $(s).style.transform = `translateX(${(1 - k) * 140}px)`; };
+    carte('#cp-ok', CAS + 0.3, ASTUCE - 0.1); carte('#cp-non', CAS + 1.4, ASTUCE - 0.1);
+    carte('#cp-puce', ASTUCE + 0.3, FIN - 0.1); carte('#cp-appel', ASTUCE + 1.0, FIN - 0.1);
+  },
+};
+SCENE(CFG);
+</script>
+</body>
+</html>
