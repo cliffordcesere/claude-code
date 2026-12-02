@@ -190,6 +190,8 @@ Fabrication : captures d'écran réelles du téléphone du propriétaire, animé
 
 ## Série « Zaza » (proposée 2026-11-05)
 
+**2026-12-02 :** épisode 2 (full unlock) lancé ; capture « Verrouillage de l'opérateur » demandée à la copine. Erreur de Claude corrigée : « 1/3 La batterie » (855 vues) n'est pas l'annonce d'une série, c'est l'étiquette de la 1re vérification de la vidéo ; ne pas numéroter « 2/3 ». Épisode 3 (pièces) : la cliente n'est plus joignable → écrans reconstruits d'après Apple (support 102658), vérifiés sur le prochain iPhone réparé à la boutique. Images du web écartées (droits, autres appareils, souvent en anglais ; pages web non lisibles depuis cette machine).
+
 1. Batterie, référence, IMEI — fait (`tuto-iphone-occasion.html`).
 2. Full unlock — Réglages › Général › Informations, verrouillage opérateur. Captures iOS 27 FR à recevoir.
 3. Pièces d'origine et Face ID — historique des pièces et réparations. Captures iOS 27 FR à recevoir.

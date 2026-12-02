@@ -218,3 +218,13 @@ Trois posts distincts. **Modèles compatibles** (réponse du propriétaire) : au
 - Courte : Bonjour, ici ORA. Votre message est bien reçu, nous vous répondons ici même. / En attendant, nos produits disponibles et nos astuces sont sur la chaîne WhatsApp ORA : [LIEN DE LA CHAÎNE]
 - Avec la promesse de clarté : Bonjour, ici ORA. Votre message est bien reçu, nous vous répondons ici même. / En attendant, nos produits disponibles sont sur la chaîne WhatsApp ORA, avec pour chacun son état et son origine : original ou compatible. / [LIEN DE LA CHAÎNE]
 
+## Tuto série « Zaza », épisode 2 — full ou pas full (proposé et lancé le 2026-12-02)
+
+Suite de la vidéo zaza (batterie, référence, IMEI ; 855 vues). **Attention : « 1/3 La batterie » n'annonçait pas une série ; c'était l'étiquette interne de la 1re des 3 vérifications de la même vidéo.** L'épisode 2 ne porte donc pas d'étiquette « 2/3 ».
+Libellés d'après Apple (support 108914), à confirmer par la capture de la copine (demandée le 2 déc.) : Réglages › Général › Informations › « Verrouillage de l'opérateur » → « Aucune restriction de SIM ».
+- TikTok : Avant d’acheter un iPhone en Haïti : vérifiez qu’il est full. #iphone #zaza #haiti
+- Commentaire : Réglages › Général › Informations › Verrouillage de l’opérateur. / « Aucune restriction de SIM » : il est full. Sinon, il est bloqué sur un opérateur, et seul cet opérateur peut le débloquer. / Avant de payer : votre puce dedans, et un appel.
+- Voix : Avant d’acheter un iPhone d’occasion, vérifiez qu’il est full. Ça prend dix secondes. / Ouvrez Réglages, touchez Général, puis Informations. / Descendez jusqu’à Verrouillage de l’opérateur. / Aucune restriction de SIM : il est full, votre puce Digicel ou Natcom va marcher. / Si c’est écrit autre chose, il est bloqué sur un opérateur. Et seul cet opérateur peut le débloquer. / Le plus simple : mettez votre puce dedans, et passez un appel avant de payer. / Enregistrez cette vidéo, et envoyez-la à quelqu’un qui cherche un iPhone.
+
+Épisode 3 — pièces d'origine : plus d'accès à la cliente (iPhone 13 Pro). Écrans reconstruits d'après la page Apple 102658 (« Historique des pièces et des réparations » : « Pièce d'origine Apple », « Pièce inconnue », « Finaliser la réparation » ; la rubrique n'apparaît qu'après un remplacement) ; vérification sur le prochain iPhone réparé à la boutique (capture, avec accord).
+
