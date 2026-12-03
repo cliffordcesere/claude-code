@@ -221,6 +221,7 @@ Trois posts distincts. **Modèles compatibles** (réponse du propriétaire) : au
 ## Tuto série « Zaza », épisode 2 — full ou pas full (proposé et lancé le 2026-12-02)
 
 **2026-12-03 — TEXTE EN RÉVISION, ne pas enregistrer :** le propriétaire précise qu'un appel ne prouve pas qu'un iPhone est full (semi-unlock : appels possibles, mais réinitialisation et mise à jour risquées ; parfois un identifiant caché).
+Proposition révisée (dépend des réponses du propriétaire) : Un iPhone qui passe un appel n’est pas forcément full. / Ouvrez Réglages, touchez Général, puis Informations. Descendez jusqu’à Verrouillage de l’opérateur. / Aucune restriction : il est full. / Si c’est écrit autre chose, il est bloqué, ou semi-unlock : il marche avec votre puce, mais une mise à jour ou une réinitialisation peut le bloquer. / Avant de payer, regardez cette ligne. / Enregistrez cette vidéo, et envoyez-la à quelqu’un qui cherche un iPhone.
 
 Suite de la vidéo zaza (batterie, référence, IMEI ; 855 vues). **Attention : « 1/3 La batterie » n'annonçait pas une série ; c'était l'étiquette interne de la 1re des 3 vérifications de la même vidéo.** L'épisode 2 ne porte donc pas d'étiquette « 2/3 ».
 **Libellés vérifiés** (captures iOS 27.0.1 de la copine, 2 déc.) : Réglages › Général › Informations › « Verrouillage de l'opérateur » → « Aucune restriction » (Apple écrit « Aucune restriction de SIM » : l'écran, non). Brouillon sans voix : `ORA_EDUCATION_ZAZA-2-FULL_TUTO_261202_v01.mp4` (`zaza-full.html`, 18 s) ; valeurs personnelles fictives ou floutées.
