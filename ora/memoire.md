@@ -170,7 +170,7 @@ Contexte du propriétaire : il vend des originaux et des compatibles (moyens et 
 
 ## Prochaine vidéo (choisie le 2026-11-14) : « Votre iPhone sait si une pièce a été changée »
 
-Réglages › Général › Informations › Historique des pièces et des réparations (iOS 15.2+, n'apparaît que si l'iPhone a été réparé ; « Pièce d'origine Apple », « Pièce inconnue », « Utilisée » sur iPhone 15+ / iOS 18). Batterie : « Impossible de vérifier si cet iPhone possède une batterie Apple d'origine ».
+Réglages › Général › Informations › Historique des pièces et des réparations (iOS 15.2+, n'apparaît que si l'iPhone a été réparé ; iPhone 11 et plus récents sauf SE ; libellés corrigés le 2026-12-04 d'après Apple 102658 : « Pièce d'origine », « Pièce inconnue », « Finaliser la réparation », « Réutilisé(e) » sur iPhone 15+ / iOS 18 ; l'absence de rubrique ne prouve pas que tout est d'origine). **Brouillon de l'épisode 3 le 2026-12-04 : `zaza-pieces.html`.** Batterie : « Impossible de vérifier si cet iPhone possède une batterie Apple d'origine ».
 Source écran : vidéo d'écran d'une cliente (iPhone 13 Pro, batterie changée par ORA le 2026-11-13), avec son accord. À savoir avant d'écrire : batterie posée d'origine Apple ou compatible (le message affiché en dépend).
 
 ## Série « En clair » — vie pratique du téléphone en Haïti (proposée 2026-11-06)
