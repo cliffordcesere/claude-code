@@ -248,8 +248,11 @@
   #if-fond { position: absolute; inset: -200px; pointer-events: none; }
   #if-fond i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--blanc); }
   #intro-f { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
-  #if-sim { position: absolute; left: 0; top: 0; width: 330px; height: 440px; margin: -220px 0 0 -165px; will-change: transform; }
-  #if-sim svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+  #if-appel { position: absolute; left: 330px; top: 770px; width: 420px; height: 420px; border-radius: 64px; background: #151515; box-shadow: inset 0 1px 0 rgba(250,250,250,.08);
+              display: grid; justify-items: center; align-content: center; gap: 26px; will-change: transform; }
+  #if-appel .rond { position: relative; width: 170px; height: 170px; border-radius: 50%; background: var(--cuivre); display: grid; place-items: center; color: #000; }
+  #if-appel .rond i { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 3px var(--cuivre); }
+  #if-appel b { font: 700 52px "Jost", sans-serif; }
   .if-cas { position: absolute; top: 760px; width: 400px; height: 470px; border-radius: 48px; background: #151515; box-shadow: inset 0 1px 0 rgba(250,250,250,.08);
             display: grid; justify-items: center; align-content: center; gap: 26px; opacity: 0; will-change: transform; }
   #if-full { left: 80px; } #if-pas { right: 80px; }
@@ -258,11 +261,6 @@
   #if-full b { color: var(--cuivre); }
   .if-cas .marque { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 700 36px "Jost", sans-serif; }
   #if-full .marque { background: var(--cuivre); color: #000; } #if-pas .marque { box-shadow: inset 0 0 0 4px #8a8a8a; color: #bdbdbd; }
-  #if-10 { position: absolute; left: 0; right: 0; top: 760px; display: grid; justify-items: center; opacity: 0; }
-  #if-10 .anneau { position: relative; width: 420px; height: 420px; border-radius: 50%; display: grid; place-items: center; }
-  #if-anneau { position: absolute; inset: 0; border-radius: 50%; }
-  #if-10 b { font: 700 200px/1 "Jost", sans-serif; color: var(--cuivre); letter-spacing: -.02em; }
-  #if-10 span { font: 600 46px "Jost", sans-serif; margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -341,16 +339,14 @@
   <!-- Ouverture : la puce ; deux issues (full / pas full) ; dix secondes pour vérifier -->
   <div id="if-fond"></div>
   <div id="intro-f">
-    <div id="if-sim"><svg viewBox="0 0 150 200"><path d="M14 0h96l40 40v146c0 7.7-6.3 14-14 14H14c-7.7 0-14-6.3-14-14V14C0 6.3 6.3 0 14 0z" fill="#d9d9d9"/>
-      <rect x="35" y="70" width="80" height="64" rx="10" fill="#B87333"/><path d="M35 92h28M35 112h28M87 92h28M87 112h28M75 70v64" stroke="#7a4a20" stroke-width="3"/></svg></div>
-    <div class="if-cas" id="if-full"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#cfcfcf" d="M2 22h20V2z"/></svg></div><b>Full</b><span class="marque">✓</span></div>
-    <div class="if-cas" id="if-pas"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#5a5a5a" d="M2 22h20V2z"/><path d="M14 14l6 6M20 14l-6 6" stroke="#cfcfcf" stroke-width="2"/></svg></div><b>Pas full</b><span class="marque">✕</span></div>
-    <div id="if-10"><div class="anneau"><i id="if-anneau"></i><b>10 s</b></div><span>pour vérifier</span></div>
+    <div id="if-appel"><span class="rond"><i></i><i></i><svg viewBox="0 0 24 24" width="92" height="92"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><b>Appel : OK</b></div>
+    <div class="if-cas" id="if-full"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#cfcfcf" d="M2 22h20V2z"/></svg></div><b>Décodé</b><span class="marque">✓</span></div>
+    <div class="if-cas" id="if-pas"><div class="tel"><svg viewBox="0 0 24 24" width="84" height="84"><path fill="#5a5a5a" d="M2 22h20V2z"/><path d="M14 14l6 6M20 14l-6 6" stroke="#cfcfcf" stroke-width="2"/></svg></div><b>Pas décodé</b><span class="marque">✕</span></div>
   </div>
-  <div class="carte-p" id="cp-ok" style="top:1050px"><span class="ico ok">✓</span><span class="k">« <i>Aucune restriction</i> »</span><span class="r ok">Full</span></div>
-  <div class="carte-p" id="cp-non" style="top:1220px"><span class="ico non">✕</span><span class="k">Autre chose</span><span class="r">Bloqué</span></div>
-  <div class="carte-p" id="cp-puce" style="top:1050px"><span class="ico ok">1</span><span class="k" style="min-width:0"><i>Votre puce dedans</i></span></div>
-  <div class="carte-p" id="cp-appel" style="top:1220px"><span class="ico ok">2</span><span class="k" style="min-width:0"><i>Un appel, avant de payer</i></span></div>
+  <div class="carte-p" id="cp-ok" style="top:1050px"><span class="ico ok">✓</span><span class="k">« <i>Aucune restriction</i> »</span><span class="r ok">Décodé</span></div>
+  <div class="carte-p" id="cp-non" style="top:1220px"><span class="ico non">✕</span><span class="k">Autre chose</span><span class="r">Bloqué ou semi</span></div>
+  <div class="carte-p" id="cp-puce" style="top:1050px"><span class="ico ok">✓</span><span class="k" style="min-width:0"><i>Votre puce marche aujourd’hui</i></span></div>
+  <div class="carte-p" id="cp-appel" style="top:1220px"><span class="ico non">✕</span><span class="k" style="min-width:0"><i>Mise à jour, réinitialisation</i></span><span class="r">bloqué</span></div>
   <div class="texte" id="textes"></div>
   <img id="logoV" src="../../logo/svg/ORA_logo_vertical_cuivre-sur-noir.svg" alt="ORA">
   <div id="contact"><div class="cta">WhatsApp +509 4630 2424</div><div class="lieu">Delmas, Haïti</div></div>
@@ -394,20 +390,19 @@ document.getElementById('g-gen3').innerHTML = R('', D.airdrop, 'AirDrop') + R(''
 // ---------- Scénario (temps de la version muette ; la voix recalera) ----------
 const I = 3.0, O = I, FIN = 12.0 + O;
 window.ORA_DURATION = FIN + 3.0;
-const SIM_IN = 0.95, FULL = 1.15, PAS = 1.35, DIX = 2.1, VERR = O + 4.6, CAS = O + 6.0, ASTUCE = O + 9.0;
-const PLANS = [[0, 1.0, 540, 1000, 1000],     // la puce, en grand
-               [1.05, 1.0, 540, 1000, 1000],  // deux issues : full / pas full
-               [2.0, 1.0, 540, 1000, 1000]];  // dix secondes
+const APPEL_OUT = 1.15, DEC = 1.35, PAS = 1.55, VERR = O + 4.6, CAS = O + 6.0, ASTUCE = O + 9.0;
+const PLANS = [[0, 1.08, 540, 980, 1000],     // « Un iPhone qui passe un appel »
+               [1.25, 1.0, 540, 1000, 1000]]; // « n'est pas forcément décodé » : deux issues
 document.getElementById('if-fond').innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
 
 const CFG = {
   textes: [
-    { a: 0, b: 2.0, label: 'Zaza · avant d’acheter', titre: 'Full|ou pas full.', visible: true },
-    { a: 1.9, b: I, titre: 'Ça se vérifie.' },
+    { a: 0, b: 1.4, label: 'Zaza · avant d’acheter', titre: 'Il passe|un appel.', visible: true },
+    { a: 1.2, b: I, titre: 'Pas forcément|décodé.' },
     { a: O + 0.3, b: O + 4.4, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
     { a: O + 4.4, b: CAS, label: 'La ligne', titre: 'Verrouillage|de l’opérateur' },
-    { a: CAS, b: ASTUCE, label: 'Aucune restriction', titre: 'Il est full.', sous: 'Sinon, seul l’opérateur|peut le débloquer.', retard: 1.0 },
-    { a: ASTUCE, b: FIN, label: 'Avant de payer', titre: 'Votre puce,|un appel.' },
+    { a: CAS, b: ASTUCE, label: 'Aucune restriction', titre: 'Il est décodé.', sous: 'Sinon : bloqué,|ou semi-unlock.', retard: 1.0 },
+    { a: ASTUCE, b: FIN, label: 'Semi-unlock', titre: 'Une mise à jour|peut le bloquer.' },
     { a: FIN, b: 99, centre: true, titre: 'La tech, en clair.', sous: 'Envoyez-la à quelqu’un|qui cherche un iPhone.', retard: 0.5 },
   ],
   nav: [[0, 'p-accueil', 0], [O + 1.0, 'p-reglages', 0], [O + 2.2, 'p-general', 1], [O + 3.3, 'p-infos', 1]],
@@ -416,29 +411,23 @@ const CFG = {
   surbrillance: [[O + 0.5, O + 0.95, '#app-reglages', 'hl-ic'], [O + 1.6, O + 2.2, '#r-general', 'hl'], [O + 2.7, O + 3.3, '#r-infos', 'hl'], [VERR, FIN, '#r-verrou', 'hl-v']],
   camera: [[0, 0.72, '#phone', 1200], [O + 1.0, 0.62, '#phone', 1180], [VERR - 0.2, 1.1, '#r-verrou', 1300], [CAS, 0.55, '#phone', 1250]],
   fin: FIN,
-  sons: { souffles: [1.05, 2.0, I, O + 4.4, CAS, ASTUCE, FIN], crans: [SIM_IN, FULL, PAS, DIX, VERR + 0.2], impact: FIN + 0.9 },
+  sons: { souffles: [1.25, I, O + 4.4, CAS, ASTUCE, FIN], crans: [APPEL_OUT, DEC, PAS, VERR + 0.2], impact: FIN + 0.9 },
   apres: t => {
     const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
     const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
     const back = (x, o = 1.2) => { x = clamp(x); return 1 + (o + 1) * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
     const $ = s => document.querySelector(s);
     // ---- Ouverture (identité de mouvement ORA : sortie expo, ~6 % de dépassement, anticipation, impacts) ----
-    // 1. La puce : flotte, se tasse (anticipation), puis file vers la case « Full »
-    const sim = $('#if-sim'); let sy = 960 - 10 * Math.sin(t * 4), sx = 540, ss = 1, sr = -8 + 4 * Math.sin(t * 2), so = 1;
-    if (t >= SIM_IN - 0.12 && t < SIM_IN) { const a = (t - SIM_IN + 0.12) / 0.12; ss = 1 - 0.06 * a; }
-    if (t >= SIM_IN) { const k = expo((t - SIM_IN) / 0.3); sx = 540 + (280 - 540) * k; sy = 960 + (900 - 960) * k; ss = 1 - 0.75 * k; sr = -8 * (1 - k); so = 1 - clamp((t - SIM_IN - 0.2) / 0.12); }
-    sim.style.opacity = so; sim.style.transform = `translate(${sx}px, ${sy}px) rotate(${sr}deg) scale(${ss})`;
+    // 1. L'appel passe : la carte respire, des ondes cuivre partent du combiné ; puis elle se tasse (anticipation) et s'efface
+    const ap = $('#if-appel'), ta = t >= APPEL_OUT - 0.1 && t < APPEL_OUT ? 1 - 0.05 * Math.sin(Math.PI * (t - APPEL_OUT + 0.1) / 0.1) : 1, ka = expo((t - APPEL_OUT) / 0.3);
+    ap.style.opacity = t < APPEL_OUT ? 1 : 1 - ka;
+    ap.style.transform = `translateY(${-160 * ka}px) scale(${(1 + 0.02 * Math.sin(t * 6)) * ta * (1 - 0.3 * ka)})`;
+    [...document.querySelectorAll('#if-appel .rond i')].forEach((o, i) => { const ph = ((t + i * 0.45) % 0.9) / 0.9; o.style.transform = `scale(${1 + 0.9 * ph})`; o.style.opacity = t < APPEL_OUT ? 0.8 * (1 - ph) : 0; });
     // 2. Les deux issues surgissent l'une après l'autre (décalage 0,2 s), avec dépassement
-    [['#if-full', FULL], ['#if-pas', PAS]].forEach(([s, a]) => { const k = back((t - a) / 0.3, 1.6); const e = $(s); e.style.opacity = clamp((t - a) / 0.08) * (1 - clamp((t - DIX + 0.1) / 0.15)); e.style.transform = `translateY(${(1 - Math.min(k, 1)) * 60}px) scale(${0.7 + 0.3 * k})`; });
-    // 3. « 10 s » : arrive fort, l'anneau cuivre se remplit
-    const k10 = back((t - DIX) / 0.3, 1.6), d = $('#if-10');
-    d.style.opacity = clamp((t - DIX) / 0.06); d.style.transform = `scale(${t < DIX ? 1.4 : 1.4 - 0.4 * k10})`;
-    const p = clamp((t - DIX) / 0.8);
-    $('#if-anneau').style.background = `conic-gradient(var(--cuivre) ${p * 360}deg, rgba(184,115,51,.15) 0)`;
-    $('#if-anneau').style.webkitMask = 'radial-gradient(circle, transparent 196px, #000 197px)'; $('#if-anneau').style.mask = 'radial-gradient(circle, transparent 196px, #000 197px)';
-    // caméra de l'ouverture : petit recul avant chaque coup, arrivée avec dépassement, secousse sur « 10 s »
+    [['#if-full', DEC], ['#if-pas', PAS]].forEach(([s, a]) => { const k = back((t - a) / 0.3, 1.6); const e = $(s); e.style.opacity = clamp((t - a) / 0.08); e.style.transform = `translateY(${(1 - Math.min(k, 1)) * 60}px) scale(${0.7 + 0.3 * k})`; });
+    // caméra de l'ouverture : petit recul avant chaque coup, arrivée avec dépassement, secousse sur « Pas décodé »
     let pi = 0; while (pi + 1 < PLANS.length && t >= PLANS[pi + 1][0]) pi++;
-    const sec = t >= DIX && t < DIX + 0.3 ? Math.sin((t - DIX) * 55) * 10 * (1 - (t - DIX) / 0.3) : 0;
+    const sec = t >= PAS && t < PAS + 0.3 ? Math.sin((t - PAS) * 55) * 10 * (1 - (t - PAS) / 0.3) : 0;
     const suiv = PLANS[pi + 1] ? PLANS[pi + 1][0] : 99, recul = 1 - 0.035 * Math.sin(Math.PI * clamp((t - (suiv - 0.1)) / 0.1));
     const pl = PLANS[pi], cs = pl[1] * recul;
     $('#intro-f').style.transform = `translate(${540 - pl[2] * cs + sec}px, ${pl[4] - pl[3] * cs}px) scale(${cs})`;

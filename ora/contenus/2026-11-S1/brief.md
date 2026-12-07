@@ -220,7 +220,12 @@ Trois posts distincts. **Modèles compatibles** (réponse du propriétaire) : au
 
 ## Tuto série « Zaza », épisode 2 — full ou pas full (proposé et lancé le 2026-12-02)
 
-**2026-12-03 — TEXTE EN RÉVISION, ne pas enregistrer :** le propriétaire précise qu'un appel ne prouve pas qu'un iPhone est full (semi-unlock : appels possibles, mais réinitialisation et mise à jour risquées ; parfois un identifiant caché).
+**2026-12-07 — texte final (ajustements du propriétaire : « complètement décodé » au lieu de « full » ; « il marche avec votre puce » jugé peu clair, réécrit) :** Un iPhone qui passe un appel n’est pas forcément complètement décodé. / Ouvrez Réglages, touchez Général, puis Informations. Descendez jusqu’à Verrouillage de l’opérateur. / Aucune restriction : là, il est complètement décodé. / Si c’est écrit autre chose, il est bloqué, ou semi-unlock : aujourd’hui, votre puce fonctionne dedans, mais après une mise à jour ou une réinitialisation, il peut se bloquer. / Avant de payer, regardez cette ligne. / Enregistrez cette vidéo, et envoyez-la à quelqu’un qui cherche un iPhone.
+Commentaire : Réglages › Général › Informations › Verrouillage de l’opérateur. / « Aucune restriction » : il est complètement décodé. Autre chose : bloqué, ou semi-unlock. / Un appel qui passe ne prouve rien : regardez cette ligne avant de payer.
+TikTok : Avant d’acheter un iPhone en Haïti : vérifiez qu’il est complètement décodé. #iphone #zaza #haiti
+Brouillon v02 : `ORA_EDUCATION_ZAZA-2-FULL_TUTO_261202_v02.mp4`.
+
+~~2026-12-03 — texte en révision~~ : le propriétaire précise qu'un appel ne prouve pas qu'un iPhone est full (semi-unlock : appels possibles, mais réinitialisation et mise à jour risquées ; parfois un identifiant caché).
 Proposition révisée (dépend des réponses du propriétaire) : Un iPhone qui passe un appel n’est pas forcément full. / Ouvrez Réglages, touchez Général, puis Informations. Descendez jusqu’à Verrouillage de l’opérateur. / Aucune restriction : il est full. / Si c’est écrit autre chose, il est bloqué, ou semi-unlock : il marche avec votre puce, mais une mise à jour ou une réinitialisation peut le bloquer. / Avant de payer, regardez cette ligne. / Enregistrez cette vidéo, et envoyez-la à quelqu’un qui cherche un iPhone.
 
 Suite de la vidéo zaza (batterie, référence, IMEI ; 855 vues). **Attention : « 1/3 La batterie » n'annonçait pas une série ; c'était l'étiquette interne de la 1re des 3 vérifications de la même vidéo.** L'épisode 2 ne porte donc pas d'étiquette « 2/3 ».
