@@ -344,6 +344,8 @@
     <div id="ip-tampon"><span>PIÈCE INCONNUE</span></div>
   </div>
   <div class="carte-p" id="cp-rien" style="top:1050px"><span class="ico non">!</span><span class="k" style="min-width:0"><i>Pas de rubrique</i> : rien n’est prouvé</span></div>
+  <div class="carte-p" id="cp-o1" style="top:1050px"><span class="ico ok">✓</span><span class="k" style="min-width:0"><i>Pièce d’origine</i></span></div>
+  <div class="carte-p" id="cp-o2" style="top:1220px"><span class="ico ok">✓</span><span class="k" style="min-width:0"><i>Pièce compatible</i></span></div>
   <div class="carte-p" id="cp-11" style="top:1220px"><span class="ico ok">11</span><span class="k" style="min-width:0"><i>iPhone 11 et plus récents</i> · sauf SE</span></div>
   <div class="texte" id="textes"></div>
   <img id="logoV" src="../../logo/svg/ORA_logo_vertical_cuivre-sur-noir.svg" alt="ORA">
@@ -386,33 +388,35 @@ document.getElementById('g-gen2').innerHTML = R('', D.bouclier, 'AppleCare et ga
 document.getElementById('g-gen3').innerHTML = R('', D.airdrop, 'AirDrop') + R('', D.airplay, 'AirPlay et Continuité') + R('', D.pip, 'Image dans l’image') + R('', D.cam, 'Capture d’écran') + R('', D.carplay, 'CarPlay');
 
 // ---------- Scénario (temps de la version muette ; la voix recalera) ----------
-const I = 3.0, O = I, FIN = 12.4 + O;
-window.ORA_DURATION = FIN + 3.0;
-const SORT = 1.15, ENTRE = 1.55, TAMP = 2.15, SEC = O + 3.6, BATT = O + 5.2, ECRAN = O + 7.2, ATT = O + 9.2;
-const PLANS = [[0, 1.0, 540, 1000, 1000],     // l'iPhone, vu de l'intérieur
-               [1.05, 1.3, 540, 1110, 1080],  // la batterie sort, une autre entre
-               [2.05, 1.0, 540, 1010, 1000]]; // « Pièce inconnue » : il s'en souvient
+// Calé sur la voix du propriétaire (prise « Enregistrement_standard_110 », Adobe Podcast, sans autre traitement ; +8 %, pauses resserrées) : temps vidéo = temps voix
+const I = 3.3, FIN = 23.15;
+window.ORA_DURATION = 27.99;
+const SORT = 1.18, ENTRE = 1.6, TAMP = 2.3, SEC = 6.1, BATT = 10.6, ECRAN = 12.55, ATT = 14.7, ORA = 20.1;
+const PLANS = [[0, 1.0, 540, 1000, 1000],     // « Votre iPhone » : vu de l'intérieur
+               [1.1, 1.3, 540, 1110, 1080],   // « une pièce a été changée » : la batterie sort, une autre entre
+               [2.25, 1.0, 540, 1010, 1000]]; // « Et il le dit » : « Pièce inconnue »
 document.getElementById('ip-fond').innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
 
 const CFG = {
   textes: [
-    { a: 0, b: 2.0, label: 'Zaza · iPhone', titre: 'Votre iPhone|s’en souvient.', visible: true },
-    { a: 1.9, b: I, titre: 'Et il le dit.' },
-    { a: O + 0.3, b: SEC, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
-    { a: SEC, b: BATT, label: 'La rubrique', titre: 'Historique|des pièces' },
-    { a: BATT, b: ECRAN, label: 'Pièce d’origine', titre: 'Une pièce Apple.' },
-    { a: ECRAN, b: ATT, label: 'Pièce inconnue', titre: 'L’iPhone ne peut|pas la vérifier.' },
-    { a: ATT, b: FIN, label: 'Attention', titre: 'Pas de rubrique :|rien n’est prouvé.' },
+    { a: 0, b: 2.1, label: 'Zaza · iPhone', titre: 'Votre iPhone|s’en souvient.', visible: true },
+    { a: 1.9, b: I, titre: 'Dans Réglages.' },
+    { a: 3.4, b: SEC, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
+    { a: SEC, b: BATT - 0.1, label: 'La rubrique', titre: 'Historique|des pièces' },
+    { a: BATT - 0.1, b: ECRAN - 0.1, label: 'Pièce d’origine', titre: 'Une pièce Apple.' },
+    { a: ECRAN - 0.1, b: ATT, label: 'Pièce inconnue', titre: 'L’iPhone ne peut|pas la vérifier.' },
+    { a: ATT, b: ORA, label: 'Attention', titre: 'Pas de rubrique :|rien n’est prouvé.' },
+    { a: ORA, b: FIN, label: 'Chez ORA', titre: 'On vous le dit|avant.' },
     { a: FIN, b: 99, centre: true, titre: 'La tech, en clair.', sous: 'Envoyez-la à quelqu’un|qui cherche un iPhone.', retard: 0.5 },
   ],
-  nav: [[0, 'p-accueil', 0], [O + 1.0, 'p-reglages', 0], [O + 2.2, 'p-general', 1], [O + 3.3, 'p-infos', 1]],
-  defil: [[0, 'p-infos', 0]],
-  taps: [[O + 0.8, '#app-reglages'], [O + 2.0, '#r-general'], [O + 3.1, '#r-infos']],
-  surbrillance: [[O + 0.5, O + 0.95, '#app-reglages', 'hl-ic'], [O + 1.6, O + 2.2, '#r-general', 'hl'], [O + 2.7, O + 3.3, '#r-infos', 'hl'],
-                 [SEC + 0.3, BATT, '#sec-pieces', 'hl-txt'], [BATT, ECRAN, '#r-batt', 'hl-v'], [ECRAN, ATT, '#r-ecran', 'hl-v']],
-  camera: [[0, 0.72, '#phone', 1200], [O + 1.0, 0.62, '#phone', 1230], [SEC - 0.1, 1.1, '#r-batt', 1420], [ATT, 0.55, '#phone', 1250]],
+  nav: [[0, 'p-accueil', 0], [3.95, 'p-reglages', 0], [4.6, 'p-general', 1], [5.5, 'p-infos', 1]],
+  defil: [[0, 'p-infos', 0], [SEC - 0.3, 'p-infos', 'sec-pieces:330']],
+  taps: [[3.75, '#app-reglages'], [4.45, '#r-general'], [5.3, '#r-infos']],
+  surbrillance: [[3.4, 3.8, '#app-reglages', 'hl-ic'], [4.1, 4.6, '#r-general', 'hl'], [5.0, 5.5, '#r-infos', 'hl'],
+                 [8.3, BATT, '#sec-pieces', 'hl-txt'], [BATT, ECRAN, '#r-batt', 'hl-v'], [ECRAN, ATT, '#r-ecran', 'hl-v']],
+  camera: [[0, 0.72, '#phone', 1200], [3.95, 0.62, '#phone', 1230], [SEC - 0.1, 1.15, '#r-batt', 1180], [ATT, 0.55, '#phone', 1250]],
   fin: FIN,
-  sons: { souffles: [1.05, 2.05, I, SEC, BATT, ECRAN, ATT, FIN], crans: [SORT, ENTRE + 0.3, TAMP], impact: FIN + 0.9 },
+  sons: { souffles: [1.1, 2.25, I, SEC, BATT, ECRAN, ATT, ORA, FIN], crans: [SORT, ENTRE + 0.3, TAMP], impact: FIN + 0.9 },
   apres: t => {
     const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
     const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
@@ -447,9 +451,13 @@ const CFG = {
     if (t < I + 0.2) { const m = out((t - (I - 0.3)) / 0.5); tel.style.transform = `translateY(${(1 - m) * 900}px)`; tel.style.opacity = m; }
     // ---- Cartes de la mise en garde : glissent (décalage) ----
     const carte = (s, a, b) => { const k = expo((t - a) / 0.4), q = clamp((t - b) / 0.25); $(s).style.opacity = t >= a && t < b + 0.25 ? Math.min(1, k * 2) * (1 - q) : 0; $(s).style.transform = `translateX(${(1 - k) * 140}px)`; };
-    carte('#cp-rien', ATT + 0.3, FIN - 0.1); carte('#cp-11', ATT + 1.2, FIN - 0.1);
+    carte('#cp-rien', 15.5, ORA - 0.1); carte('#cp-11', 18.9, ORA - 0.1);
+    carte('#cp-o1', 21.45, FIN - 0.1); carte('#cp-o2', 22.1, FIN - 0.1);
   },
 };
+// Voix du propriétaire ; sous-titres en temps vidéo = temps voix ; cuivre = mots-clés
+CFG.voix = { src: 'voix/zaza-pieces_voix-proprietaire_v1.flac', reperes: [[0, 0], [27.99, 27.99]] };
+CFG.mots = [[0.231, 0.904, "Votre iPhone", 0], [0.904, 1.179, "sait si", 0], [1.179, 1.486, "une pièce", 0], [1.486, 2.27, "a été changée", 1], [2.27, 3.05, "Et il le dit.", 0], [3.05, 3.488, "Ouvrez", 0], [3.488, 4.043, "Réglages", 1], [4.043, 4.321, "touchez", 0], [4.321, 5.025, "Général", 1], [5.025, 5.228, "puis", 0], [5.228, 6.128, "Informations", 1], [6.182, 6.654, "Si une pièce", 0], [6.654, 7.554, "a été remplacée", 0], [7.636, 8.327, "vous verrez", 0], [8.327, 8.881, "Historique", 1], [8.881, 9.574, "des pièces", 1], [9.574, 10.474, "et des réparations", 1], [10.638, 11.363, "Pièce d’origine", 1], [11.363, 11.695, "c’est une", 0], [11.695, 12.568, "pièce Apple", 0], [12.568, 13.271, "Pièce inconnue", 1], [13.271, 13.603, "l’iPhone", 0], [13.603, 14.048, "ne peut pas", 0], [14.048, 14.805, "la vérifier", 0], [14.805, 15.486, "Attention", 1], [15.486, 15.782, "sans cette", 0], [15.782, 16.301, "rubrique", 0], [16.301, 16.964, "rien ne prouve", 0], [16.964, 17.31, "que tout", 0], [17.31, 18.111, "est d’origine", 0], [18.111, 18.891, "Et ça marche", 0], [18.891, 19.532, "à partir de", 0], [19.532, 20.178, "l’iPhone 11", 1], [20.178, 20.696, "Chez ORA", 1], [20.696, 21.493, "on vous le dit avant", 0], [21.493, 22.131, "pièce d’origine", 0], [22.131, 23.031, "ou compatible", 1], [23.192, 23.646, "Enregistrez", 1], [23.646, 24.016, "cette vidéo", 0], [24.016, 24.711, "et envoyez-la", 0], [24.711, 25.137, "à quelqu’un", 0], [25.137, 25.637, "qui cherche", 0], [25.637, 26.537, "un iPhone", 0]];
 SCENE(CFG);
 </script>
 </body>
