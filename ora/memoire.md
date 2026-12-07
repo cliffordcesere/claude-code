@@ -37,7 +37,8 @@ ElevenLabs abandonné (`tools/voix_elevenlabs.py` conservé mais non utilisé).
 
 ## Retours du propriétaire
 
-- 2026-11-08 : **règle du propriétaire : toutes les voix off sont accélérées (~8 %, pauses resserrées), sans changer le ton** (`tools/resserrer_voix.py`, tempo 1.08). S'applique à chaque nouvelle vidéo, sans redemander.
+- **2026-12-07 : RÈGLE REMPLACÉE — le propriétaire se trouve trop rapide à +8 % (« je parle trop vite »). Désormais : voix à sa vitesse naturelle (tempo 1.0), pauses naturelles (seuls les silences > 0,6 s sont raccourcis), sans traitement « pièce vide » quand la prise est déjà passée sur Adobe Podcast ; volume -10 LUFS.** `resserrer_voix.py voix.flac sortie 1.0 0.6 0.8 0 reperes.json brut`. Pour changer la vitesse d'une vidéo déjà calée sans tout refaire : repères [temps nouvelle voix, temps vidéo] (la vidéo suit la voix).
+- ~~2026-11-08 : toutes les voix off accélérées (~8 %, pauses resserrées)~~ — remplacée le 2026-12-07.
 - 2026-11-07 : consigne de voix off : ne plus écrire « Ne pas lire » (compris comme « ne pas dire »). Écrire : **tout se dit, avec vos mots** ; seuls les mots-clés de l'écran, la 1re et la dernière phrase restent exacts.
 - 2026-11-07 : **toute légende, tout texte de voix off proposé va aussitôt dans le brief de la semaine** (`brief.md` + page « ORA • Semaine 1 »), même à l'état de proposition : c'est là que le propriétaire copie.
 - 2026-11-04 : **toujours montrer le produit vendu.** Les visuels texte seul (« Index » sans produit) sont du bruit à ce stade.
