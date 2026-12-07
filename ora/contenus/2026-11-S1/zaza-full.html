@@ -388,30 +388,32 @@ document.getElementById('g-gen2').innerHTML = R('', D.bouclier, 'AppleCare et ga
 document.getElementById('g-gen3').innerHTML = R('', D.airdrop, 'AirDrop') + R('', D.airplay, 'AirPlay et Continuité') + R('', D.pip, 'Image dans l’image') + R('', D.cam, 'Capture d’écran') + R('', D.carplay, 'CarPlay');
 
 // ---------- Scénario (temps de la version muette ; la voix recalera) ----------
-const I = 3.0, O = I, FIN = 12.0 + O;
-window.ORA_DURATION = FIN + 3.0;
-const APPEL_OUT = 1.15, DEC = 1.35, PAS = 1.55, VERR = O + 4.6, CAS = O + 6.0, ASTUCE = O + 9.0;
+// Calé sur la voix du propriétaire (prise du 7 déc., Adobe Podcast, sans autre traitement ; +8 %, pauses resserrées) : temps vidéo = temps voix
+const I = 3.5, FIN = 21.9;
+window.ORA_DURATION = 26.72;
+const APPEL_OUT = 1.7, DEC = 2.1, PAS = 2.5, VERR = 7.3;
 const PLANS = [[0, 1.08, 540, 980, 1000],     // « Un iPhone qui passe un appel »
-               [1.25, 1.0, 540, 1000, 1000]]; // « n'est pas forcément décodé » : deux issues
+               [1.75, 1.0, 540, 1000, 1000]]; // « n'est pas forcément complètement décodé » : deux issues
 document.getElementById('if-fond').innerHTML = Array.from({ length: 22 }, () => '<i></i>').join('');
 
 const CFG = {
   textes: [
-    { a: 0, b: 1.4, label: 'Zaza · avant d’acheter', titre: 'Il passe|un appel.', visible: true },
-    { a: 1.2, b: I, titre: 'Pas forcément|décodé.' },
-    { a: O + 0.3, b: O + 4.4, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
-    { a: O + 4.4, b: CAS, label: 'La ligne', titre: 'Verrouillage|de l’opérateur' },
-    { a: CAS, b: ASTUCE, label: 'Aucune restriction', titre: 'Il est décodé.', sous: 'Sinon : bloqué,|ou semi-unlock.', retard: 1.0 },
-    { a: ASTUCE, b: FIN, label: 'Semi-unlock', titre: 'Une mise à jour|peut le bloquer.' },
+    { a: 0, b: 1.9, label: 'Zaza · avant d’acheter', titre: 'Il passe|un appel.', visible: true },
+    { a: 1.5, b: I, titre: 'Pas forcément|décodé.' },
+    { a: 3.6, b: 6.5, label: 'Le chemin', titre: 'Réglages › Général ›|Informations' },
+    { a: 6.5, b: 8.8, label: 'La ligne', titre: 'Verrouillage|de l’opérateur' },
+    { a: 8.8, b: 14.2, label: 'Aucune restriction', titre: 'Il est décodé.', sous: 'Sinon : bloqué,|ou semi-unlock.', retard: 2.0 },
+    { a: 14.2, b: 19.7, label: 'Semi-unlock', titre: 'Une mise à jour|peut le bloquer.' },
+    { a: 19.7, b: FIN, label: 'Avant de payer', titre: 'Regardez|cette ligne.' },
     { a: FIN, b: 99, centre: true, titre: 'La tech, en clair.', sous: 'Envoyez-la à quelqu’un|qui cherche un iPhone.', retard: 0.5 },
   ],
-  nav: [[0, 'p-accueil', 0], [O + 1.0, 'p-reglages', 0], [O + 2.2, 'p-general', 1], [O + 3.3, 'p-infos', 1]],
-  defil: [[0, 'p-infos', 0], [O + 3.9, 'p-infos', 'r-verrou:560']],
-  taps: [[O + 0.8, '#app-reglages'], [O + 2.0, '#r-general'], [O + 3.1, '#r-infos']],
-  surbrillance: [[O + 0.5, O + 0.95, '#app-reglages', 'hl-ic'], [O + 1.6, O + 2.2, '#r-general', 'hl'], [O + 2.7, O + 3.3, '#r-infos', 'hl'], [VERR, FIN, '#r-verrou', 'hl-v']],
-  camera: [[0, 0.72, '#phone', 1200], [O + 1.0, 0.62, '#phone', 1180], [VERR - 0.2, 1.1, '#r-verrou', 1300], [CAS, 0.55, '#phone', 1250]],
+  nav: [[0, 'p-accueil', 0], [4.2, 'p-reglages', 0], [5.1, 'p-general', 1], [5.95, 'p-infos', 1]],
+  defil: [[0, 'p-infos', 0], [6.7, 'p-infos', 'r-verrou:560']],
+  taps: [[4.0, '#app-reglages'], [4.95, '#r-general'], [5.75, '#r-infos']],
+  surbrillance: [[3.75, 4.05, '#app-reglages', 'hl-ic'], [4.6, 5.1, '#r-general', 'hl'], [5.5, 5.95, '#r-infos', 'hl'], [VERR + 0.13, 99, '#r-verrou', 'hl-v']],
+  camera: [[0, 0.72, '#phone', 1200], [4.2, 0.62, '#phone', 1180], [VERR - 0.2, 1.1, '#r-verrou', 1300], [9.8, 0.55, '#phone', 1250], [19.8, 1.1, '#r-verrou', 1300]],
   fin: FIN,
-  sons: { souffles: [1.25, I, O + 4.4, CAS, ASTUCE, FIN], crans: [APPEL_OUT, DEC, PAS, VERR + 0.2], impact: FIN + 0.9 },
+  sons: { souffles: [1.75, I, 6.5, 8.8, 14.2, 19.7, FIN], crans: [APPEL_OUT, DEC, PAS, VERR + 0.2], impact: FIN + 0.9 },
   apres: t => {
     const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
     const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
@@ -442,10 +444,13 @@ const CFG = {
     if (t < I + 0.2) { const m = out((t - (I - 0.3)) / 0.5); tel.style.transform = `translateY(${(1 - m) * 900}px)`; tel.style.opacity = m; }
     // ---- Cartes de cas : glissent (décalage 0,15 s) ----
     const carte = (s, a, b) => { const k = expo((t - a) / 0.4), q = clamp((t - b) / 0.25); $(s).style.opacity = t >= a && t < b + 0.25 ? Math.min(1, k * 2) * (1 - q) : 0; $(s).style.transform = `translateX(${(1 - k) * 140}px)`; };
-    carte('#cp-ok', CAS + 0.3, ASTUCE - 0.1); carte('#cp-non', CAS + 1.4, ASTUCE - 0.1);
-    carte('#cp-puce', ASTUCE + 0.3, FIN - 0.1); carte('#cp-appel', ASTUCE + 1.0, FIN - 0.1);
+    carte('#cp-ok', 10.1, 14.1); carte('#cp-non', 12.1, 14.1);
+    carte('#cp-puce', 14.5, 19.6); carte('#cp-appel', 16.75, 19.6);
   },
 };
+// Voix du propriétaire (prise du 7 déc.) ; sous-titres en temps vidéo = temps voix ; cuivre = mots-clés
+CFG.voix = { src: 'voix/zaza-full_voix-proprietaire_v1.flac', reperes: [[0, 0], [26.72, 26.72]] };
+CFG.mots = [[0.231, 0.566, "Un", 0], [0.566, 0.934, "iPhone", 0], [0.934, 1.369, "qui passe", 0], [1.369, 1.838, "un appel", 1], [1.838, 2.138, "n’est pas", 0], [2.138, 2.54, "forcément", 0], [2.54, 2.975, "complètement", 0], [2.975, 3.622, "décodé", 1], [3.622, 3.974, "Ouvrez", 0], [3.974, 4.529, "Réglages", 1], [4.529, 4.835, "touchez", 0], [4.835, 5.455, "Général", 1], [5.455, 5.677, "puis", 0], [5.677, 6.577, "Informations", 1], [6.604, 7.142, "Descendez", 0], [7.142, 7.431, "jusqu’à", 0], [7.431, 8.009, "Verrouillage", 1], [8.009, 8.876, "de l’opérateur", 1], [8.876, 9.284, "Aucune", 1], [9.284, 9.858, "restriction", 1], [9.858, 10.085, "là, il est", 0], [10.085, 10.676, "complètement", 0], [10.676, 11.15, "décodé", 1], [11.15, 12.05, "Si c’est écrit", 0], [12.077, 12.746, "autre chose", 0], [12.746, 13.039, "il est", 0], [13.039, 13.583, "bloqué", 1], [13.583, 14.315, "ou semi-unlock", 1], [14.315, 14.832, "Aujourd’hui", 0], [14.832, 15.238, "votre puce", 0], [15.238, 15.645, "fonctionne", 0], [15.645, 16.153, "dedans", 0], [16.153, 16.757, "mais après", 0], [16.757, 17.657, "une mise à jour", 1], [17.813, 18.316, "ou une", 0], [18.316, 18.825, "réinitialisation", 1], [18.825, 19.084, "il peut", 0], [19.084, 19.829, "se bloquer", 1], [19.829, 20.645, "Avant de payer", 0], [20.645, 21.069, "regardez", 0], [21.069, 21.913, "cette ligne", 1], [21.913, 22.448, "Enregistrez", 1], [22.448, 23.348, "cette vidéo", 0]];
 SCENE(CFG);
 </script>
 </body>
