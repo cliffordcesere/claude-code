@@ -261,6 +261,14 @@
   #if-full b { color: var(--cuivre); }
   .if-cas .marque { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; font: 700 36px "Jost", sans-serif; }
   #if-full .marque { background: var(--cuivre); color: #000; } #if-pas .marque { box-shadow: inset 0 0 0 4px #8a8a8a; color: #bdbdbd; }
+  /* ---------- Retour sur la ligne (« Avant de payer, regardez cette ligne ») ---------- */
+  #rappel-voile { position: absolute; inset: 0; background: #0b0b0b; opacity: 0; pointer-events: none; z-index: 11; }
+  #rembob { position: absolute; left: 50%; top: 700px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 14px 30px; border-radius: 40px;
+            border: 3px solid var(--cuivre); color: var(--cuivre); font: 700 34px "Jost", sans-serif; letter-spacing: .04em; white-space: nowrap; opacity: 0; z-index: 13; background: rgba(11,11,11,.85); }
+  #rappel { position: absolute; left: 50px; right: 50px; top: 930px; height: 150px; border-radius: 36px; background: #1C1C1C; box-shadow: inset 0 0 0 5px var(--cuivre), 0 30px 60px rgba(0,0,0,.6);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 44px; font: 500 38px "Jost", sans-serif; white-space: nowrap; opacity: 0; z-index: 12; }
+  #rappel .v { color: var(--cuivre); font-weight: 700; }
+  #textes { z-index: 14; }   /* le titre reste net au-dessus du voile */
 </style>
 </head>
 <body>
@@ -347,6 +355,10 @@
   <div class="carte-p" id="cp-non" style="top:1220px"><span class="ico non">✕</span><span class="k">Autre chose</span><span class="r">Bloqué ou semi</span></div>
   <div class="carte-p" id="cp-puce" style="top:1050px"><span class="ico ok">✓</span><span class="k" style="min-width:0"><i>Votre puce marche aujourd’hui</i></span></div>
   <div class="carte-p" id="cp-appel" style="top:1220px"><span class="ico non">✕</span><span class="k" style="min-width:0"><i>Mise à jour, réinitialisation</i></span><span class="r">bloqué</span></div>
+  <!-- Retour sur la ligne : badge « retour », puis la ligne sort du téléphone, en grand -->
+  <div id="rappel-voile"></div>
+  <div id="rembob"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="currentColor" d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg><span>Retour sur la ligne</span></div>
+  <div id="rappel"><span class="n">Verrouillage de l’opérateur</span><span class="v">Aucune restriction</span></div>
   <div class="texte" id="textes"></div>
   <img id="logoV" src="../../logo/svg/ORA_logo_vertical_cuivre-sur-noir.svg" alt="ORA">
   <div id="contact"><div class="cta">WhatsApp +509 4630 2424</div><div class="lieu">Delmas, Haïti</div></div>
@@ -413,7 +425,7 @@ const CFG = {
   surbrillance: [[3.75, 4.05, '#app-reglages', 'hl-ic'], [4.6, 5.1, '#r-general', 'hl'], [5.5, 5.95, '#r-infos', 'hl'], [VERR + 0.13, 99, '#r-verrou', 'hl-v']],
   camera: [[0, 0.72, '#phone', 1200], [4.2, 0.62, '#phone', 1180], [VERR - 0.2, 1.1, '#r-verrou', 1300], [9.8, 0.55, '#phone', 1250], [19.8, 1.1, '#r-verrou', 1300]],
   fin: FIN,
-  sons: { souffles: [1.75, I, 6.5, 8.8, 14.2, 19.7, FIN], crans: [APPEL_OUT, DEC, PAS, VERR + 0.2], impact: FIN + 0.9 },
+  sons: { souffles: [1.75, I, 6.5, 8.8, 14.2, 19.7, FIN], crans: [APPEL_OUT, DEC, PAS, VERR + 0.2, 19.75, 20.6], impact: FIN + 0.9 },
   apres: t => {
     const clamp = x => Math.min(Math.max(x, 0), 1), out = x => 1 - Math.pow(1 - clamp(x), 4);
     const expo = x => { x = clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); };
@@ -444,6 +456,15 @@ const CFG = {
     if (t < I + 0.2) { const m = out((t - (I - 0.3)) / 0.5); tel.style.transform = `translateY(${(1 - m) * 900}px)`; tel.style.opacity = m; }
     // ---- Cartes de cas : glissent (décalage 0,15 s) ----
     const carte = (s, a, b) => { const k = expo((t - a) / 0.4), q = clamp((t - b) / 0.25); $(s).style.opacity = t >= a && t < b + 0.25 ? Math.min(1, k * 2) * (1 - q) : 0; $(s).style.transform = `translateX(${(1 - k) * 140}px)`; };
+    // ---- Retour sur la ligne : « Avant de payer » → badge et retour caméra ; « regardez cette ligne » → la ligne sort, en grand ----
+    const RB = 19.75, RX = 20.6;
+    const kb = back((t - RB) / 0.3, 1.6), ob = t >= RB && t < RX + 0.2 ? clamp((t - RB) / 0.08) * (1 - clamp((t - RX) / 0.2)) : 0;
+    $('#rembob').style.opacity = ob; $('#rembob').style.transform = `translateX(-50%) scale(${0.6 + 0.4 * Math.min(kb, 1.06)})`;
+    const kr = back((t - RX) / 0.4, 1.2), orap = t >= RX ? clamp((t - RX) / 0.1) * (1 - clamp((t - FIN) / 0.25)) : 0;
+    $('#rappel').style.opacity = orap; $('#rappel').style.transform = `translateY(${(1 - Math.min(kr, 1)) * 140}px) scale(${0.85 + 0.15 * kr})`;
+    $('#rappel').style.boxShadow = `inset 0 0 0 5px var(--cuivre), 0 0 0 ${t >= RX + 0.4 && t < RX + 0.85 ? 18 * expo((t - RX - 0.4) / 0.45) : 0}px rgba(184,115,51,${t >= RX + 0.4 && t < RX + 0.85 ? 0.7 * (1 - (t - RX - 0.4) / 0.45) : 0}), 0 30px 60px rgba(0,0,0,.6)`;
+    $('#rappel-voile').style.opacity = 0.65 * orap;
+    $('#camera').style.filter = t >= RB && t < RB + 0.35 ? `blur(${4 * Math.sin(Math.PI * (t - RB) / 0.35)}px)` : '';
     carte('#cp-ok', 10.1, 14.1); carte('#cp-non', 12.1, 14.1);
     carte('#cp-puce', 14.5, 19.6); carte('#cp-appel', 16.75, 19.6);
   },
