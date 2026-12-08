@@ -201,6 +201,11 @@ Fabrication : captures d'écran réelles du téléphone du propriétaire, animé
 Vidéo existante « Nou Blende Ekran Tout Telefòn » (06-06) : 260 vues, 12 j'aime, 1 enregistrement. Légende « Invisible. Impénétrable. Sur mesure. » : « blende » absent de la légende ; « Impénétrable » = promesse excessive (§1), proposer « Invisible. Résistant. Sur mesure. » Le propriétaire dit l'avoir corrigé par un post sur le canal et TikTok ; la légende de la vidéo reste à modifier si TikTok le permet.
 Post canal « La vérité sur l'hydrogel » (25 mai 2026) : bon fond (l'hydrogel ne remplace pas le verre trempé) ; forme pré-v3.1 (tutoiement, capitales, 3 emojis). Sujet à refaire en vidéo « En clair » avec le nano liquide.
 
+## Relevé du 2026-12-08 (profil TikTok) — « on n'avance pas » (propriétaire)
+
+137 abonnés (134 le 2 déc. : +3 en 6 jours), 521 j'aime. Vues : zaza 2 « Il passe un appel » 156 (récent) · « Pas perdue » (photo) 153 · WhatsApp programmé 634 · bonus 135 · iPhone plein 3/3 633 · 2/3 666 · zaza 1 « La batterie » 855 · câble 90° 444. Plafond : 150–850 vues par tuto ; meilleurs historiques : WITV 5 937, ventilateur « délestage » 1 108 (produits + problème local).
+Diagnostic proposé (à valider) : TikTok ne pousse pas au-delà du 1er lot (temps de visionnage moyen 5–7 s) ; trop de temps par vidéo (versions, vérifications) pour 2–3 vidéos/semaine ; tout en français vouvoyé alors que la charte §7 place le créole sur « TikTok natif, proximité » ; écrans reconstruits impersonnels ; atout inutilisé : l'atelier (réparations, pose de blende) filmé en mains seules.
+
 ## Statistiques « iPhone plein » (TikTok, relevées le 2026-11-24/25)
 
 | Vidéo | Vues | J'aime | Com. | Partages | Enreg. | Visionnage moyen | Vue en entier | Abonnés | Décrochage |
