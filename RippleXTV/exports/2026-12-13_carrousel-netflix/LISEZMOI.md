@@ -47,6 +47,23 @@ Which series truly deserves its spot?
 #RippleXTV #Netflix #TVSeries #SquidGame #Adolescence
 ```
 
+## Édition Haïti en créole haïtien
+
+Fichiers `RXTV_HT_Netflix-chif_CARROUSEL_ht_v01_01…08.png` : même contenu en créole, en-tête « RIPPLEXTV · AYITI ». Le slogan de marque reste en français (« L’empreinte cinématographique. »), faute de version créole validée.
+Export : `node export.cjs "carrousel.html#KREYOL" <dossier>`.
+
+**À faire relire par un locuteur natif avant publication** (charte §12.1) : traduction faite par Claude, sans relecture compétente.
+
+```text
+Sa chif Netflix yo di.
+
+Seri ki gen plis vi nan istwa Netflix, kòman yo konte yo, ak sa klasman sa yo pa di.
+
+Ki seri ou panse ki merite plas li vre?
+—
+#RippleXTV #Netflix #Seri #SquidGame #Ayiti
+```
+
 ## Chiffres retenus et vérification
 
 | Donnée | Valeur | Source |

@@ -133,16 +133,53 @@ const C_EN = [{
   ],
 }];
 
-// Édition : carrousel.html (France), carrousel.html#HT (Haïti, en français), carrousel.html#GLOBAL (Official, en anglais).
+// Édition Haïti en créole haïtien (mêmes chiffres et sources). À faire relire par un locuteur natif
+// avant publication (charte §12.1). Le slogan de marque reste en français.
+const C_HT = [{
+  id: "Netflix-chif",
+  slides: [
+    { type: "cover", kicker: "Netflix · Seri", title: "Sa chif<br>yo di", titleSize: 84,
+      lead: "Seri ki gen plis vi sou Netflix, ak sa klasman li yo pa di.",
+      meta: "Chif Netflix pibliye" },
+    { type: "text", kicker: "Kòman yo kalkile",
+      body: "Pou Netflix, yon <b>vi</b> se kantite èdtan moun gade, divize pa dire sezon an. Klasman tout tan li yo konte vi <b>91 premye jou</b> yo, e chak sezon klase apa.",
+      meta: "Metòd sa a la depi jen 2023" },
+    { type: "list", kicker: "Podyòm tout tan yo",
+      cats: [
+        ["An anglè", [["01", "Mercredi", "Sezon 1", "252,1 M"], ["02", "Adolescence", "Seri limite", "142,6 M"], ["03", "Stranger Things", "Sezon 4", "140,7 M"]]],
+        ["Nan lòt lang", [["01", "Squid Game", "Sezon 1", "265,2 M"], ["02", "Squid Game", "Sezon 2", "192,6 M"], ["03", "Squid Game", "Sezon 3", "145,8 M"]]],
+      ],
+      meta: "Vi 91 premye jou yo · de klasman separe" },
+    { type: "idea", num: "265,2 M", numSize: 128, h2: "Yon seri koreyen<br>an tèt",
+      body: "Nan 91 premye jou li yo, pa gen okenn sezon seri Netflix ki fè plis vi pase premye sezon <em>Squid Game</em>. Twa sezon li yo pran tout podyòm seri ki pa an anglè yo.",
+      meta: "Squid Game · Hwang Dong-hyuk" },
+    { type: "idea", num: "4 × 1", h2: "Kat epizòd,<br>yon sèl plan chak",
+      body: "Chak epizòd <em>Adolescence</em> filme an yon sèl plan, san koupe. Dezyèm nan klasman an anglè, se youn nan seri ki pi kout sou podyòm nan tou. Pou menm kantite èdtan, yon sezon kout fè plis vi: kalkil la avantaje fòma kout yo.",
+      meta: "Adolescence (2025) · Reyalizatè Philip Barantini" },
+    { type: "idea", num: "104 M", numSize: 128, h2: "2026, premye<br>sis mwa yo",
+      body: "Dapre rapò Netflix la, <em>His & Hers</em> se seri moun te plis gade soti janvye rive jen 2026 (104 milyon vi), devan <em>La Chronique des Bridgerton</em>, sezon 4 (100 milyon).",
+      meta: "Rapò Netflix « What We Watched », jiyè 2026" },
+    { type: "reading", kicker: "Sa nou panse",
+      quote: "Klasman sa yo mezire yon lansman, pa yon tras ki rete. 91 jou montre evènman an; se sèl tan ki ka di si se yon zèv." },
+    { type: "sources",
+      items: ["Netflix Tudum, klasman « Most Popular »", "Netflix, « What We Watched », premye sis mwa 2026", "The Hollywood Reporter (definisyon yon vi)", "Statista · Variety · What’s on Netflix"],
+      credits: "Seri ki site: Mercredi; Adolescence; Stranger Things; Squid Game; His & Hers; La Chronique des Bridgerton. Klasman yo verifye: novanm 2026." },
+  ],
+}];
+
+// Édition : carrousel.html (France), carrousel.html#HT (Haïti, en français), carrousel.html#KREYOL (Haïti, en créole),
+// carrousel.html#GLOBAL (Official, en anglais).
 const EDITIONS = {
   "": { code: "FR", label: "FRANCE", lang: "fr" },
   "#HT": { code: "HT", label: "HAÏTI", lang: "fr" },
+  "#KREYOL": { code: "HT", label: "AYITI", lang: "ht" },
   "#GLOBAL": { code: "GLOBAL", label: "OFFICIAL", lang: "en" },
 };
 const ED = EDITIONS[location.hash] || EDITIONS[""];
 const UI = {
-  fr: { note: "Composition typographique, aucune image de série. Sans lien avec Netflix.", slogan: "L’empreinte cinématographique." },
-  en: { note: "Typographic composition, no series images. Not affiliated with Netflix.", slogan: "Cinema That Leaves an Impact." },
+  fr: { sources: "Sources", note: "Composition typographique, aucune image de série. Sans lien avec Netflix.", slogan: "L’empreinte cinématographique." },
+  en: { sources: "Sources", note: "Typographic composition, no series images. Not affiliated with Netflix.", slogan: "Cinema That Leaves an Impact." },
+  ht: { sources: "Sous", note: "Konpozisyon tipografik, pa gen okenn imaj seri. Pa gen okenn lyen ak Netflix.", slogan: "L’empreinte cinématographique." },
 }[ED.lang];
 const typo = ED.lang === "fr" ? fr : (s => s);
 document.documentElement.lang = ED.lang;
@@ -165,11 +202,11 @@ function slide(c, s, i, n) {
   } else if (s.type === "reading") {
     z = `<div class="kicker">${s.kicker}</div><div class="rule"></div><div class="quote">${s.quote}</div>`;
   } else if (s.type === "sources") {
-    z = `<div class="kicker">Sources</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>${UI.note}</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>${UI.slogan}</div></div>`;
+    z = `<div class="kicker">${UI.sources}</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>${UI.note}</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>${UI.slogan}</div></div>`;
   }
   return `<div class="slide t-${s.type}" data-name="RXTV_${ED.code}_${c.id}_CARROUSEL_${ED.lang}_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${typo(z)}</div></div>`;
 }
-document.body.insertAdjacentHTML("beforeend", (ED.lang === "en" ? C_EN : C).map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
+document.body.insertAdjacentHTML("beforeend", ({ fr: C, en: C_EN, ht: C_HT }[ED.lang]).map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
 </script>
 </body>
 </html>
