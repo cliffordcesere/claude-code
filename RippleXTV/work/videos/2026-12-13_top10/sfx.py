@@ -1,15 +1,16 @@
 """Bruitages synthétisés (aucun échantillon extérieur, donc aucun droit à gérer).
 
-Usage : python3 sfx.py sortie.wav
-Les instants suivent series.html (accroche, puis une fiche par série).
+Usage : python3 sfx.py sortie.wav [calage.js]
+Les instants suivent la page (accroche, puis une fiche par titre) ; DUR = durée de la vidéo.
 """
+import json
 import sys
 import wave
 
 import numpy as np
 
 SR = 48000
-DUR = 83.0
+DUR = float(sys.argv[3]) if len(sys.argv) > 3 else 83.0
 rng = np.random.default_rng(7)
 
 
@@ -76,23 +77,32 @@ def shimmer(gain=0.18):
 
 
 # --- partition --------------------------------------------------------------
+# Les instants viennent du fichier de calage (align.py) s'il est donné, sinon des pauses de la voix v2.
+LEAD = 0.12  # comme dans la page : l'image (et son bruitage) devance la voix
+H = dict(h2=1.10, h3=2.88, h4=3.83, h5=5.80, h5b=7.55, h6=9.55, h6b=12.25)
 ITEMS = [13.93, 20.42, 26.50, 31.95, 38.02, 44.74, 50.21, 58.05, 65.99, 72.88]
+OUTRO = 80.05
+if len(sys.argv) > 2:
+    tm = json.loads(open(sys.argv[2]).read().split("=", 1)[1].strip().rstrip(";"))
+    H = {k: v - LEAD for k, v in tm["hook"].items()}
+    ITEMS = [it["start"] - LEAD for it in tm["items"]]
+    OUTRO = tm["outro"] - LEAD
 EVENTS = [
     (0.00, impact(gain=0.55)),
-    (1.08, whoosh(0.3, 0.25)), (1.12, impact(gain=0.7)),
-    (2.82, whoosh()),
-    (3.80, whoosh(0.3, 0.25)), (3.85, impact(gain=0.7)),
-    (5.74, whoosh()),
-    (7.55, impact(gain=0.85, f=46)),
-    (8.30, riser()), (9.55, impact(gain=0.9, f=44)),
-    (12.25, impact(gain=0.45, f=70)), (12.25, shimmer(0.10)),
-    (80.00, whoosh(0.5, 0.25)), (80.10, shimmer(0.12)),
+    (H["h2"] - 0.02, whoosh(0.3, 0.25)), (H["h2"] + 0.02, impact(gain=0.7)),
+    (H["h3"] - 0.06, whoosh()),
+    (H["h4"] - 0.03, whoosh(0.3, 0.25)), (H["h4"] + 0.02, impact(gain=0.7)),
+    (H["h5"] - 0.06, whoosh()),
+    (H["h5b"], impact(gain=0.85, f=46)),
+    (H["h6"] - 1.25, riser()), (H["h6"], impact(gain=0.9, f=44)),
+    (H["h6b"], impact(gain=0.45, f=70)), (H["h6b"], shimmer(0.10)),
+    (OUTRO - 0.05, whoosh(0.5, 0.25)), (OUTRO + 0.05, shimmer(0.12)),
 ]
 for i, a in enumerate(ITEMS):
     EVENTS += [(a - 0.14, whoosh()), (a + 0.02, tick()), (a + 0.60, blip()), (a + 1.42, whoosh(0.3, 0.18))]  # dernier : zoom sur l'affiche
     if i >= 7:  # podium
         EVENTS += [(a + 0.02, impact(gain=0.5, f=60))]
-EVENTS += [(72.90, impact(gain=0.9, f=40)), (72.95, shimmer(0.16))]  # n°1
+EVENTS += [(ITEMS[-1] + 0.02, impact(gain=0.9, f=40)), (ITEMS[-1] + 0.07, shimmer(0.16))]  # n°1
 
 track = np.zeros(int(DUR * SR))
 for start, sig in EVENTS:

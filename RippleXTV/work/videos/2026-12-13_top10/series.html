@@ -70,6 +70,7 @@
   <div id="hook">Ces séries<br>cartonnent.<br><b>La critique<br>les déteste.</b></div>
   <div id="grain"></div>
 </div>
+<script src="timings-series.js"></script>
 <script>
 // ---------------------------------------------------------------------------
 // Données. Temps en secondes, calés sur les pauses de la voix (voix-series_v2.mp3).
@@ -90,6 +91,15 @@ const S = [
   [2, "Altered Carbon", "États-Unis · 2018–2020", "Dans un futur où l’on change de corps, un ancien soldat enquête sur le meurtre d’un milliardaire.", 7.9, [65, 82], "altered-carbon", 65.99, 72.88, "50% 50%"],
   [1, "Sense8", "États-Unis · 2015–2018", "Huit inconnus, à travers le monde, partagent soudain leurs pensées… et leurs désirs.", 8.2, [86], "sense8", 72.88, 80.05, "55% 28%"],
 ];
+// Calage au mot près (align.py → timings-series.js) quand il est présent ; sinon, les temps ci-dessus.
+// L'image devance la voix de LEAD secondes : on voit, puis on entend.
+const LEAD = 0.12;
+if (window.TIMINGS) {
+  const TM = window.TIMINGS;
+  Object.entries(TM.hook).forEach(([k, v]) => { T[k] = v - LEAD; });
+  T.items = TM.items[0].start - LEAD; T.outro = TM.outro - LEAD;
+  S.forEach((s, i) => { const it = TM.items[i]; s[7] = it.start - LEAD; s[8] = it.end - LEAD; s[10] = it.words.map(w => w - LEAD); });
+}
 
 // ---------------------------------------------------------------------------
 // Courbes (compétence motion-design : entrées qui décélèrent, sorties qui accélèrent).
@@ -249,9 +259,9 @@ function render(t) {
       n.querySelector(".rt .bar i").style.width = (rt[0] * fill) + "%";
       const bb = n.querySelector(".rt .bar b"); if (bb) { bb.style.left = (rt[0] * fill) + "%"; bb.style.width = ((rt[1] - rt[0]) * fill) + "%"; }
     }
-    // synopsis : les mots apparaissent l'un après l'autre (sous-titres approximés, sans transcription)
-    const words = n.querySelectorAll(".syn span"), w0 = 0.9, span = Math.max(1.2, (b - a) - 1.6);
-    words.forEach((w, j) => { const pw = expoOut(prog(u, w0 + span * j / words.length, 0.25)); w.style.opacity = pw; w.style.transform = `translateY(${lerp(14, 0, pw)}px)`; });
+    // synopsis : chaque mot apparaît quand il est dit (alignement), sinon réparti sur la fiche
+    const words = n.querySelectorAll(".syn span"), w0 = 0.9, span = Math.max(1.2, (b - a) - 1.6), wt = S[i][10];
+    words.forEach((w, j) => { const pw = expoOut(prog(wt ? t - wt[j] : u - (w0 + span * j / words.length), 0, 0.22)); w.style.opacity = pw; w.style.transform = `translateY(${lerp(14, 0, pw)}px)`; });
     if (rank === 1) n.querySelectorAll(".ring").forEach((r, j) => { const pr2 = prog(u, 0.05 + j * 0.35, 1.6); const s = lerp(1, 70, expoOut(pr2)); r.style.transform = `scale(${s})`; r.style.opacity = pr2 > 0 ? (1 - pr2) * 0.7 : 0; r.style.borderWidth = (3 / Math.max(1, s / 6)) + "px"; });
   });
 

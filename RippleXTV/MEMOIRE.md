@@ -35,6 +35,12 @@ Dernière mise à jour : 13.12.2026.
 - **Voix off** : texte parlé, phrases courtes, transitions variées (pas de « Numéro dix… numéro neuf… », jugé robotique),
   nombres écrits en lettres, **aucune balise** (`<break>` risque d'être lu à voix haute). Une ligne vide entre les blocs :
   les pauses permettent de caler la vidéo (détection des silences avec ffmpeg, pas de transcription possible ici).
+- **ElevenLabs** : clé enregistrée sur l'environnement de la session (formulaire sécurisé, jamais dans le chat ni le dépôt) ; le proxy l'ajoute à
+  `api.elevenlabs.io` (en-tête `xi-api-key: proxy-injected`). Compte **gratuit** (10 000 caractères/mois) : **les voix de la bibliothèque
+  (dont Mathieu, `GfDgTuUOHHSyKnQXhnYt`) sont refusées par l'API** (402 `paid_plan_required`) → le propriétaire génère la voix dans l'appli.
+  L'**alignement forcé** (`POST /v1/forced-alignment`) marche en gratuit et ne consomme pas de caractères (vérifié le 13.12) :
+  `python3 -I align.py voix.mp3 texte.txt plan.json timings.js` → temps de chaque mot ; la page et `sfx.py` s'y calent (l'image devance la voix de 0,12 s).
+- **Rendu complet** : `bash render.sh page.html voix.mp3 bruitages.wav durée sortie.mp4` (images + mixage v02 + encodage + mesure du volume).
 - **Musique** : ajoutée par le propriétaire dans TikTok (sons sous licence TikTok). **Bruitages** : fabriqués par nous (souffles, impacts, tics), sans problème de droits.
 - **Compétences de motion design** (GitHub, officielles) : `remotion-dev/skills`, `heygen-com/hyperframes` (le propriétaire accepte la note d'utilisation à HeyGen), `LottieFiles/motion-design-skill`.
   À réinstaller dans chaque nouveau conteneur :
@@ -47,10 +53,14 @@ Dernière mise à jour : 13.12.2026.
 
 ## En cours
 
-- **Vidéo Top 10 séries v02 livrée le 13.12** (accroche écrite dès l'image 0, zoom sur l'affiche par série ; v01 jugée « excellente » par le propriétaire) (`exports/2026-12-13_top10-series/`) : voix ElevenLabs « Mathieu » (choisie par le propriétaire),
-  83 s, calage sur les pauses de la voix, bruitages synthétisés, -13,6 LUFS. En attente de son retour (calage à l'écoute).
-- **Vidéo Top 10 films** : 13 affiches reçues par courriel (`work/videos/2026-12-13_top10/affiches/films/`), texte v2 envoyé (`voix-off-films_v2.txt`, ~88 s ; accroche réduite à Fall for Me et Mea Culpa à la voix, Au plaisir de se faire trahir seulement à l'écran) ; en attente de l'audio ElevenLabs (voix Mathieu).
-- Le propriétaire trouve la vidéo des séries « excellente » (13.12). Pistes d'amélioration proposées : texte d'accroche à l'écran dès la 1re image, un 2e plan par série (zoom sur l'affiche) pour que l'image change plus souvent, sous-titres au mot près si la voix est générée avec horodatage (clé ElevenLabs), juger la durée sur la rétention TikTok.
+- **Vidéo Top 10 séries** (`exports/2026-12-13_top10-series/`) : v02 livrée le 13.12 (accroche écrite dès l'image 0, zoom sur l'affiche) ;
+  **v03** le 13.12 = même vidéo, sous-titres et bruitages calés au mot près par l'alignement (v02 : tampon « Mal notées » 1,2 s trop tôt, synopsis approximés).
+  Voix « Mathieu » eleven_v4 (choisie par le propriétaire), 83 s, -13,6 LUFS. Jugée « excellente » (v01).
+- **Vidéo Top 10 films** : page prête (`films.html`, temps provisoires ; accroche à 3 affiches Fall for Me / Mea Culpa / Au plaisir de se faire trahir, tampon « Mal notés »).
+  **En attente de la voix** : le propriétaire la génère dans l'appli ElevenLabs (Mathieu, eleven_v4, texte `voix-off-films_v2.txt`) et l'envoie ;
+  ensuite : `align.py` (plan `plan-films.json`) → `sfx.py` → `render.sh`. Note critique de Monica, O My Darling **non vérifiée** (Rotten Tomatoes inaccessible
+  depuis la session ; « environ 81 % » dans les notes) → affichée « — non vérifiée » ; à confirmer par le propriétaire si possible.
+  Fall for Me : critique très négative confirmée (articles, 0 % sur peu de critiques selon une source) ; pas de note RT affichée.
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
 ## Livré

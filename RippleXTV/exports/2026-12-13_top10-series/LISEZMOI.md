@@ -1,9 +1,13 @@
 # Vidéo « Top 10 séries Netflix aussi brûlantes, et vraiment bonnes »
 
-**v02 (à publier)** : accroche écrite dès la première image (« Ces séries cartonnent. La critique les déteste. ») et
+**v03 (à publier si la v02 n'est pas encore en ligne)** : même vidéo que la v02, mais calée au mot près sur la voix
+(alignement ElevenLabs) : chaque mot du résumé apparaît quand il est dit, le tampon « Mal notées » tombe sur « détestées »
+(il arrivait 1,2 s trop tôt en v02), et les bruitages suivent. Si la v02 est déjà publiée, inutile de la remplacer.
+
+**v02** : accroche écrite dès la première image (« Ces séries cartonnent. La critique les déteste. ») et
 deuxième plan par série (zoom sur un détail de l'affiche au début du résumé, avec un souffle). Sinon identique à la v01.
 
-`RXTV_FR_Top10-series-Netflix_VIDEO_fr_v02.mp4` (et v01) : 1080 × 1920, 30 i/s, 83 s, H.264 + AAC 48 kHz, -13,6 LUFS.
+`RXTV_FR_Top10-series-Netflix_VIDEO_fr_v03.mp4` (et v02, v01) : 1080 × 1920, 30 i/s, 83 s, H.264 + AAC 48 kHz, -13,6 LUFS.
 Voix : ElevenLabs (Mathieu), générée par le propriétaire. Bruitages synthétisés (`work/videos/2026-12-13_top10/sfx.py`), sans droits à gérer.
 Pas de musique : à ajouter dans TikTok au moment de publier, volume bas sous la voix.
 
@@ -29,8 +33,7 @@ Laquelle allez-vous lancer ce soir ?
 
 ## Réserves
 
-- Calage : les changements de série suivent les pauses détectées dans la voix (pas de transcription possible ici). À vérifier à l'écoute.
-- Le synopsis s'affiche mot à mot sur la durée de chaque bloc : c'est une approximation des sous-titres, pas un calage au mot près.
+- v01 et v02 : calage sur les pauses de la voix, synopsis réparti sur la durée du bloc (approximation). Corrigé en v03.
 - Mask Girl : IMDb 7,3 d'après une source secondaire. Altered Carbon : Rotten Tomatoes 65 à 82 % selon la saison.
 
-Source et outils : `work/videos/2026-12-13_top10/` (`series.html`, `frames.cjs`, `sfx.py`, `voix-off.md`).
+Source et outils : `work/videos/2026-12-13_top10/` (`series.html`, `timings-series.js`, `align.py`, `frames.cjs`, `sfx.py`, `render.sh`, `voix-off.md`).

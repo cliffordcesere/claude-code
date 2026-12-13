@@ -1,0 +1,53 @@
+{
+ "hook": {
+  "h2": "Quatre",
+  "h3": "Mea",
+  "h4": "Quatre#1",
+  "h5": "Tout",
+  "h5b": "détestés",
+  "h6": "Alors",
+  "h6b": "Mais"
+ },
+ "items": [
+  {
+   "title_end": "Play.",
+   "syn": "Deux collègues cachent leur couple au bureau… jusqu’à ce qu’une promotion fasse tout exploser."
+  },
+  {
+   "title_end": "Jessie.",
+   "syn": "Un week-end coquin vire au cauchemar : menottée au lit, elle voit son mari mourir d’un coup."
+  },
+  {
+   "title_end": "Boksoon.",
+   "syn": "La meilleure tueuse à gages de Corée… est aussi une mère célibataire dépassée par sa fille ado."
+  },
+  {
+   "title_end": "Chatterley.",
+   "syn": "Son mari revient paralysé de la guerre. Elle tombe amoureuse du garde-chasse."
+  },
+  {
+   "title_end": "Daughter.",
+   "syn": "En vacances en Grèce, une prof devient obsédée par une jeune mère… et son passé refait surface."
+  },
+  {
+   "title_end": "Atlantique.",
+   "syn": "À Dakar, Ada aime Souleiman, parti en mer vers l’Espagne. Puis, la nuit, d’étranges choses commencent."
+  },
+  {
+   "title_end": "Dog.",
+   "syn": "Un éleveur cruel tourmente la femme de son frère, dans le Montana des années vingt."
+  },
+  {
+   "title_end": "Dillruba.",
+   "syn": "Son mari meurt dans une explosion. Fan de romans policiers, elle devient la principale suspecte."
+  },
+  {
+   "title_end": "Hai.",
+   "syn": "Un notable est tué la nuit de ses noces. Dans sa famille, chacun cache un secret."
+  },
+  {
+   "title_end": "Darling.",
+   "syn": "Trois collègues veulent se débarrasser de Monica, qui menace leurs carrières. Rien ne se passe comme prévu."
+  }
+ ]
+}
