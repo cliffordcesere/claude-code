@@ -1,6 +1,6 @@
 # Carrousel RippleXTV — 5 séries Netflix à finir en un week-end — 13.12.2026
 
-7 pages, 1080 × 1350 (4:5), PNG. Source : `work/carrousels/2026-12-13/series-week-end.html` ; export : `node export.cjs series-week-end.html <dossier>`.
+7 pages, 1080 × 1350 (4:5), PNG. **v02 = version avec les affiches** (à publier) ; v01 = version texte seul. Source : `work/carrousels/2026-12-13/series-week-end.html` ; export : `node export.cjs series-week-end.html <dossier>`.
 
 ## Description à coller
 
@@ -23,3 +23,9 @@ Laquelle avez-vous déjà vue ?
 | Unorthodox (2020) | Emmy de la réalisation (Maria Schrader) | Television Academy, Jerusalem Post |
 
 Non vérifié : la disponibilité de chaque série dans le catalogue Netflix d'Haïti ou de France (ce sont des séries originales Netflix, en principe proposées partout). Titre français « Dans leur regard » : de mémoire.
+
+## v02 — affiches
+
+- Affiches envoyées par le propriétaire (captures), dans `work/carrousels/2026-12-13/images/01…05.jpg`. Elles appartiennent à Netflix ; usage courant pour des recommandations, risque faible mais non nul.
+- Mise en page : affiche en haut de page, fondue dans le noir ; texte sur fond Abyss uni, pour ne pas mélanger le texte des affiches et le nôtre (essai plein fond écarté pour cette raison).
+- Quatre affiches sur cinq font 455 à 640 px de large : agrandies 2 à 3 fois, elles sont un peu douces. Adolescence (1 500 px) est nette.
