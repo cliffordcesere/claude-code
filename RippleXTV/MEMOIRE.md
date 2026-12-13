@@ -49,7 +49,8 @@ Dernière mise à jour : 13.12.2026.
 
 - **Vidéo Top 10 séries v01 livrée le 13.12** (`exports/2026-12-13_top10-series/`) : voix ElevenLabs « Mathieu » (choisie par le propriétaire),
   83 s, calage sur les pauses de la voix, bruitages synthétisés, -13,6 LUFS. En attente de son retour (calage à l'écoute).
-- **Vidéo Top 10 films** : ensuite. Manquent les 13 affiches ; le texte est à réécrire dans le style de la v2.
+- **Vidéo Top 10 films** : 13 affiches reçues par courriel (`work/videos/2026-12-13_top10/affiches/films/`), texte v2 envoyé (`voix-off-films_v2.txt`, ~88 s ; accroche réduite à Fall for Me et Mea Culpa à la voix, Au plaisir de se faire trahir seulement à l'écran) ; en attente de l'audio ElevenLabs (voix Mathieu).
+- Le propriétaire trouve la vidéo des séries « excellente » (13.12). Pistes d'amélioration proposées : texte d'accroche à l'écran dès la 1re image, un 2e plan par série (zoom sur l'affiche) pour que l'image change plus souvent, sous-titres au mot près si la voix est générée avec horodatage (clé ElevenLabs), juger la durée sur la rétention TikTok.
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
 ## Livré
