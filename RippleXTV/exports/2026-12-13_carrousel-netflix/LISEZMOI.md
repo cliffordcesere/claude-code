@@ -32,6 +32,21 @@ Quelle série mérite vraiment sa place ?
 #RippleXTV #Netflix #Series #SquidGame #Haiti
 ```
 
+## Édition Official (anglais)
+
+Fichiers `RXTV_GLOBAL_Netflix-numbers_CARROUSEL_en_v01_01…08.png` : même contenu traduit, titres originaux (Wednesday, Bridgerton), chiffres au format anglais (252.1M), slogan « Cinema That Leaves an Impact. ».
+Export : `node export.cjs "carrousel.html#GLOBAL" <dossier>`.
+
+```text
+What the numbers say.
+
+Netflix’s most-watched series of all time, how Netflix counts them, and what these rankings don’t tell you.
+
+Which series truly deserves its spot?
+—
+#RippleXTV #Netflix #TVSeries #SquidGame #Adolescence
+```
+
 ## Chiffres retenus et vérification
 
 | Donnée | Valeur | Source |

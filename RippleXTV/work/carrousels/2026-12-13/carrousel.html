@@ -100,8 +100,52 @@ const C = [{
   ],
 }];
 
-// Édition : carrousel.html (France) ou carrousel.html#HT (Haïti) ; même contenu, en français.
-const ED = location.hash === "#HT" ? { code: "HT", label: "HAÏTI" } : { code: "FR", label: "FRANCE" };
+// Official / Global edition, in English (same figures and sources).
+const C_EN = [{
+  id: "Netflix-numbers",
+  slides: [
+    { type: "cover", kicker: "Netflix · Series", title: "What the<br>numbers say", titleSize: 84,
+      lead: "Netflix’s most-watched series, and what its rankings don’t tell you.",
+      meta: "Figures published by Netflix" },
+    { type: "text", kicker: "How it’s counted",
+      body: "For Netflix, a <b>view</b> is hours watched divided by the season’s runtime. Its all-time rankings count views in the <b>first 91 days</b>, and each season is ranked separately.",
+      meta: "Method in use since June 2023" },
+    { type: "list", kicker: "All-time podiums",
+      cats: [
+        ["English", [["01", "Wednesday", "Season 1", "252.1M"], ["02", "Adolescence", "Limited series", "142.6M"], ["03", "Stranger Things", "Season 4", "140.7M"]]],
+        ["Non-English", [["01", "Squid Game", "Season 1", "265.2M"], ["02", "Squid Game", "Season 2", "192.6M"], ["03", "Squid Game", "Season 3", "145.8M"]]],
+      ],
+      meta: "Views in the first 91 days · two separate rankings" },
+    { type: "idea", num: "265.2M", numSize: 128, h2: "A Korean series<br>on top",
+      body: "In its first 91 days, no season of a Netflix series has drawn more views than the first season of <em>Squid Game</em>. Its three seasons take the entire non-English podium.",
+      meta: "Squid Game · Hwang Dong-hyuk" },
+    { type: "idea", num: "4 × 1", h2: "Four episodes,<br>one shot each",
+      body: "Each episode of <em>Adolescence</em> is filmed in a single continuous shot. Second in the English ranking, it is also one of the shortest series on the podium. For the same hours watched, a shorter season earns more views: the formula favors short formats.",
+      meta: "Adolescence (2025) · Dir. Philip Barantini" },
+    { type: "idea", num: "104M", numSize: 128, h2: "2026, first half",
+      body: "According to Netflix’s report, <em>His & Hers</em> was its most-watched series from January to June 2026 (104 million views), ahead of <em>Bridgerton</em> Season 4 (100 million).",
+      meta: "Netflix “What We Watched” report, July 2026" },
+    { type: "reading", kicker: "Our take",
+      quote: "These rankings measure a launch, not a legacy. Ninety-one days capture the moment; only time will judge the work." },
+    { type: "sources",
+      items: ["Netflix Tudum, “Most Popular” lists", "Netflix, “What We Watched”, first half of 2026", "The Hollywood Reporter (definition of a view)", "Statista · Variety · What’s on Netflix"],
+      credits: "Series cited: Wednesday; Adolescence; Stranger Things; Squid Game; His & Hers; Bridgerton. Rankings checked: November 2026." },
+  ],
+}];
+
+// Édition : carrousel.html (France), carrousel.html#HT (Haïti, en français), carrousel.html#GLOBAL (Official, en anglais).
+const EDITIONS = {
+  "": { code: "FR", label: "FRANCE", lang: "fr" },
+  "#HT": { code: "HT", label: "HAÏTI", lang: "fr" },
+  "#GLOBAL": { code: "GLOBAL", label: "OFFICIAL", lang: "en" },
+};
+const ED = EDITIONS[location.hash] || EDITIONS[""];
+const UI = {
+  fr: { note: "Composition typographique, aucune image de série. Sans lien avec Netflix.", slogan: "L’empreinte cinématographique." },
+  en: { note: "Typographic composition, no series images. Not affiliated with Netflix.", slogan: "Cinema That Leaves an Impact." },
+}[ED.lang];
+const typo = ED.lang === "fr" ? fr : (s => s);
+document.documentElement.lang = ED.lang;
 const MONO = "../../../assets/logos/RXTV_monogramme_blanc_v01.svg";
 function slide(c, s, i, n) {
   const head = `<div class="head"><div class="brand"><img src="${MONO}" alt="">RIPPLEXTV · ${ED.label}</div><div>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</div></div>`;
@@ -121,11 +165,11 @@ function slide(c, s, i, n) {
   } else if (s.type === "reading") {
     z = `<div class="kicker">${s.kicker}</div><div class="rule"></div><div class="quote">${s.quote}</div>`;
   } else if (s.type === "sources") {
-    z = `<div class="kicker">Sources</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>Composition typographique, aucune image de série. Sans lien avec Netflix.</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>L’empreinte cinématographique.</div></div>`;
+    z = `<div class="kicker">Sources</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>${UI.note}</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>${UI.slogan}</div></div>`;
   }
-  return `<div class="slide t-${s.type}" data-name="RXTV_${ED.code}_${c.id}_CARROUSEL_fr_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${fr(z)}</div></div>`;
+  return `<div class="slide t-${s.type}" data-name="RXTV_${ED.code}_${c.id}_CARROUSEL_${ED.lang}_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${typo(z)}</div></div>`;
 }
-document.body.insertAdjacentHTML("beforeend", C.map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
+document.body.insertAdjacentHTML("beforeend", (ED.lang === "en" ? C_EN : C).map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
 </script>
 </body>
 </html>
