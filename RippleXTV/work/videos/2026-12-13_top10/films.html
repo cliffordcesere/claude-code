@@ -20,45 +20,45 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
   /* En-tête (zone sûre : y >= 160) */
-  #head { position: absolute; left: 64px; right: 64px; top: 168px; display: flex; justify-content: space-between; align-items: center;
+  #head { position: absolute; left: 64px; right: 64px; top: 196px; display: flex; justify-content: space-between; align-items: center;
           font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--white); text-transform: uppercase; z-index: 20; }
   #head .brand { display: flex; align-items: center; gap: 14px; }
   #head img { height: 34px; }
   #head .adulte { border: 1.5px solid rgba(240,242,245,.6); padding: 7px 10px; font-size: 20px; color: var(--body); }
 
   /* Fiche série */
-  .item .poster { position: absolute; left: 270px; top: 240px; width: 540px; height: 800px; border-radius: 10px; overflow: hidden;
+  .item .poster { position: absolute; left: 299px; top: 262px; width: 482px; height: 714px; border-radius: 10px; overflow: hidden;
                   box-shadow: 0 30px 80px rgba(0,0,0,.6); }
   .item .poster div { position: absolute; inset: 0; background-size: cover; background-position: center; }
-  .item .rank { position: absolute; left: 44px; top: 850px; font: 700 230px/1 "Syne"; color: var(--cobalt); letter-spacing: -.02em;
+  .item .rank { position: absolute; left: 44px; top: 772px; font: 700 230px/1 "Syne"; color: var(--cobalt); letter-spacing: -.02em;
                 text-shadow: 0 10px 40px rgba(0,0,0,.7); transform-origin: 30% 70%; }
-  .item .kick { position: absolute; left: 64px; top: 1066px; font: 400 24px/1 "Space Mono"; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
-  .item .title { position: absolute; left: 64px; top: 1100px; width: 870px; font: 700 66px/1.05 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
-  .item .meta { position: absolute; left: 64px; font: 400 24px/1.3 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; }
+  .item .kick { position: absolute; left: 64px; top: 988px; font: 400 22px/1 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; white-space: nowrap; }
+  .item .kick b { color: var(--cyan); font-weight: 400; }
+  .item .title { position: absolute; left: 64px; top: 1022px; width: 850px; font: 700 62px/1.05 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
   .item .gauges { position: absolute; left: 64px; width: 856px; display: flex; gap: 40px; }
   .gauge { flex: 1; }
   .gauge .glab { font: 400 20px/1.2 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; }
-  .gauge .val { font: 700 64px/1 "Syne"; margin-top: 10px; }
+  .gauge .val { font: 700 56px/1 "Syne"; margin-top: 10px; }
   .gauge .val small { font: 400 26px/1 "Space Mono"; color: var(--meta); margin-left: 6px; }
   .gauge .bar { position: relative; height: 6px; background: rgba(240,242,245,.14); margin-top: 14px; border-radius: 3px; overflow: hidden; }
   .gauge .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--white); border-radius: 3px; }
   .gauge .bar b { position: absolute; top: 0; bottom: 0; background: rgba(240,242,245,.45); }
   .gauge.imdb .bar i { background: var(--cyan); }
-  .item .syn { position: absolute; left: 64px; width: 856px; font: 600 38px/1.3 "Inter"; color: var(--white); }
+  .item .syn { position: absolute; left: 64px; width: 856px; font: 600 36px/1.28 "Inter"; color: var(--white); }
   .syn span { display: inline-block; white-space: pre; }
-  .ring { position: absolute; left: 150px; top: 965px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 3px solid var(--cyan); }
+  .ring { position: absolute; left: 150px; top: 887px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 3px solid var(--cyan); }
 
   /* Accroche */
   .full { position: absolute; inset: 0; background-size: cover; background-position: center; }
-  .big { position: absolute; left: 0; right: 0; text-align: center; font: 700 300px/1 "Syne"; letter-spacing: -.02em; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font: 700 260px/1 "Syne"; letter-spacing: -.02em; }
   .lab { position: absolute; left: 0; right: 0; text-align: center; font: 400 30px/1.3 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
   .htitle { position: absolute; left: 64px; width: 900px; font: 700 96px/1.02 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
   .pair { position: absolute; top: 600px; width: 420px; height: 622px; border-radius: 10px; background-size: cover; background-position: center; filter: grayscale(.75) brightness(.8); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-  .trio { position: absolute; top: 640px; width: 300px; height: 444px; border-radius: 10px; background-size: cover; background-position: center; filter: grayscale(.75) brightness(.8); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-  .tl { top: 1104px; width: 300px; right: auto; font-size: 21px; line-height: 1.25; }
-  .tn { position: absolute; top: 1172px; width: 300px; text-align: center; font: 700 52px/1 "Syne"; }
+  .trio { position: absolute; top: 640px; width: 280px; height: 414px; border-radius: 10px; background-size: cover; background-position: center; filter: grayscale(.75) brightness(.8); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .tl { top: 1074px; width: 280px; right: auto; font-size: 21px; line-height: 1.25; }
+  .tn { position: absolute; top: 1142px; width: 280px; text-align: center; font: 700 52px/1 "Syne"; }
   .tn small { font: 400 22px/1 "Space Mono"; color: var(--meta); margin-left: 4px; }
-  .stamp { position: absolute; left: 140px; top: 1290px; width: 800px; padding: 22px 0; text-align: center; border: 5px solid var(--white); font: 700 92px/1 "Syne"; letter-spacing: .04em; text-transform: uppercase; }
+  .stamp { position: absolute; left: 100px; top: 1262px; width: 760px; padding: 22px 0; text-align: center; border: 5px solid var(--white); font: 700 92px/1 "Syne"; letter-spacing: .04em; text-transform: uppercase; }
   .mosaic { position: absolute; left: -120px; top: -200px; width: 1320px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; transform: rotate(-8deg); }
   #hook { position: absolute; left: 64px; width: 952px; top: 260px; font: 700 64px/1.04 "Syne"; text-transform: uppercase; letter-spacing: .01em; z-index: 15;
           text-shadow: 0 6px 30px rgba(0,0,0,.8); }
@@ -127,26 +127,26 @@ S.forEach(s => addBg(s[6], P + s[6] + ".jpg"));
 // Accroche
 const H = {};
 H.a = scenes.appendChild($(`<div class="layer"><div class="full" style="background-image:url(${HOOK.a});filter:brightness(.55)"></div>
-  <div class="lab" style="top:1480px;font-size:34px;color:var(--white)">Fall for Me · film Netflix</div></div>`));
+  <div class="lab" style="top:1340px;font-size:34px;color:var(--white)">Fall for Me · film Netflix</div></div>`));
 H.b = scenes.appendChild($(`<div class="layer"><div class="lab" style="top:700px">Fall for Me · note du public (IMDb)</div>
   <div class="big" style="top:780px">4,8</div><div class="lab" style="top:1110px;font-size:44px">/ 10</div></div>`));
 H.c = scenes.appendChild($(`<div class="layer"><div class="full" style="background-image:url(${HOOK.b});filter:brightness(.55)"></div>
-  <div class="lab" style="top:1480px;font-size:34px;color:var(--white)">Mea Culpa · film Netflix</div></div>`));
+  <div class="lab" style="top:1340px;font-size:34px;color:var(--white)">Mea Culpa · film Netflix</div></div>`));
 H.d = scenes.appendChild($(`<div class="layer"><div class="lab" style="top:700px">Mea Culpa · note du public (IMDb)</div>
   <div class="big" style="top:780px">4,2</div><div class="lab" style="top:1110px;font-size:44px">/ 10</div>
   <div class="lab" style="top:1230px;font-size:26px">Critique · Rotten Tomatoes : 19 %</div></div>`));
 H.e = scenes.appendChild($(`<div class="layer">
-  <div class="trio" style="left:60px;background-image:url(${HOOK.a})"></div>
-  <div class="trio" style="left:390px;background-image:url(${HOOK.b})"></div>
-  <div class="trio" style="left:720px;background-image:url(${HOOK.c})"></div>
-  <div class="lab tl" style="left:60px">Fall for Me</div><div class="lab tl" style="left:390px">Mea Culpa</div><div class="lab tl" style="left:720px">Au plaisir de se faire trahir</div>
-  <div class="tn" style="left:60px">4,8<small>/10</small></div><div class="tn" style="left:390px">4,2<small>/10</small></div><div class="tn" style="left:720px">4,2<small>/10</small></div>
+  <div class="trio" style="left:50px;background-image:url(${HOOK.a})"></div>
+  <div class="trio" style="left:345px;background-image:url(${HOOK.b})"></div>
+  <div class="trio" style="left:640px;background-image:url(${HOOK.c})"></div>
+  <div class="lab tl" style="left:50px">Fall for Me</div><div class="lab tl" style="left:345px">Mea Culpa</div><div class="lab tl" style="left:640px">Au plaisir de se faire trahir</div>
+  <div class="tn" style="left:50px">4,8<small>/10</small></div><div class="tn" style="left:345px">4,2<small>/10</small></div><div class="tn" style="left:640px">4,2<small>/10</small></div>
   <div class="stamp">Mal notés</div></div>`));
 H.f = scenes.appendChild($(`<div class="layer"><div class="mosaic">${S.concat(S).map(s => `<div style="background-image:url(${P + s[6]}.jpg)"></div>`).join("")}</div>
   <div class="layer" style="background:linear-gradient(to bottom, rgba(8,9,12,.55), rgba(8,9,12,.92) 55%)"></div>
-  <div class="htitle" id="h6a" style="top:900px">10 films<br>Netflix aussi<br>brûlants.</div>
-  <div class="htitle" id="h6b" style="top:1230px;color:var(--cyan)">Vraiment<br>bons.</div>
-  <div class="lab" id="h6c" style="top:1470px;text-align:left;left:64px;font-size:24px">Classés selon la note du public (IMDb)</div></div>`));
+  <div class="htitle" id="h6a" style="top:820px">10 films<br>Netflix aussi<br>brûlants.</div>
+  <div class="htitle" id="h6b" style="top:1140px;color:var(--cyan)">Vraiment<br>bons.</div>
+  <div class="lab" id="h6c" style="top:1372px;text-align:left;left:64px;font-size:24px">Classés selon la note du public (IMDb)</div></div>`));
 
 // Fiches
 const ITEMS = S.map(s => {
@@ -157,9 +157,8 @@ const ITEMS = S.map(s => {
     <div class="poster"><div style="background-image:url(${P + file}.jpg)"></div></div>
     ${rank === 1 ? `<div class="ring"></div><div class="ring"></div><div class="ring"></div>` : ""}
     <div class="rank">${rank}</div>
-    <div class="kick">${kick}</div>
+    <div class="kick">${kick ? `<b>${kick}</b> · ` : ""}<span class="meta"></span></div>
     <div class="title">${title}</div>
-    <div class="meta"></div>
     <div class="gauges">
       <div class="gauge imdb"><div class="glab">Public · IMDb</div><div class="val"><span class="num">0</span><small>/10</small></div><div class="bar"><i></i></div></div>
       <div class="gauge rt"><div class="glab">Critique · Rotten Tomatoes</div><div class="val">${rtTxt}</div><div class="bar"><i></i>${Array.isArray(rt) && rt.length > 1 ? "<b></b>" : ""}</div></div>
@@ -174,18 +173,17 @@ const ITEMS = S.map(s => {
 let LAID = false;
 function layout() { ITEMS.forEach(n => {
   const t = n.querySelector(".title"), h = t.offsetHeight;
-  const y = 1100 + h + 12;
-  n.querySelector(".meta").style.top = y + "px";
-  n.querySelector(".gauges").style.top = (y + 56) + "px";
-  n.querySelector(".syn").style.top = (y + 52 + 140) + "px";
+  const y = 1022 + h + 14;   // zone sûre TikTok : rien d'essentiel sous 1440 px (nom, description, son)
+  n.querySelector(".gauges").style.top = y + "px";
+  n.querySelector(".syn").style.top = (y + 126) + "px";
 }); }
 
 // Fin
 const O = scenes.appendChild($(`<div class="layer">
-  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:470px;top:560px;width:140px">
-  <div class="htitle" style="top:820px;text-align:center;left:64px;width:952px;font-size:78px">Lequel allez‑vous lancer ce soir ?</div>
-  <div class="lab" style="top:1180px;font-size:34px;color:var(--white)">Dites-le en commentaire</div>
-  <div class="lab" style="top:1480px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 13.12.2026</div></div>`));
+  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:420px;top:560px;width:140px">
+  <div class="htitle" style="top:820px;text-align:center;left:64px;width:852px;font-size:74px">Lequel allez‑vous lancer ce soir ?</div>
+  <div class="lab" style="top:1180px;left:64px;right:164px;font-size:34px;color:var(--white)">Dites-le en commentaire</div>
+  <div class="lab" style="top:1330px;left:64px;right:164px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 13.12.2026</div></div>`));
 
 // ---------------------------------------------------------------------------
 // Rendu déterministe : tout ce qui est visible est une fonction de t.

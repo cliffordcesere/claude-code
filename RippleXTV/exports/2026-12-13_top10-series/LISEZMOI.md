@@ -3,6 +3,8 @@
 **v03 (à publier si la v02 n'est pas encore en ligne)** : même vidéo que la v02, mais calée au mot près sur la voix
 (alignement ElevenLabs) : chaque mot du résumé apparaît quand il est dit, le tampon « Mal notées » tombe sur « détestées »
 (il arrivait 1,2 s trop tôt en v02), et les bruitages suivent. Si la v02 est déjà publiée, inutile de la remplacer.
+Mise en page remontée pour l'interface TikTok : chaque fiche finit au-dessus de 1 440 px (la fin des résumés de la v02
+passait sous le nom et la description), rien d'essentiel dans la colonne des boutons à droite.
 
 **v02** : accroche écrite dès la première image (« Ces séries cartonnent. La critique les déteste. ») et
 deuxième plan par série (zoom sur un détail de l'affiche au début du résumé, avec un souffle). Sinon identique à la v01.
@@ -28,7 +30,9 @@ Laquelle allez-vous lancer ce soir ?
 ## Contrôles
 
 - Images vérifiées sur 18 instants de la vidéo finale (accroche, chaque série, fin).
-- Textes dans la zone sûre de TikTok (rien d'essentiel au-dessus de 160 px ni sous 1 600 px, ni dans les 160 px de droite).
+- Zone sûre TikTok (v03) : rien d'essentiel au-dessus de 160 px, sous 1 440 px, ni à droite de 940 px sous 840 px ;
+  mesuré par script sur chaque fiche (bas le plus bas : 1 365 px) et contrôlé sur images avec un calque des zones.
+  La v02 utilisait une marge du bas trop juste (1 600 px).
 - Volume mesuré : -13,6 LUFS intégrés, crête -0,7 dBFS.
 
 ## Réserves

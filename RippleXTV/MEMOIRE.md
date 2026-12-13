@@ -40,6 +40,10 @@ Dernière mise à jour : 13.12.2026.
   (dont Mathieu, `GfDgTuUOHHSyKnQXhnYt`) sont refusées par l'API** (402 `paid_plan_required`) → le propriétaire génère la voix dans l'appli.
   L'**alignement forcé** (`POST /v1/forced-alignment`) marche en gratuit et ne consomme pas de caractères (vérifié le 13.12) :
   `python3 -I align.py voix.mp3 texte.txt plan.json timings.js` → temps de chaque mot ; la page et `sfx.py` s'y calent (l'image devance la voix de 0,12 s).
+- **Zone sûre TikTok** (vidéo 1080 × 1920) : rien d'essentiel au-dessus de 160 px, sous 1 440 px, ni à droite de 940 px sous 840 px.
+  Mesuré le 13.12 sur une capture du fil du propriétaire (téléphone 20:9) : onglets ≈ 50–130 px, colonne des boutons à partir de x ≈ 945 et
+  y ≈ 1 040, nom et description à partir de ≈ 1 800 px ; nos marges sont plus prudentes pour les téléphones moins hauts.
+  Contrôle : calque des zones sur les images + mesure des blocs de texte par script.
 - **Rendu complet** : `bash render.sh page.html voix.mp3 bruitages.wav durée sortie.mp4` (images + mixage v02 + encodage + mesure du volume).
 - **Musique** : ajoutée par le propriétaire dans TikTok (sons sous licence TikTok). **Bruitages** : fabriqués par nous (souffles, impacts, tics), sans problème de droits.
 - **Compétences de motion design** (GitHub, officielles) : `remotion-dev/skills`, `heygen-com/hyperframes` (le propriétaire accepte la note d'utilisation à HeyGen), `LottieFiles/motion-design-skill`.
