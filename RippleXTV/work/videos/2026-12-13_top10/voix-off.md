@@ -81,7 +81,7 @@ Lequel allez-vous regarder ce soir ? Dites-le en commentaire.
 
 | # | Film | IMDb | Rotten Tomatoes |
 |---|---|---|---|
-| 1 | Monica, O My Darling | 7,4 | environ 81 % |
+| 1 | Monica, O My Darling | 7,4 | 81 % (16 critiques ; vérifié le 13.12, capture du propriétaire) |
 | 2 | Raat Akeli Hai | 7,2 | 100 % |
 | 3 | Haseen Dillruba | 6,9 | 62 % |
 | 4 | The Power of the Dog | 6,8 | 94 % |

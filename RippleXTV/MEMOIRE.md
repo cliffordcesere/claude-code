@@ -58,8 +58,8 @@ Dernière mise à jour : 13.12.2026.
   Voix « Mathieu » eleven_v4 (choisie par le propriétaire), 83 s, -13,6 LUFS. Jugée « excellente » (v01).
 - **Vidéo Top 10 films** : page prête (`films.html`, temps provisoires ; accroche à 3 affiches Fall for Me / Mea Culpa / Au plaisir de se faire trahir, tampon « Mal notés »).
   **En attente de la voix** : le propriétaire la génère dans l'appli ElevenLabs (Mathieu, eleven_v4, texte `voix-off-films_v2.txt`) et l'envoie ;
-  ensuite : `align.py` (plan `plan-films.json`) → `sfx.py` → `render.sh`. Note critique de Monica, O My Darling **non vérifiée** (Rotten Tomatoes inaccessible
-  depuis la session ; « environ 81 % » dans les notes) → affichée « — non vérifiée » ; à confirmer par le propriétaire si possible.
+  ensuite : `align.py` (plan `plan-films.json`) → `sfx.py` → `render.sh`. Note critique de Monica, O My Darling : **81 %** (16 critiques), vérifiée le 13.12
+  sur une capture du propriétaire (attention : *Monica*, 2023, 84 %, est un autre film).
   Fall for Me : critique très négative confirmée (articles, 0 % sur peu de critiques selon une source) ; pas de note RT affichée.
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
