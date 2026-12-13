@@ -100,9 +100,11 @@ const C = [{
   ],
 }];
 
+// Édition : carrousel.html (France) ou carrousel.html#HT (Haïti) ; même contenu, en français.
+const ED = location.hash === "#HT" ? { code: "HT", label: "HAÏTI" } : { code: "FR", label: "FRANCE" };
 const MONO = "../../../assets/logos/RXTV_monogramme_blanc_v01.svg";
 function slide(c, s, i, n) {
-  const head = `<div class="head"><div class="brand"><img src="${MONO}" alt="">RIPPLEXTV · FRANCE</div><div>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</div></div>`;
+  const head = `<div class="head"><div class="brand"><img src="${MONO}" alt="">RIPPLEXTV · ${ED.label}</div><div>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</div></div>`;
   let z = "";
   if (s.type === "cover") {
     z = `<div class="kicker">${s.kicker}</div><div class="title"${s.titleSize ? ` style="font-size:${s.titleSize}px"` : ""}>${s.title}</div><div class="rule"></div><div class="lead">${s.lead}</div><div class="meta" style="margin-top:40px">${s.meta}</div>`;
@@ -121,7 +123,7 @@ function slide(c, s, i, n) {
   } else if (s.type === "sources") {
     z = `<div class="kicker">Sources</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>Composition typographique, aucune image de série. Sans lien avec Netflix.</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>L’empreinte cinématographique.</div></div>`;
   }
-  return `<div class="slide t-${s.type}" data-name="RXTV_FR_${c.id}_CARROUSEL_fr_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${fr(z)}</div></div>`;
+  return `<div class="slide t-${s.type}" data-name="RXTV_${ED.code}_${c.id}_CARROUSEL_fr_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${fr(z)}</div></div>`;
 }
 document.body.insertAdjacentHTML("beforeend", C.map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
 </script>

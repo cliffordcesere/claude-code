@@ -17,6 +17,21 @@ Quelle série mérite vraiment sa place ?
 #RippleXTV #Netflix #Series #SquidGame #Adolescence
 ```
 
+## Édition Haïti
+
+Fichiers `RXTV_HT_Netflix-chiffres_CARROUSEL_fr_v01_01…08.png` : même contenu, en français, en-tête « RIPPLEXTV · HAÏTI ».
+Export : `node export.cjs "carrousel.html#HT" <dossier>`. Netflix ne publie pas de chiffres propres à Haïti dans les sources consultées : rien n'a été ajouté.
+
+```text
+Netflix : ce que disent les chiffres.
+
+Les séries les plus vues de l’histoire de Netflix, comment elles sont comptées, et ce que ces classements ne disent pas.
+
+Quelle série mérite vraiment sa place ?
+—
+#RippleXTV #Netflix #Series #SquidGame #Haiti
+```
+
 ## Chiffres retenus et vérification
 
 | Donnée | Valeur | Source |
