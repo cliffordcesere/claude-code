@@ -60,11 +60,10 @@ Dernière mise à jour : 13.12.2026.
 - **Vidéo Top 10 séries** (`exports/2026-12-13_top10-series/`) : v02 livrée le 13.12 (accroche écrite dès l'image 0, zoom sur l'affiche) ;
   **v03** le 13.12 = même vidéo, sous-titres et bruitages calés au mot près par l'alignement (v02 : tampon « Mal notées » 1,2 s trop tôt, synopsis approximés).
   Voix « Mathieu » eleven_v4 (choisie par le propriétaire), 83 s, -13,6 LUFS. Jugée « excellente » (v01).
-- **Vidéo Top 10 films** : page prête (`films.html`, temps provisoires ; accroche à 3 affiches Fall for Me / Mea Culpa / Au plaisir de se faire trahir, tampon « Mal notés »).
-  **En attente de la voix** : le propriétaire la génère dans l'appli ElevenLabs (Mathieu, eleven_v4, texte `voix-off-films_v2.txt`) et l'envoie ;
-  ensuite : `align.py` (plan `plan-films.json`) → `sfx.py` → `render.sh`. Note critique de Monica, O My Darling : **81 %** (16 critiques), vérifiée le 13.12
-  sur une capture du propriétaire (attention : *Monica*, 2023, 84 %, est un autre film).
-  Fall for Me : critique très négative confirmée (articles, 0 % sur peu de critiques selon une source) ; pas de note RT affichée.
+- **Vidéo Top 10 films v01** (13.12) : voix Mathieu eleven_v4 du propriétaire (84,4 s), calée au mot près (512 mots), même mise en page
+  que les séries v03 (`exports/2026-12-13_top10-films/`). Note critique de Monica, O My Darling : 81 % (16 critiques), vérifiée sur
+  capture du propriétaire (*Monica*, 2023, 84 %, est un autre film). **Réserve : Atlantique sur Netflix France non vérifié**
+  (droits France exclus de l'accord mondial, Netflix France prévu 36 mois après la sortie salle d'oct. 2019).
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
 ## Livré
