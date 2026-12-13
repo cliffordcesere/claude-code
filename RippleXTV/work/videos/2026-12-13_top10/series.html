@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>RippleXTV — Top 10 séries Netflix</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-400-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  :root { --abyss: #08090C; --cobalt: #0052FF; --cyan: #00D2FF; --white: #F0F2F5; --meta: #8B949E; --body: #D5D9DF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--abyss); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--abyss); color: var(--white); font-family: Inter; }
+  .layer { position: absolute; inset: 0; will-change: transform, opacity; }
+
+  /* Ambiance : affiche floue et assombrie, voile, grain */
+  .bg { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(38px) brightness(.42) saturate(1.15); }
+  #veil { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 35%, rgba(8,9,12,0) 0%, rgba(8,9,12,.55) 65%, rgba(8,9,12,.9) 100%); }
+  #grain { position: absolute; inset: -40px; opacity: .10; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* En-tête (zone sûre : y >= 160) */
+  #head { position: absolute; left: 64px; right: 64px; top: 168px; display: flex; justify-content: space-between; align-items: center;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--white); text-transform: uppercase; z-index: 20; }
+  #head .brand { display: flex; align-items: center; gap: 14px; }
+  #head img { height: 34px; }
+  #head .adulte { border: 1.5px solid rgba(240,242,245,.6); padding: 7px 10px; font-size: 20px; color: var(--body); }
+
+  /* Fiche série */
+  .item .poster { position: absolute; left: 270px; top: 240px; width: 540px; height: 800px; border-radius: 10px; overflow: hidden;
+                  box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .item .poster div { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .item .rank { position: absolute; left: 44px; top: 850px; font: 700 230px/1 "Syne"; color: var(--cobalt); letter-spacing: -.02em;
+                text-shadow: 0 10px 40px rgba(0,0,0,.7); transform-origin: 30% 70%; }
+  .item .kick { position: absolute; left: 64px; top: 1066px; font: 400 24px/1 "Space Mono"; letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; }
+  .item .title { position: absolute; left: 64px; top: 1100px; width: 870px; font: 700 66px/1.05 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  .item .meta { position: absolute; left: 64px; font: 400 24px/1.3 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; }
+  .item .gauges { position: absolute; left: 64px; width: 856px; display: flex; gap: 40px; }
+  .gauge { flex: 1; }
+  .gauge .glab { font: 400 20px/1.2 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; }
+  .gauge .val { font: 700 64px/1 "Syne"; margin-top: 10px; }
+  .gauge .val small { font: 400 26px/1 "Space Mono"; color: var(--meta); margin-left: 6px; }
+  .gauge .bar { position: relative; height: 6px; background: rgba(240,242,245,.14); margin-top: 14px; border-radius: 3px; overflow: hidden; }
+  .gauge .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--white); border-radius: 3px; }
+  .gauge .bar b { position: absolute; top: 0; bottom: 0; background: rgba(240,242,245,.45); }
+  .gauge.imdb .bar i { background: var(--cyan); }
+  .item .syn { position: absolute; left: 64px; width: 856px; font: 600 38px/1.3 "Inter"; color: var(--white); }
+  .syn span { display: inline-block; white-space: pre; }
+  .ring { position: absolute; left: 150px; top: 965px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 3px solid var(--cyan); }
+
+  /* Accroche */
+  .full { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font: 700 300px/1 "Syne"; letter-spacing: -.02em; }
+  .lab { position: absolute; left: 0; right: 0; text-align: center; font: 400 30px/1.3 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
+  .htitle { position: absolute; left: 64px; width: 900px; font: 700 96px/1.02 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  .pair { position: absolute; top: 420px; width: 420px; height: 622px; border-radius: 10px; background-size: cover; background-position: center; filter: grayscale(.75) brightness(.8); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .stamp { position: absolute; left: 140px; top: 1110px; width: 800px; padding: 22px 0; text-align: center; border: 5px solid var(--white); font: 700 92px/1 "Syne"; letter-spacing: .04em; text-transform: uppercase; }
+  .mosaic { position: absolute; left: -120px; top: -200px; width: 1320px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; transform: rotate(-8deg); }
+  .mosaic div { height: 380px; border-radius: 8px; background-size: cover; background-position: center; }
+</style>
+<body>
+<div id="stage">
+  <div id="bgs"></div>
+  <div id="veil"></div>
+  <div id="scenes"></div>
+  <div id="head"><div class="brand"><img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">RIPPLEXTV · TOP 10 SÉRIES NETFLIX</div><div class="adulte">Pour adultes</div></div>
+  <div id="grain"></div>
+</div>
+<script>
+// ---------------------------------------------------------------------------
+// Données. Temps en secondes, calés sur les pauses de la voix (voix-series_v2.mp3).
+const DUR = 83.0;
+const P = "affiches/series/";
+const HOOK = { sexlife: P + "sex-life.jpg", obsession: P + "obsession.jpg" };
+const T = { h1: 0, h2: 1.10, h3: 2.88, h4: 3.83, h5: 5.80, h5b: 7.55, h6: 9.55, h6b: 12.25, items: 13.93, outro: 80.05 };
+const S = [
+  // [rang, titre, méta, synopsis (= texte dit), IMDb, RT critique (null = pas de note), fichier, début, fin]
+  [10, "Sexify", "Pologne · 2021–2023", "Une étudiante invente une appli sur le plaisir féminin… sans rien y connaître.", 6.5, null, "sexify", 13.93, 20.42],
+  [9, "Sombre désir", "Mexique · 2020–2022", "Une prof mariée s’offre un week-end avec un inconnu. Et se retrouve mêlée à un meurtre.", 6.5, null, "sombre-desir", 20.42, 26.50],
+  [8, "Sky Rojo", "Espagne · 2021–2023", "Trois femmes s’évadent du club où on les exploitait. Leur proxénète est à leurs trousses.", 6.6, [92], "sky-rojo", 26.50, 31.95],
+  [7, "Valeria", "Espagne · 2020–2025", "Une romancière en panne, ses trois meilleures amies, et Madrid. L’amour, le désir… et les complications.", 6.7, [67], "valeria", 31.95, 38.02],
+  [6, "Intimité", "Espagne · 2022", "Une femme politique voit sa carrière menacée… par une vidéo intime qui fuite.", 6.8, null, "intimite", 38.02, 44.74],
+  [5, "Mon amie Adèle", "Royaume-Uni · 2021", "Elle a une liaison avec son patron… et devient, en secret, l’amie de sa femme.", 7.2, [63], "mon-amie-adele", 44.74, 50.21],
+  [4, "Mask Girl", "Corée du Sud · 2023", "Le jour, une employée complexée. La nuit, une star masquée d’Internet. Jusqu’au drame.", 7.3, [100], "mask-girl", 50.21, 58.05],
+  [3, "The Naked Director", "Japon · 2019–2021", "Dans le Japon des années 80, un vendeur ruiné devient le roi du film pour adultes. Une histoire vraie.", 7.6, null, "the-naked-director", 58.05, 65.99],
+  [2, "Altered Carbon", "États-Unis · 2018–2020", "Dans un futur où l’on change de corps, un ancien soldat enquête sur le meurtre d’un milliardaire.", 7.9, [65, 82], "altered-carbon", 65.99, 72.88],
+  [1, "Sense8", "États-Unis · 2015–2018", "Huit inconnus, à travers le monde, partagent soudain leurs pensées… et leurs désirs.", 8.2, [86], "sense8", 72.88, 80.05],
+];
+
+// ---------------------------------------------------------------------------
+// Courbes (compétence motion-design : entrées qui décélèrent, sorties qui accélèrent).
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const expoOut = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const backOut = (x, s = 1.25) => { const c = s + 1; return 1 + c * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); }; // ~6-8 % de dépassement
+const cubicIn = x => x * x * x;
+const lerp = (a, b, x) => a + (b - a) * x;
+const fr = n => String(n).replace(".", ",");
+
+// ---------------------------------------------------------------------------
+// Construction de la scène
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+const bgs = document.getElementById("bgs"), scenes = document.getElementById("scenes");
+const BG = {};
+function addBg(key, src) { const n = $(`<div class="layer"><div class="bg" style="background-image:url(${src})"></div></div>`); bgs.appendChild(n); BG[key] = n; }
+addBg("sexlife", HOOK.sexlife); addBg("obsession", HOOK.obsession);
+S.forEach(s => addBg(s[6], P + s[6] + ".jpg"));
+
+// Accroche
+const H = {};
+H.a = scenes.appendChild($(`<div class="layer"><div class="full" style="background-image:url(${HOOK.sexlife});filter:brightness(.55)"></div>
+  <div class="lab" style="top:1480px;font-size:34px;color:var(--white)">Sex/Life · série Netflix</div></div>`));
+H.b = scenes.appendChild($(`<div class="layer"><div class="lab" style="top:620px">Sex/Life · note du public (IMDb)</div>
+  <div class="big" style="top:700px">5,6</div><div class="lab" style="top:1030px;font-size:44px">/ 10</div></div>`));
+H.c = scenes.appendChild($(`<div class="layer"><div class="full" style="background-image:url(${HOOK.obsession});filter:brightness(.55)"></div>
+  <div class="lab" style="top:1480px;font-size:34px;color:var(--white)">Obsession · série Netflix</div></div>`));
+H.d = scenes.appendChild($(`<div class="layer"><div class="lab" style="top:620px">Obsession · note de la critique</div>
+  <div class="big" style="top:700px">25 %</div><div class="lab" style="top:1030px">Rotten Tomatoes</div></div>`));
+H.e = scenes.appendChild($(`<div class="layer"><div class="pair" style="left:80px;background-image:url(${HOOK.sexlife})"></div>
+  <div class="pair" style="left:580px;background-image:url(${HOOK.obsession})"></div>
+  <div class="lab" style="top:1062px;left:80px;width:420px;right:auto">5,6 / 10</div><div class="lab" style="top:1062px;left:580px;width:420px;right:auto">25 %</div>
+  <div class="lab" id="tous" style="top:300px;font-size:34px;color:var(--white)">Tout le monde les regarde</div>
+  <div class="stamp">Mal notées</div></div>`));
+H.f = scenes.appendChild($(`<div class="layer"><div class="mosaic">${S.concat(S).map(s => `<div style="background-image:url(${P + s[6]}.jpg)"></div>`).join("")}</div>
+  <div class="layer" style="background:linear-gradient(to bottom, rgba(8,9,12,.55), rgba(8,9,12,.92) 55%)"></div>
+  <div class="htitle" id="h6a" style="top:900px">10 séries<br>Netflix aussi<br>brûlantes.</div>
+  <div class="htitle" id="h6b" style="top:1230px;color:var(--cyan)">Vraiment<br>bonnes.</div>
+  <div class="lab" id="h6c" style="top:1470px;text-align:left;left:64px;font-size:24px">Classées selon la note du public (IMDb)</div></div>`));
+
+// Fiches
+const ITEMS = S.map(s => {
+  const [rank, title, meta, syn, imdb, rt, file] = s;
+  const rtTxt = rt ? (rt.length > 1 ? `${rt[0]}–${rt[1]}<small>%</small>` : `${rt[0]}<small>%</small>`) : `—<small>pas de note</small>`;
+  const kick = rank === 1 ? "N°1 · Meilleure note du public" : rank <= 3 ? "Podium" : "";
+  const n = $(`<div class="layer item">
+    <div class="poster"><div style="background-image:url(${P + file}.jpg)"></div></div>
+    ${rank === 1 ? `<div class="ring"></div><div class="ring"></div><div class="ring"></div>` : ""}
+    <div class="rank">${rank}</div>
+    <div class="kick">${kick}</div>
+    <div class="title">${title}</div>
+    <div class="meta"></div>
+    <div class="gauges">
+      <div class="gauge imdb"><div class="glab">Public · IMDb</div><div class="val"><span class="num">0</span><small>/10</small></div><div class="bar"><i></i></div></div>
+      <div class="gauge rt"><div class="glab">Critique · Rotten Tomatoes</div><div class="val">${rtTxt}</div><div class="bar"><i></i>${rt && rt.length > 1 ? "<b></b>" : ""}</div></div>
+    </div>
+    <div class="syn">${syn.split(" ").map(w => `<span>${w} </span>`).join("")}</div>
+  </div>`);
+  n.querySelector(".meta").textContent = meta;
+  scenes.appendChild(n);
+  return n;
+});
+// Mise en page verticale selon la hauteur réelle du titre (1 ou 2 lignes), une fois les polices chargées
+let LAID = false;
+function layout() { ITEMS.forEach(n => {
+  const t = n.querySelector(".title"), h = t.offsetHeight;
+  const y = 1100 + h + 12;
+  n.querySelector(".meta").style.top = y + "px";
+  n.querySelector(".gauges").style.top = (y + 56) + "px";
+  n.querySelector(".syn").style.top = (y + 52 + 140) + "px";
+}); }
+
+// Fin
+const O = scenes.appendChild($(`<div class="layer">
+  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:470px;top:560px;width:140px">
+  <div class="htitle" style="top:820px;text-align:center;left:64px;width:952px;font-size:78px">Laquelle allez‑vous lancer ce soir ?</div>
+  <div class="lab" style="top:1180px;font-size:34px;color:var(--white)">Dites-le en commentaire</div>
+  <div class="lab" style="top:1480px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 13.12.2026</div></div>`));
+
+// ---------------------------------------------------------------------------
+// Rendu déterministe : tout ce qui est visible est une fonction de t.
+function show(node, t, a, b, opt = {}) {
+  // entrée (a - pre .. a + inD), sortie (b .. b + outD)
+  const pre = opt.pre ?? 0.12, inD = opt.inD ?? 0.35, outD = opt.outD ?? 0.28, dx = opt.dx ?? 110;
+  if (t < a - pre || t > b + outD) { node.style.opacity = 0; node.style.visibility = "hidden"; return null; }
+  node.style.visibility = "visible";
+  const e = expoOut(prog(t, a - pre, inD + pre)), x = cubicIn(prog(t, b, outD));
+  node.style.opacity = Math.min(e, 1 - x);
+  node.style.transform = `translateX(${lerp(dx, 0, e) - x * dx * 1.4}px)`;
+  return t - a;
+}
+function bgShow(key, t, a, b) {
+  const n = BG[key];
+  const o = Math.min(prog(t, a - 0.2, 0.5), 1 - prog(t, b, 0.5));
+  n.style.opacity = o; n.style.visibility = o > 0 ? "visible" : "hidden";
+  n.style.transform = `scale(${1 + 0.05 * prog(t, a, b - a + 0.5)})`;
+}
+
+function render(t) {
+  layout(); // à chaque image : coût négligeable, et juste même si les polices arrivent après le premier rendu
+  // ambiance
+  Object.values(BG).forEach(n => { n.style.opacity = 0; n.style.visibility = "hidden"; });
+  bgShow("sexlife", t, -1, T.h3); bgShow("obsession", t, T.h3, T.h6);
+  S.forEach(s => bgShow(s[6], t, s[7], s[8]));
+  document.getElementById("grain").style.transform = `translate(${(Math.floor(t * 12) * 37) % 40 - 20}px, ${(Math.floor(t * 12) * 53) % 40 - 20}px)`;
+  document.getElementById("head").style.opacity = t < T.h6 ? 0 : clamp((t - T.h6) / 0.4) * (1 - prog(t, T.outro, 0.3));
+
+  // accroche
+  let u;
+  if ((u = show(H.a, t, T.h1, T.h2, { pre: 0, inD: 0.01 })) !== null) H.a.querySelector(".full").style.transform = `scale(${1.12 - 0.08 * expoOut(prog(t, 0, 1.2))})`;
+  if ((u = show(H.b, t, T.h2, T.h3, { dx: 0 })) !== null) { const p = prog(u, 0, 0.18); H.b.querySelector(".big").style.transform = `scale(${lerp(1.5, 1, expoOut(p))})`; H.b.style.transform += ` translateX(${u > 0 && u < 0.25 ? Math.sin(u * 90) * 10 * (1 - u / 0.25) : 0}px)`; }
+  if ((u = show(H.c, t, T.h3, T.h4, { dx: 0, pre: 0.05, inD: 0.12 })) !== null) H.c.querySelector(".full").style.transform = `scale(${1.12 - 0.08 * expoOut(prog(u, 0, 1))})`;
+  if ((u = show(H.d, t, T.h4, T.h5, { dx: 0 })) !== null) { const p = prog(u, 0, 0.18); H.d.querySelector(".big").style.transform = `scale(${lerp(1.5, 1, expoOut(p))})`; H.d.style.transform += ` translateX(${u > 0 && u < 0.25 ? Math.sin(u * 90) * 10 * (1 - u / 0.25) : 0}px)`; }
+  if ((u = show(H.e, t, T.h5, T.h6, { dx: 0 })) !== null) {
+    const pairs = H.e.querySelectorAll(".pair");
+    pairs[0].style.transform = `translateY(${lerp(80, 0, expoOut(prog(u, 0, 0.45)))}px) rotate(${-4 + 1.5 * prog(u, 0, 3.5)}deg)`;
+    pairs[1].style.transform = `translateY(${lerp(80, 0, expoOut(prog(u, 0.08, 0.45)))}px) rotate(${4 - 1.5 * prog(u, 0, 3.5)}deg)`;
+    const st = H.e.querySelector(".stamp"), ps = prog(t, T.h5b, 0.2);
+    st.style.opacity = ps > 0 ? 1 : 0; st.style.transform = `rotate(-7deg) scale(${lerp(1.6, 1, expoOut(ps))})`;
+  }
+  if ((u = show(H.f, t, T.h6, T.items, { dx: 0, inD: 0.4 })) !== null) {
+    H.f.querySelector(".mosaic").style.transform = `rotate(-8deg) translateY(${-60 * prog(u, 0, 4.5)}px) scale(${1.05 - 0.05 * prog(u, 0, 4.5)})`;
+    const a = H.f.querySelector("#h6a"), b = H.f.querySelector("#h6b"), c = H.f.querySelector("#h6c");
+    const pa = expoOut(prog(u, 0.05, 0.45)), pb = expoOut(prog(t, T.h6b, 0.4));
+    a.style.opacity = pa; a.style.transform = `translateY(${lerp(60, 0, pa)}px)`;
+    b.style.opacity = pb; b.style.transform = `translateY(${lerp(60, 0, pb)}px)`;
+    c.style.opacity = pb;
+  }
+
+  // fiches
+  ITEMS.forEach((n, i) => {
+    const [rank, , , , imdb, rt, , a, b] = S[i];
+    const u = show(n, t, a, b);
+    if (u === null) return;
+    const poster = n.querySelector(".poster div");
+    poster.style.transform = `scale(${lerp(1.12, 1, expoOut(prog(u, -0.1, 0.6))) + 0.04 * prog(u, 0.6, b - a)})`;
+    const pr = prog(u, 0.0, 0.38);
+    n.querySelector(".rank").style.transform = `scale(${pr <= 0 ? 0.5 : lerp(0.5, 1, backOut(pr))})`;
+    n.querySelector(".rank").style.opacity = pr > 0 ? 1 : 0;
+    const k = n.querySelector(".kick"), pk = expoOut(prog(u, 0.12, 0.3)); k.style.opacity = pk;
+    const ti = n.querySelector(".title"), pt = expoOut(prog(u, 0.12, 0.4));
+    ti.style.opacity = pt; ti.style.transform = `translateY(${lerp(40, 0, pt)}px)`;
+    const me = n.querySelector(".meta"), pm = expoOut(prog(u, 0.25, 0.35)); me.style.opacity = pm;
+    const g = n.querySelector(".gauges"), pg = expoOut(prog(u, 0.45, 0.35)); g.style.opacity = pg; g.style.transform = `translateY(${lerp(24, 0, pg)}px)`;
+    const fill = expoOut(prog(u, 0.6, 0.9));
+    n.querySelector(".imdb .num").textContent = fr((imdb * fill).toFixed(1));
+    n.querySelector(".imdb .bar i").style.width = (imdb * 10 * fill) + "%";
+    if (rt) {
+      n.querySelector(".rt .bar i").style.width = (rt[0] * fill) + "%";
+      const bb = n.querySelector(".rt .bar b"); if (bb) { bb.style.left = (rt[0] * fill) + "%"; bb.style.width = ((rt[1] - rt[0]) * fill) + "%"; }
+    }
+    // synopsis : les mots apparaissent l'un après l'autre (sous-titres approximés, sans transcription)
+    const words = n.querySelectorAll(".syn span"), w0 = 0.9, span = Math.max(1.2, (b - a) - 1.6);
+    words.forEach((w, j) => { const pw = expoOut(prog(u, w0 + span * j / words.length, 0.25)); w.style.opacity = pw; w.style.transform = `translateY(${lerp(14, 0, pw)}px)`; });
+    if (rank === 1) n.querySelectorAll(".ring").forEach((r, j) => { const pr2 = prog(u, 0.05 + j * 0.35, 1.6); const s = lerp(1, 70, expoOut(pr2)); r.style.transform = `scale(${s})`; r.style.opacity = pr2 > 0 ? (1 - pr2) * 0.7 : 0; r.style.borderWidth = (3 / Math.max(1, s / 6)) + "px"; });
+  });
+
+  // fin
+  if ((u = show(O, t, T.outro, DUR + 1, { dx: 0, inD: 0.45 })) !== null) {
+    const im = O.querySelector("img"), pi = backOut(prog(u, 0, 0.45));
+    im.style.transform = `scale(${lerp(0.6, 1, pi)})`;
+  }
+}
+window.render = render;
+window.DUR = DUR;
+render(0);
+</script>
+</body>
+</html>

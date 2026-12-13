@@ -43,12 +43,12 @@ Dernière mise à jour : 13.12.2026.
     && git clone -q --depth 1 https://github.com/LottieFiles/motion-design-skill l && mkdir -p ~/.claude/skills \
     && cp -r r/skills/* h/skills/hyperframes h/skills/hyperframes-cli l/skills/* ~/.claude/skills/
   ```
-- Rendu : HTML + Playwright (Chromium) + ffmpeg ; gabarits dans `work/`, livrables dans `exports/`, un `LISEZMOI.md` par livrable (description à coller, sources).
+- Rendu : HTML + Playwright (Chromium) + ffmpeg ; vidéo = page HTML dont `render(t)` fixe chaque image (`frames.cjs`), puis ffmpeg ; gabarits dans `work/`, livrables dans `exports/`, un `LISEZMOI.md` par livrable (description à coller, sources).
 
 ## En cours
 
-- **Vidéo Top 10 séries** (« aussi brûlantes, mais vraiment bonnes ») : affiches reçues (`work/videos/2026-12-13_top10/affiches/series/`),
-  texte de voix off v2 envoyé (`voix-off-series_v2.txt`) ; en attente du fichier audio ElevenLabs.
+- **Vidéo Top 10 séries v01 livrée le 13.12** (`exports/2026-12-13_top10-series/`) : voix ElevenLabs « Mathieu » (choisie par le propriétaire),
+  83 s, calage sur les pauses de la voix, bruitages synthétisés, -13,6 LUFS. En attente de son retour (calage à l'écoute).
 - **Vidéo Top 10 films** : ensuite. Manquent les 13 affiches ; le texte est à réécrire dans le style de la v2.
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
