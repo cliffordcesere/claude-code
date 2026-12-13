@@ -1,5 +1,9 @@
 # Voix off — Top 10 séries et Top 10 films Netflix (ElevenLabs)
 
+**Version en cours pour les séries : `voix-off-series_v2.txt`** (ton parlé, sans balises ; une ligne vide entre les blocs).
+La v1 ci-dessous est conservée pour mémoire : jugée trop robotique (« Numéro dix… numéro neuf… ») et ses balises
+`<break>` risquaient d'être lues à voix haute. Le texte des films sera réécrit dans le style de la v2.
+
 Texte prêt à coller dans ElevenLabs, voix française. Les nombres sont écrits en lettres pour être bien lus.
 Les balises `<break time="1.0s" />` créent une pause d'une seconde entre les blocs (modèles qui les acceptent, par
 exemple Multilingual v2). Si la voix les lit à voix haute, supprimez-les et laissez une ligne vide à la place.
