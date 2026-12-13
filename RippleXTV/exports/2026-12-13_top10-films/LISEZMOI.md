@@ -1,6 +1,6 @@
 # Vidéo « Top 10 films Netflix aussi brûlants, et vraiment bons »
 
-**v01 (à publier)** : `RXTV_FR_Top10-films-Netflix_VIDEO_fr_v01.mp4` — 1080 × 1920, 30 i/s, 84,6 s, H.264 + AAC 48 kHz.
+**v01 (à publier)** : `RXTV_FR_Top10-films-Netflix_VIDEO_fr_v01.mp4` — 1080 × 1920, 30 i/s, 84,6 s, H.264 + AAC 48 kHz, -13,8 LUFS (crête -1,1 dBFS).
 Voix : ElevenLabs (Mathieu, eleven_v4), générée par le propriétaire. Calage au mot près (alignement ElevenLabs, `align.py`).
 Bruitages synthétisés (`sfx.py`), sans droits à gérer. Pas de musique : à ajouter dans TikTok, volume bas sous la voix.
 Même moteur et même mise en page que la vidéo des séries v03 (zone sûre TikTok).
