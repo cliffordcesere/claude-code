@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Carrousel RippleXTV — 5 séries Netflix à finir en un week-end</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-400-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-ext-600-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+  :root {
+    --abyss: #08090C; --cobalt: #0052FF; --cyan: #00D2FF; --white: #F0F2F5;
+    --meta: #8B949E;   /* 6,47:1 sur Abyss (le Slate de la charte, 4,33:1, ne passe pas) */
+    --body: #D5D9DF;
+    --line: #1F242C;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+
+  /* Canevas 1080 x 1350. Marges : 64 à gauche ; 160 à droite et 170 en bas laissés
+     libres de tout élément essentiel (interface TikTok en mode photo). */
+  .slide { width: 1080px; height: 1350px; background: var(--abyss); position: relative; overflow: hidden; color: var(--white); }
+  .head { position: absolute; top: 64px; left: 64px; right: 64px; display: flex; align-items: center; justify-content: space-between;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--meta); }
+  .head .brand { display: flex; align-items: center; gap: 16px; }
+  .head img { height: 36px; display: block; }
+  .zone { position: absolute; left: 64px; width: 856px; top: 200px; bottom: 170px; display: flex; flex-direction: column; }
+
+  .kicker { font: 400 28px/1.35 "Space Mono"; letter-spacing: .08em; color: var(--cyan); text-transform: uppercase; }
+  .title { font: 700 92px/1.04 "Syne"; letter-spacing: .03em; text-transform: uppercase; margin-top: 28px; }
+  .rule { width: 160px; height: 2px; background: var(--cyan); margin: 44px 0 40px; }
+  .lead { font: 400 40px/1.3 "Inter"; color: var(--body); }
+  .meta { font: 400 26px/1.45 "Space Mono"; letter-spacing: .05em; color: var(--meta); text-transform: uppercase; }
+  .body { font: 400 40px/1.32 "Inter"; color: var(--body); }
+  .body em { font-style: italic; color: var(--white); }
+  .body b, .lead b { font-weight: 600; color: var(--white); }
+  .num { font: 700 168px/1 "Syne"; color: var(--cobalt); letter-spacing: .02em; white-space: nowrap; }
+  .h2 { font: 700 60px/1.08 "Syne"; text-transform: uppercase; letter-spacing: .03em; margin-top: 20px; }
+  .quote { font: 600 52px/1.24 "Inter"; color: var(--white); }
+  .push { margin-top: auto; }
+  .t-cover .zone { justify-content: center; }
+
+  /* Classements */
+  .list { margin-top: 8px; }
+  .list .cat { font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--cyan); text-transform: uppercase; margin: 0 0 6px; }
+  .list .cat + .row { border-top: 1px solid var(--line); }
+  .list .row { display: grid; grid-template-columns: 76px 1fr auto; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .list .rk { font: 700 40px/1 "Syne"; color: var(--cobalt); }
+  .list .tt { font: 600 36px/1.15 "Inter"; color: var(--white); }
+  .list .st { font: 400 22px/1.3 "Space Mono"; color: var(--meta); letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; }
+  .list .v { font: 400 34px/1 "Space Mono"; color: var(--white); letter-spacing: .02em; }
+  .list .gap { height: 36px; }
+
+  .sources { font: 400 26px/1.55 "Space Mono"; color: var(--body); letter-spacing: .02em; margin-top: 0; padding: 0; }
+  .sources li { list-style: none; }
+  .sign { margin-top: auto; display: flex; align-items: center; gap: 28px; }
+  .sign img { height: 96px; }
+  .sign div { font: 400 26px/1.4 "Space Mono"; letter-spacing: .08em; color: var(--meta); text-transform: uppercase; }
+
+  /* Fiche série */
+  .serie .idx { font: 700 120px/1 "Syne"; color: var(--cobalt); }
+  .serie .nom { font: 700 76px/1.05 "Syne"; text-transform: uppercase; letter-spacing: .03em; margin-top: 20px; }
+  .zone { bottom: 172px; }
+  .serie .info { font: 400 26px/1.4 "Space Mono"; letter-spacing: .06em; color: var(--meta); text-transform: uppercase; margin-top: 20px; }
+  .serie .preuve { font: 400 28px/1.35 "Space Mono"; letter-spacing: .06em; color: var(--cyan); text-transform: uppercase; }
+  .cta { font: 600 52px/1.24 "Inter"; color: var(--white); }
+</style>
+<body>
+<script>
+const fr = s => s.replace(/ ([;:!?»])/g, "\u202f$1").replace(/« /g, "«\u202f");
+// Séries originales Netflix, courtes, primées ou très vues ; faits vérifiés le 13.12.2026 (sources : LISEZMOI).
+const S = [
+  { nom: "Le Jeu<br>de la dame", info: "2020 · 7 épisodes · Drame",
+    pitch: "Une orpheline découvre les échecs dans le sous-sol de son orphelinat, et devient un prodige.",
+    preuve: "11 Emmy Awards" },
+  { nom: "Adolescence", info: "2025 · 4 épisodes · Drame",
+    pitch: "Un garçon de 13 ans est arrêté pour meurtre. Chaque épisode est filmé en un seul plan, sans coupe.",
+    preuve: "142,6 millions de vues en 91 jours" },
+  { nom: "Acharnés", info: "2023 · Saison 1, 10 épisodes · Comédie noire",
+    pitch: "Une dispute au volant entre deux inconnus tourne à la guerre ouverte.",
+    preuve: "8 Emmy Awards" },
+  { nom: "Dans leur regard", info: "2019 · 4 épisodes · Histoire vraie",
+    pitch: "Cinq adolescents de Harlem accusés à tort d’un crime en 1989. Réalisé par Ava DuVernay.",
+    preuve: "Emmy du meilleur acteur : Jharrel Jerome" },
+  { nom: "Unorthodox", info: "2020 · 4 épisodes · Drame",
+    pitch: "Une jeune femme fuit sa communauté ultra‑orthodoxe de Brooklyn pour recommencer sa vie à Berlin.",
+    preuve: "Emmy de la meilleure réalisation" },
+];
+const N = S.length + 2;
+const MONO = "../../../assets/logos/RXTV_monogramme_blanc_v01.svg";
+const head = i => `<div class="head"><div class="brand"><img src="${MONO}" alt="">RIPPLEXTV</div><div>${String(i).padStart(2, "0")} / ${String(N).padStart(2, "0")}</div></div>`;
+const page = (i, cls, z) => `<div class="slide ${cls}" data-name="RXTV_FR_Series-week-end_CARROUSEL_fr_v01_${String(i).padStart(2, "0")}">${head(i)}<div class="zone">${fr(z)}</div></div>`;
+let out = page(1, "t-cover", `<div class="kicker">Pas d’idée pour ce soir ?</div><div class="title" style="font-size:84px">5 séries Netflix<br>à finir en<br>un week-end</div><div class="rule"></div><div class="lead">Courtes, primées, et pas toujours celles dont tout le monde parle.</div><div class="meta" style="margin-top:40px;text-transform:none;letter-spacing:.03em">Le Jeu de la dame · Adolescence · Acharnés · Dans leur regard · Unorthodox</div>`);
+S.forEach((s, k) => {
+  out += page(k + 2, "serie", `<div class="idx">${String(k + 1).padStart(2, "0")}</div><div class="nom">${s.nom}</div><div class="info">${s.info}</div><div class="rule"></div><div class="body">${s.pitch}</div><div class="preuve push">${s.preuve}</div>`);
+});
+out += page(N, "t-reading", `<div class="kicker">À vous</div><div class="rule"></div><div class="cta">Laquelle avez-vous déjà vue ?<br><br>Enregistrez ce post pour ce soir.</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>Toutes sont des séries originales Netflix.</div></div>`);
+document.body.insertAdjacentHTML("beforeend", out);
+</script>
+</body>
+</html>
