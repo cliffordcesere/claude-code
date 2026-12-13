@@ -47,7 +47,7 @@ Dernière mise à jour : 13.12.2026.
 
 ## En cours
 
-- **Vidéo Top 10 séries v01 livrée le 13.12** (`exports/2026-12-13_top10-series/`) : voix ElevenLabs « Mathieu » (choisie par le propriétaire),
+- **Vidéo Top 10 séries v02 livrée le 13.12** (accroche écrite dès l'image 0, zoom sur l'affiche par série ; v01 jugée « excellente » par le propriétaire) (`exports/2026-12-13_top10-series/`) : voix ElevenLabs « Mathieu » (choisie par le propriétaire),
   83 s, calage sur les pauses de la voix, bruitages synthétisés, -13,6 LUFS. En attente de son retour (calage à l'écoute).
 - **Vidéo Top 10 films** : 13 affiches reçues par courriel (`work/videos/2026-12-13_top10/affiches/films/`), texte v2 envoyé (`voix-off-films_v2.txt`, ~88 s ; accroche réduite à Fall for Me et Mea Culpa à la voix, Au plaisir de se faire trahir seulement à l'écran) ; en attente de l'audio ElevenLabs (voix Mathieu).
 - Le propriétaire trouve la vidéo des séries « excellente » (13.12). Pistes d'amélioration proposées : texte d'accroche à l'écran dès la 1re image, un 2e plan par série (zoom sur l'affiche) pour que l'image change plus souvent, sous-titres au mot près si la voix est générée avec horodatage (clé ElevenLabs), juger la durée sur la rétention TikTok.
@@ -58,6 +58,12 @@ Dernière mise à jour : 13.12.2026.
 - 23.10.2026 : carrousels Coen, Minotaure, Moulin (`exports/2026-10-23_carrousels/`).
 - 13.12.2026 : carrousel « Netflix, ce que disent les chiffres » en FR, HT, créole et anglais (`exports/2026-12-13_carrousel-netflix/`) ;
   carrousel « 5 séries à finir en un week-end », v02 avec affiches (`exports/2026-12-13_series-week-end/`).
+
+## Audio « Tik_1796864101742.mp3 » (reçu le 13.12)
+
+48,5 s, stéréo, qualité de téléchargement TikTok (coupure à 16 kHz), -13,2 LUFS, très compressé. Analyse (sans écoute ni transcription) :
+probablement une voix parlée ou rappée sur une musique (rythme syllabique, hauteur médiane 161 Hz), tempo ≈ 76/152 BPM.
+Usage à confirmer avec le propriétaire.
 
 ## Retours du propriétaire à retenir
 

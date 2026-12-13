@@ -89,7 +89,7 @@ EVENTS = [
     (80.00, whoosh(0.5, 0.25)), (80.10, shimmer(0.12)),
 ]
 for i, a in enumerate(ITEMS):
-    EVENTS += [(a - 0.14, whoosh()), (a + 0.02, tick()), (a + 0.60, blip())]
+    EVENTS += [(a - 0.14, whoosh()), (a + 0.02, tick()), (a + 0.60, blip()), (a + 1.42, whoosh(0.3, 0.18))]  # dernier : zoom sur l'affiche
     if i >= 7:  # podium
         EVENTS += [(a + 0.02, impact(gain=0.5, f=60))]
 EVENTS += [(72.90, impact(gain=0.9, f=40)), (72.95, shimmer(0.16))]  # n°1

@@ -1,6 +1,9 @@
-# Vidéo « Top 10 séries Netflix aussi brûlantes, et vraiment bonnes » — v01
+# Vidéo « Top 10 séries Netflix aussi brûlantes, et vraiment bonnes »
 
-`RXTV_FR_Top10-series-Netflix_VIDEO_fr_v01.mp4` : 1080 × 1920, 30 i/s, 83 s, H.264 + AAC 48 kHz, -13,6 LUFS.
+**v02 (à publier)** : accroche écrite dès la première image (« Ces séries cartonnent. La critique les déteste. ») et
+deuxième plan par série (zoom sur un détail de l'affiche au début du résumé, avec un souffle). Sinon identique à la v01.
+
+`RXTV_FR_Top10-series-Netflix_VIDEO_fr_v02.mp4` (et v01) : 1080 × 1920, 30 i/s, 83 s, H.264 + AAC 48 kHz, -13,6 LUFS.
 Voix : ElevenLabs (Mathieu), générée par le propriétaire. Bruitages synthétisés (`work/videos/2026-12-13_top10/sfx.py`), sans droits à gérer.
 Pas de musique : à ajouter dans TikTok au moment de publier, volume bas sous la voix.
 
