@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Carrousel RippleXTV — Netflix, ce que disent les chiffres — 13.12.2026</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-400-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-ext-600-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+  :root {
+    --abyss: #08090C; --cobalt: #0052FF; --cyan: #00D2FF; --white: #F0F2F5;
+    --meta: #8B949E;   /* 6,47:1 sur Abyss (le Slate de la charte, 4,33:1, ne passe pas) */
+    --body: #D5D9DF;
+    --line: #1F242C;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; display: flex; flex-direction: column; gap: 40px; padding: 40px; }
+
+  /* Canevas 1080 x 1350. Marges : 64 à gauche ; 160 à droite et 170 en bas laissés
+     libres de tout élément essentiel (interface TikTok en mode photo). */
+  .slide { width: 1080px; height: 1350px; background: var(--abyss); position: relative; overflow: hidden; color: var(--white); }
+  .head { position: absolute; top: 64px; left: 64px; right: 64px; display: flex; align-items: center; justify-content: space-between;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--meta); }
+  .head .brand { display: flex; align-items: center; gap: 16px; }
+  .head img { height: 36px; display: block; }
+  .zone { position: absolute; left: 64px; width: 856px; top: 200px; bottom: 170px; display: flex; flex-direction: column; }
+
+  .kicker { font: 400 28px/1.35 "Space Mono"; letter-spacing: .08em; color: var(--cyan); text-transform: uppercase; }
+  .title { font: 700 92px/1.04 "Syne"; letter-spacing: .03em; text-transform: uppercase; margin-top: 28px; }
+  .rule { width: 160px; height: 2px; background: var(--cyan); margin: 44px 0 40px; }
+  .lead { font: 400 40px/1.3 "Inter"; color: var(--body); }
+  .meta { font: 400 26px/1.45 "Space Mono"; letter-spacing: .05em; color: var(--meta); text-transform: uppercase; }
+  .body { font: 400 40px/1.32 "Inter"; color: var(--body); }
+  .body em { font-style: italic; color: var(--white); }
+  .body b, .lead b { font-weight: 600; color: var(--white); }
+  .num { font: 700 168px/1 "Syne"; color: var(--cobalt); letter-spacing: .02em; white-space: nowrap; }
+  .h2 { font: 700 60px/1.08 "Syne"; text-transform: uppercase; letter-spacing: .03em; margin-top: 20px; }
+  .quote { font: 600 52px/1.24 "Inter"; color: var(--white); }
+  .push { margin-top: auto; }
+  .t-cover .zone { justify-content: center; }
+
+  /* Classements */
+  .list { margin-top: 8px; }
+  .list .cat { font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--cyan); text-transform: uppercase; margin: 0 0 6px; }
+  .list .cat + .row { border-top: 1px solid var(--line); }
+  .list .row { display: grid; grid-template-columns: 76px 1fr auto; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .list .rk { font: 700 40px/1 "Syne"; color: var(--cobalt); }
+  .list .tt { font: 600 36px/1.15 "Inter"; color: var(--white); }
+  .list .st { font: 400 22px/1.3 "Space Mono"; color: var(--meta); letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; }
+  .list .v { font: 400 34px/1 "Space Mono"; color: var(--white); letter-spacing: .02em; }
+  .list .gap { height: 36px; }
+
+  .sources { font: 400 26px/1.55 "Space Mono"; color: var(--body); letter-spacing: .02em; margin-top: 0; padding: 0; }
+  .sources li { list-style: none; }
+  .sign { margin-top: auto; display: flex; align-items: center; gap: 28px; }
+  .sign img { height: 96px; }
+  .sign div { font: 400 26px/1.4 "Space Mono"; letter-spacing: .08em; color: var(--meta); text-transform: uppercase; }
+</style>
+<body>
+<script>
+// Typographie française : espace fine insécable avant ; : ! ? et à l'intérieur des guillemets.
+const fr = s => s.replace(/ ([;:!?»])/g, " $1").replace(/« /g, "« ");
+
+// Chiffres : classements « les plus populaires » de Netflix (vues des 91 premiers jours, chaque saison
+// classée à part), relevés dans la presse en novembre 2026 ; bilan officiel du premier semestre 2026.
+const C = [{
+  id: "Netflix-chiffres",
+  slides: [
+    { type: "cover", kicker: "Netflix · Séries", title: "Ce que disent<br>les chiffres", titleSize: 72,
+      lead: "Les séries les plus vues de Netflix, et ce que ses classements ne disent pas.",
+      meta: "Chiffres publiés par Netflix" },
+    { type: "text", kicker: "La méthode",
+      body: "Pour Netflix, une <b>vue</b>, ce sont les heures regardées divisées par la durée de la saison. Ses classements de tous les temps comptent les vues des <b>91 premiers jours</b>, et chaque saison est classée à part.",
+      meta: "Méthode appliquée depuis juin 2023" },
+    { type: "list", kicker: "Les podiums de tous les temps",
+      cats: [
+        ["En anglais", [["01", "Mercredi", "Saison 1", "252,1 M"], ["02", "Adolescence", "Série limitée", "142,6 M"], ["03", "Stranger Things", "Saison 4", "140,7 M"]]],
+        ["Dans d’autres langues", [["01", "Squid Game", "Saison 1", "265,2 M"], ["02", "Squid Game", "Saison 2", "192,6 M"], ["03", "Squid Game", "Saison 3", "145,8 M"]]],
+      ],
+      meta: "Vues des 91 premiers jours · deux classements séparés" },
+    { type: "idea", num: "265,2 M", numSize: 128, h2: "Une série coréenne en tête",
+      body: "Sur ses 91 premiers jours, aucune saison de série Netflix n’a fait plus de vues que la première de <em>Squid Game</em>. Ses trois saisons occupent tout le podium des séries non anglophones.",
+      meta: "Squid Game · Hwang Dong-hyuk" },
+    { type: "idea", num: "4 × 1", h2: "Quatre épisodes,<br>un plan chacun",
+      body: "Chaque épisode d’<em>Adolescence</em> est filmé en un seul plan-séquence. Deuxième au classement en anglais, la série est aussi l’une des plus courtes du podium. À heures égales, une saison courte totalise plus de vues : le calcul favorise les formats brefs.",
+      meta: "Adolescence (2025) · Réal. Philip Barantini" },
+    { type: "idea", num: "104 M", numSize: 128, h2: "2026, premier semestre",
+      body: "Selon le bilan de Netflix, <em>His & Hers</em> est la série la plus vue de janvier à juin 2026 (104 millions de vues), devant <em>La Chronique des Bridgerton</em>, saison 4 (100 millions).",
+      meta: "Bilan Netflix « What We Watched », juillet 2026" },
+    { type: "reading", kicker: "Notre lecture",
+      quote: "Ces classements mesurent un lancement, pas une trace. Quatre-vingt-onze jours disent l’événement ; seul le temps dira l’œuvre." },
+    { type: "sources",
+      items: ["Netflix Tudum, classements « les plus populaires »", "Netflix, « What We Watched », 1er semestre 2026", "The Hollywood Reporter (définition de la vue)", "Statista · Variety · What’s on Netflix"],
+      credits: "Séries citées : Mercredi ; Adolescence ; Stranger Things ; Squid Game ; His & Hers ; La Chronique des Bridgerton. Relevé des classements : novembre 2026." },
+  ],
+}];
+
+const MONO = "../../../assets/logos/RXTV_monogramme_blanc_v01.svg";
+function slide(c, s, i, n) {
+  const head = `<div class="head"><div class="brand"><img src="${MONO}" alt="">RIPPLEXTV · FRANCE</div><div>${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</div></div>`;
+  let z = "";
+  if (s.type === "cover") {
+    z = `<div class="kicker">${s.kicker}</div><div class="title"${s.titleSize ? ` style="font-size:${s.titleSize}px"` : ""}>${s.title}</div><div class="rule"></div><div class="lead">${s.lead}</div><div class="meta" style="margin-top:40px">${s.meta}</div>`;
+  } else if (s.type === "text") {
+    z = `<div class="kicker">${s.kicker}</div><div class="rule"></div><div class="body">${s.body}</div><div class="meta push">${s.meta}</div>`;
+  } else if (s.type === "list") {
+    z = `<div class="kicker">${s.kicker}</div><div class="rule" style="margin-bottom:28px"></div><div class="list">` +
+      s.cats.map(([cat, rows], k) => (k ? `<div class="gap"></div>` : "") + `<div class="cat">${cat}</div>` +
+        rows.map(([rk, tt, st, v]) => `<div class="row"><div class="rk">${rk}</div><div><div class="tt">${tt}</div><div class="st">${st}</div></div><div class="v">${v}</div></div>`).join("")).join("") +
+      `</div><div class="meta push">${s.meta}</div>`;
+  } else if (s.type === "idea") {
+    z = `<div class="num"${s.numSize ? ` style="font-size:${s.numSize}px"` : ""}>${s.num}</div><div class="h2">${s.h2}</div><div class="rule"></div><div class="body">${s.body}</div>`;
+    if (s.meta) z += `<div class="meta push">${s.meta}</div>`;
+  } else if (s.type === "reading") {
+    z = `<div class="kicker">${s.kicker}</div><div class="rule"></div><div class="quote">${s.quote}</div>`;
+  } else if (s.type === "sources") {
+    z = `<div class="kicker">Sources</div><div class="rule"></div><ul class="sources">${s.items.map(x => `<li>${x}</li>`).join("")}</ul><div class="meta" style="margin-top:36px;text-transform:none;letter-spacing:.02em">${s.credits}<br>Composition typographique, aucune image de série. Sans lien avec Netflix.</div><div class="sign"><img src="${MONO}" alt=""><div>RippleXTV<br>L’empreinte cinématographique.</div></div>`;
+  }
+  return `<div class="slide t-${s.type}" data-name="RXTV_FR_${c.id}_CARROUSEL_fr_v01_${String(i + 1).padStart(2, "0")}">${head}<div class="zone">${fr(z)}</div></div>`;
+}
+document.body.insertAdjacentHTML("beforeend", C.map(c => c.slides.map((s, i) => slide(c, s, i, c.slides.length)).join("")).join(""));
+</script>
+</body>
+</html>
