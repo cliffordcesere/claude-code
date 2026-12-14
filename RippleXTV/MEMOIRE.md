@@ -33,7 +33,9 @@ Dernière mise à jour : 13.12.2026.
 - **Affiches** : le propriétaire les envoie par courriel (PDF joint) ; récupération avec le connecteur Gmail, extraction avec `pdfimages -j`.
   Le réseau de la session bloque Netflix, TMDB, IMDb, Wikipédia et les sites d'images : ne pas compter dessus.
 - **Voix off** : texte parlé, phrases courtes, transitions variées (pas de « Numéro dix… numéro neuf… », jugé robotique),
-  nombres écrits en lettres, **aucune balise** (`<break>` risque d'être lu à voix haute). Une ligne vide entre les blocs :
+  nombres écrits en lettres, **aucune balise `<break>`** (risque d'être lue à voix haute). En revanche, les **balises d'émotion entre crochets**
+  que l'appli ElevenLabs ajoute elle-même (« [thoughtful] », « [short pause] ») sont comprises par le modèle : on peut les garder ou les choisir.
+  Contrôle : aligner l'audio avec le texte **sans** les balises ; si une balise a été lue, l'alignement le montre. Une ligne vide entre les blocs :
   les pauses permettent de caler la vidéo (détection des silences avec ffmpeg, pas de transcription possible ici).
 - **ElevenLabs** : clé enregistrée sur l'environnement de la session (formulaire sécurisé, jamais dans le chat ni le dépôt) ; le proxy l'ajoute à
   `api.elevenlabs.io` (en-tête `xi-api-key: proxy-injected`). Compte **gratuit** (10 000 caractères/mois) : **les voix de la bibliothèque
