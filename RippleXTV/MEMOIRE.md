@@ -109,7 +109,15 @@ erreur volontaire, référence à compléter, second degré. Forme : question d'
 le spectateur se pose, liste comptée, exemple concret ; 4,8 mots/s sans pause (nous : 3,0 mots/s). Pour RippleXTV : **références à compléter
 = oui** (ex. Sense8 → « les deux sœurs de la pilule rouge » ; Benedetta → Verhoeven, Basic Instinct ; Fair Play → Alden Ehrenreich, Han Solo) ;
 **erreur volontaire = non** (contredit les règles de confiance) ; second degré = non pour l'instant (moquerie, public international).
-Idée à garder : décider avant de publier quels commentaires on veut voir.
+Idée à garder : décider avant de publier quels commentaires on veut voir. → ajouté comme **5e question du test RippleXTV** dans la charte (14.12).
+
+## Prochaines étapes proposées (14.12)
+
+- Vidéo suivante proposée : **Sense8, la série que ses fans ont arrachée à Netflix** (pilier Comprendre, « Pourquoi ça marque ») :
+  annulée le 1er juin 2017 après 2 saisons, pétition de plus de 500 000 signatures, Netflix accorde fin juin 2017 un épisode final de 2 h
+  (diffusé en 2018 : date exacte à vérifier). Référence à compléter : « les deux sœurs de la pilule rouge » (Matrix).
+- Idées du propriétaire : chaîne WhatsApp RippleXTV (avis : oui, mais seulement en reprenant ce qui est publié) ; liste de lecture TikTok
+  pour les tops (avis : oui, coût nul, nom « Quoi lancer ce soir »).
 
 ## Retours du propriétaire à retenir
 
