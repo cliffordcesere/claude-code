@@ -11,7 +11,7 @@ Dernière mise à jour : 13.12.2026.
 - **Les vues du compte sont bloquées autour de 300 par vidéo** (dit par le propriétaire le 13.12). Priorité : gagner un public ; l'argent après (publications sponsorisées, ventes via WhatsApp).
 - Compte principal : TikTok France (@ripplextv.france), 59,7 K abonnés en octobre 2026, construits sur des extraits de séries à accroches dramatiques.
 
-## Ligne éditoriale actuelle
+## Sujet des tops Netflix (13-14.12) — un sujet, PAS la direction de la marque
 
 - **Aider les gens à trouver de bonnes séries et de bons films sur Netflix, peu connus mais aussi bons.**
 - **Transparence par les notes** : on affiche la note du public (IMDb) et celle de la critique (Rotten Tomatoes).
@@ -66,10 +66,9 @@ Dernière mise à jour : 13.12.2026.
   (droits France exclus de l'accord mondial, Netflix France prévu 36 mois après la sortie salle d'oct. 2019).
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
-- **Charte de marque v3** (14.12) : réécrite avec le propriétaire dans un document Claude Docs
-  (https://claude.ai/artifact/FYLg1DVpBDNCHJuFGRfJnL) : courte, fondée sur la ligne actuelle (recommandations Netflix, notes, thème d'abord).
-  7 décisions ouvertes : slogan, bios, plateformes, thèmes, rythme, éditions Haïti/Official, cobalt. L'ancienne v2.0 (19 sections,
-  orientée analyse de cinéma) est dépassée.
+- **Charte de marque v3** : le premier jet du 14.12 (https://claude.ai/artifact/FYLg1DVpBDNCHJuFGRfJnL) a été **refusé** :
+  il résumait les vidéos Netflix au lieu de définir la marque. On repart des fondations (mission, public, ton, slogan)
+  décidées avec le propriétaire ; base de travail : la charte v2.0 (média cinéma, analyse, « L'empreinte cinématographique »).
 
 ## Livré
 
@@ -88,6 +87,8 @@ Usage à confirmer avec le propriétaire.
 - « J'ai l'impression que tu me prends pour une entreprise » : faire simple et utile d'abord.
 - « Tu n'as pas gardé en mémoire » : relire ce fichier ; noter ici tout chiffre ou contexte qu'il donne.
 - La voix « Numéro dix, numéro neuf… » sonnait robotique.
+- 14.12 : « ce n'est plus une charte, c'est le résumé des deux vidéos… c'était juste un sujet pour ce soir ». **Règle : un sujet ou une
+  série de posts n'est pas la direction de la marque ; la charte décrit RippleXTV dans la durée, et ses fondations se décident avec le propriétaire.**
 - 14.12 : « pourquoi les descriptions reprennent mot pour mot la voix off ? » Juste. **Règle : la description complète la vidéo**
   (1re ligne = raison d'enregistrer, liste des titres du 10 au 1, question différente de celle de la fin), elle ne répète pas la voix.
 - 14.12 : « certains films n'ont rien à voir avec des films chauds » (ex. Kill Boksoon). Juste : pour compléter le top 10 films, j'avais fait
