@@ -1,7 +1,7 @@
 # Vidéo « Top 10 séries Netflix aussi brûlantes, et vraiment bonnes »
 
 **v04 (à publier)** : la v03 avec une nouvelle fin. La question ouvre un débat (« Le public a mis Sense8 numéro un. Il a raison… ou il s'est trompé ? »),
-avec une voix plus posée (nouvelle prise du propriétaire, balises [thoughtful] et [short pause]). 86,7 s.
+avec une voix plus posée (nouvelle prise du propriétaire, balises [thoughtful] et [short pause]). 86,7 s, -13,6 LUFS (crête -0,7 dBFS).
 
 **v03** : même vidéo que la v02, mais calée au mot près sur la voix
 (alignement ElevenLabs) : chaque mot du résumé apparaît quand il est dit, le tampon « Mal notées » tombe sur « détestées »

@@ -1,7 +1,7 @@
 # Vidéo « Top 10 films Netflix aussi brûlants, et vraiment bons »
 
 **v03 (à publier)** : la v02 avec une nouvelle fin. La question ouvre un débat (« Le public a mis Monica, O My Darling devant Benedetta et
-Lady Chatterley. Il a raison… ou il s'est trompé ? »), avec une voix plus posée (nouvelle prise du propriétaire). 94,1 s.
+Lady Chatterley. Il a raison… ou il s'est trompé ? »), avec une voix plus posée (nouvelle prise du propriétaire). 94,1 s, -13,9 LUFS (crête -1,1 dBFS).
 
 **v02** : `RXTV_FR_Top10-films-Netflix_VIDEO_fr_v02.mp4` — 1080 × 1920, 30 i/s, 88,5 s, H.264 + AAC 48 kHz, -13,8 LUFS (crête -0,6 dBFS).
 Nouvelle liste validée le 14.12 : 8 films sur 10 vraiment chauds (la v01 n'en avait que 2).
