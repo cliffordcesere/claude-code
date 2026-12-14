@@ -66,6 +66,11 @@ Dernière mise à jour : 13.12.2026.
   (droits France exclus de l'accord mondial, Netflix France prévu 36 mois après la sortie salle d'oct. 2019).
 - Notes et listes validées : `work/videos/2026-12-13_top10/voix-off.md`.
 
+- **Charte de marque v3** (14.12) : réécrite avec le propriétaire dans un document Claude Docs
+  (https://claude.ai/artifact/FYLg1DVpBDNCHJuFGRfJnL) : courte, fondée sur la ligne actuelle (recommandations Netflix, notes, thème d'abord).
+  7 décisions ouvertes : slogan, bios, plateformes, thèmes, rythme, éditions Haïti/Official, cobalt. L'ancienne v2.0 (19 sections,
+  orientée analyse de cinéma) est dépassée.
+
 ## Livré
 
 - 23.10.2026 : carrousels Coen, Minotaure, Moulin (`exports/2026-10-23_carrousels/`).
