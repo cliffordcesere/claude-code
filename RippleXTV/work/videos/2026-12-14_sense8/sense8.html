@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>RippleXTV — Sense8, pourquoi ça marque</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../../assets/fonts/inter-latin-400-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-ext-600-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  :root { --abyss: #08090C; --cobalt: #0052FF; --cyan: #00D2FF; --white: #F0F2F5; --meta: #8B949E; --body: #D5D9DF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--abyss); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--abyss); color: var(--white); font-family: Inter; }
+  .layer { position: absolute; inset: 0; will-change: transform, opacity; }
+  #bg { position: absolute; inset: -80px; background: url(sense8.jpg) center/cover; filter: blur(40px) brightness(.32) saturate(1.1); }
+  #veil { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, rgba(8,9,12,0) 0%, rgba(8,9,12,.6) 65%, rgba(8,9,12,.92) 100%); }
+  #grain { position: absolute; inset: -40px; opacity: .10; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* En-tête (zone sûre : y >= 160) */
+  #head { position: absolute; left: 64px; right: 64px; top: 196px; display: flex; justify-content: space-between; align-items: center;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; color: var(--white); text-transform: uppercase; z-index: 20; }
+  #head .brand { display: flex; align-items: center; gap: 14px; }
+  #head img { height: 34px; }
+  #head .rub { color: var(--cyan); }
+  /* Accroche écrite, visible dès l'image 0 */
+  #hook { position: absolute; left: 64px; width: 852px; top: 260px; font: 700 64px/1.04 "Syne"; text-transform: uppercase; letter-spacing: .01em; z-index: 15;
+          text-shadow: 0 6px 30px rgba(0,0,0,.8); }
+  #hook b { color: var(--cyan); font-weight: 700; }
+  /* Blocs de texte communs */
+  .lab { position: absolute; left: 64px; width: 852px; text-align: center; font: 400 30px/1.3 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
+  .big { position: absolute; left: 64px; width: 852px; text-align: center; font: 700 220px/1 "Syne"; letter-spacing: -.02em; }
+  .ttl { position: absolute; left: 64px; width: 852px; text-align: center; font: 700 88px/1.04 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  .cy { color: var(--cyan); }
+  .stamp { position: absolute; left: 160px; width: 680px; padding: 20px 0; text-align: center; border: 5px solid var(--white); font: 700 92px/1 "Syne"; letter-spacing: .04em; text-transform: uppercase; }
+  /* Fiche de la série */
+  .poster { position: absolute; left: 340px; top: 260px; width: 400px; height: 592px; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6);
+            background: url(sense8.jpg) center/cover; }
+  .meta { position: absolute; left: 64px; width: 852px; text-align: center; font: 400 24px/1.3 "Space Mono"; letter-spacing: .07em; color: var(--meta); text-transform: uppercase; }
+  /* Réseau des huit inconnus et foule des fans */
+  #net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #net line { stroke: var(--cyan); stroke-width: 2.5; stroke-linecap: round; }
+  #net .node { fill: var(--white); }
+  #net .fan { fill: var(--cyan); }
+  /* Compteurs */
+  .cnt { position: absolute; width: 420px; text-align: center; }
+  .cnt .n { font: 700 220px/1 "Syne"; letter-spacing: -.02em; }
+  .cnt .u { margin-top: 10px; font: 400 30px/1.2 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
+  /* Ce qui reste */
+  #reste { position: absolute; left: 64px; width: 852px; top: 640px; font: 600 54px/1.28 "Inter"; color: var(--white); }
+  #reste span { display: inline-block; white-space: pre; }
+  /* Fin */
+  #oq { position: absolute; left: 64px; width: 852px; top: 640px; text-align: center; font-size: 72px; }
+  #oq .oq1, #oq .oq2 { font: 700 1em/1.05 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  #oq .oq2 { color: var(--cyan); margin-top: .2em; }
+  #oq .oq3 { margin-top: 44px; font: 400 26px/1.3 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
+</style>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="veil"></div>
+  <svg id="net" viewBox="0 0 1080 1920"></svg>
+  <div id="scenes"></div>
+  <div id="head"><div class="brand"><img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">RIPPLEXTV · <span class="rub">POURQUOI ÇA MARQUE</span></div></div>
+  <div id="hook">La série que<br>ses fans ont<br><b>arrachée<br>à Netflix.</b></div>
+  <div id="grain"></div>
+</div>
+<script src="timings-sense8.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// Temps : repères posés sur les mots de la voix (anchors.py → timings-sense8.js). L'image devance la voix de LEAD s.
+const LEAD = 0.12;
+const TM = window.TIMINGS;
+const A = {}; Object.entries(TM.anchors).forEach(([k, v]) => { A[k] = v - LEAD; });
+const CAP = (TM.captions.reste || []).map(v => v - LEAD);
+let DUR = TM.dur;
+
+// Courbes (entrées qui décélèrent, sorties qui accélèrent)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, d) => clamp((t - a) / d);
+const expoOut = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const backOut = (x, s = 1.25) => { const c = s + 1; return 1 + c * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const cubicIn = x => x * x * x;
+const lerp = (a, b, x) => a + (b - a) * x;
+const fmt = n => Math.round(n).toLocaleString("fr-FR").replace(/ | /g, " ");
+
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+const scenes = document.getElementById("scenes");
+const add = h => scenes.appendChild($(h));
+
+// --- Scènes -----------------------------------------------------------------
+const S = {};
+S.a = add(`<div class="layer">
+  <div class="lab" style="top:660px">Coût estimé par épisode</div>
+  <div class="big" id="a9" style="top:720px">9 M$</div>
+  <div class="stamp" id="a1" style="top:1000px">Annulée</div>
+  <div class="ttl cy" id="a2" style="top:1190px;font-size:64px">Ses fans lui ont<br>arraché une fin.</div></div>`);
+S.b = add(`<div class="layer">
+  <div class="poster"></div>
+  <div class="ttl" style="top:900px;font-size:110px">Sense8</div>
+  <div class="meta" style="top:1030px">États-Unis · 2015–2018 · Netflix</div>
+  <div class="meta" id="b0" style="top:1074px;color:var(--white)">N°1 de notre top séries · IMDb 8,2</div>
+  <div class="lab cy" id="b1" style="top:1170px">Par les deux sœurs<br>de la pilule rouge</div></div>`);
+S.c = add(`<div class="layer">
+  <div class="lab" id="c0" style="top:1180px;font-size:40px;color:var(--white)">Huit inconnus</div>
+  <div class="ttl cy" id="c1" style="top:1250px;font-size:72px">Connectés</div></div>`);
+S.d = add(`<div class="layer">
+  <div class="lab" style="top:500px">Tournée dans</div>
+  <div class="cnt" id="d16" style="left:110px;top:580px"><div class="n">16</div><div class="u">villes</div></div>
+  <div class="cnt" id="d13" style="left:530px;top:580px"><div class="n">13</div><div class="u">pays</div></div>
+  <div class="ttl cy" id="d2" style="top:1010px">Trop cher.</div></div>`);
+S.e = add(`<div class="layer">
+  <div class="ttl" style="top:620px;font-size:130px">1<sup style="font-size:.45em">er</sup> juin<br>2017</div>
+  <div class="lab" id="e1" style="top:930px">Après deux saisons</div>
+  <div class="stamp" id="e2" style="top:1060px">Annulée</div></div>`);
+S.f = add(`<div class="layer">
+  <div class="lab" style="top:470px;color:var(--white);font-size:38px">Les fans refusent</div>
+  <div class="big" id="f1" style="top:560px;font-size:170px">500 000+</div>
+  <div class="lab" style="top:760px">signatures</div></div>`);
+S.g = add(`<div class="layer">
+  <div class="ttl" style="top:520px;font-size:120px">29 juin<br>2017</div>
+  <div class="ttl cy" id="g1" style="top:810px;font-size:78px">Netflix cède.</div>
+  <div class="lab" id="g2" style="top:950px;font-size:36px;color:var(--white)">Un épisode final de 2 h 30</div>
+  <div class="lab" id="g3" style="top:1020px">Sorti le 8 juin 2018</div></div>`);
+const RESTE = "une série sur huit inconnus reliés par ce qu’ils ressentent. Et un public relié de la même façon, au point de faire plier Netflix.";
+S.h = add(`<div class="layer">
+  <div class="lab cy" style="top:560px;text-align:left;font-size:34px">Ce qui reste :</div>
+  <div id="reste">${RESTE.split(" ").map(w => `<span>${w} </span>`).join("")}</div></div>`);
+S.o = add(`<div class="layer">
+  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:470px;top:430px;width:140px">
+  <div id="oq"><div class="oq1">Et toi,</div><div class="oq2">quelle série Netflix mériterait le&nbsp;même&nbsp;sauvetage&nbsp;?</div><div class="oq3">Réponds en commentaire</div></div>
+  <div class="lab" style="top:1300px;font-size:19px;line-height:1.5">Coût : estimation de la presse, jamais confirmée par Netflix<br>Sources : Netflix, Engadget, TechCrunch (2017–2018)</div></div>`);
+if (CAP.length !== RESTE.split(" ").length) console.warn("sous-titres : nombre de mots différent", CAP.length, RESTE.split(" ").length);
+
+// --- Réseau : 8 nœuds sur une ellipse, 28 liens ; puis la foule des fans -----
+const NS = "http://www.w3.org/2000/svg";
+const net = document.getElementById("net");
+const NODES = Array.from({ length: 8 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 4; return [540 + 330 * Math.cos(a), 820 + 280 * Math.sin(a)]; });
+const LINKS = [];
+for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) {
+  const l = document.createElementNS(NS, "line");
+  l.setAttribute("x1", NODES[i][0]); l.setAttribute("y1", NODES[i][1]); l.setAttribute("x2", NODES[j][0]); l.setAttribute("y2", NODES[j][1]);
+  const len = Math.hypot(NODES[j][0] - NODES[i][0], NODES[j][1] - NODES[i][1]);
+  l.setAttribute("stroke-dasharray", len); l.dataset.len = len; l.dataset.k = LINKS.length;
+  net.appendChild(l); LINKS.push(l);
+}
+const DOTS = NODES.map(([x, y]) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 16); c.setAttribute("class", "node"); net.appendChild(c); return c; });
+// foule : 260 points pseudo-aléatoires (graine fixe), sous le compteur
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const FANS = Array.from({ length: 260 }, () => {
+  const c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", 90 + rnd() * 830); c.setAttribute("cy", 880 + rnd() * 500); c.setAttribute("r", 3 + rnd() * 4); c.setAttribute("class", "fan");
+  net.appendChild(c); return c;
+});
+
+// ---------------------------------------------------------------------------
+function show(node, t, a, b, opt = {}) {
+  const pre = opt.pre ?? 0.12, inD = opt.inD ?? 0.35, outD = opt.outD ?? 0.28, dx = opt.dx ?? 0;
+  if (t < a - pre || t > b + outD) { node.style.opacity = 0; node.style.visibility = "hidden"; return null; }
+  node.style.visibility = "visible";
+  const e = expoOut(prog(t, a - pre, inD + pre)), x = cubicIn(prog(t, b, outD));
+  node.style.opacity = Math.min(e, 1 - x);
+  node.style.transform = `translateX(${lerp(dx, 0, e) - x * dx * 1.4}px)`;
+  return t - a;
+}
+const pop = (el, t, at, d = 0.4, dy = 30) => { const p = expoOut(prog(t, at, d)); el.style.opacity = p; el.style.transform = `translateY(${lerp(dy, 0, p)}px)`; return p; };
+const stamp = (el, t, at) => { const p = prog(t, at, 0.2); el.style.opacity = p > 0 ? 1 : 0; el.style.transform = `rotate(-7deg) scale(${lerp(1.6, 1, expoOut(p))})`; };
+function fitOutro() { const c = document.getElementById("oq"); let fs = 72; c.style.fontSize = fs + "px"; while ((c.offsetHeight > 600 || c.scrollWidth > c.clientWidth + 1) && fs > 40) { fs -= 2; c.style.fontSize = fs + "px"; } }
+
+function render(t) {
+  fitOutro();
+  document.getElementById("grain").style.transform = `translate(${(Math.floor(t * 12) * 37) % 40 - 20}px, ${(Math.floor(t * 12) * 53) % 40 - 20}px)`;
+  const pf = expoOut(prog(t, A.s6 - 0.3, 0.6));
+  net.style.transformOrigin = "540px 820px"; net.style.transform = `translateY(${420 * pf}px) scale(${lerp(1, 0.55, pf)})`;
+  document.getElementById("bg").style.transform = `scale(${1.05 + 0.06 * t / DUR})`;
+  document.getElementById("head").style.opacity = clamp((t - A.s2) / 0.4) * (1 - prog(t, A.outro, 0.3));
+  const hk = document.getElementById("hook");
+  hk.style.opacity = 1 - prog(t, A.s2 - 0.25, 0.3);
+  let u;
+  // 1. Accroche : 9 M$, annulée, les fans
+  if ((u = show(S.a, t, -1, A.s2, { pre: 0 })) !== null) {
+    const p9 = expoOut(prog(t, 0, 0.6)); S.a.querySelector("#a9").style.transform = `scale(${lerp(1.25, 1, p9)})`;
+    stamp(S.a.querySelector("#a1"), t, A.annulee);
+    pop(S.a.querySelector("#a2"), t, A.fans);
+  }
+  // 2. La série
+  if ((u = show(S.b, t, A.s2, A.huit)) !== null) {
+    S.b.querySelector(".poster").style.transform = `scale(${lerp(1.08, 1, expoOut(prog(u, 0, 0.8))) + 0.03 * prog(u, 0.8, 6)})`;
+    pop(S.b.querySelector("#b0"), t, A.s2 + 0.5);
+    pop(S.b.querySelector("#b1"), t, A.soeurs);
+  }
+  // 3. Huit inconnus connectés (réseau)
+  const netOn = Math.max(t >= A.huit - 0.2 && t < A.s3 + 0.3 ? 1 : 0, t >= A.s6 - 0.2 && t < A.outro + 0.3 ? 0.35 : 0);
+  const netFade = t < A.s3 ? expoOut(prog(t, A.huit - 0.2, 0.4)) * (1 - prog(t, A.s3, 0.3)) : 0.35 * expoOut(prog(t, A.s6 - 0.2, 0.6)) * (1 - prog(t, A.outro, 0.3));
+  DOTS.forEach((c, i) => { const p = expoOut(prog(t, A.huit + i * 0.12, 0.3)); c.style.opacity = netOn ? netFade * p : 0; c.setAttribute("r", 16 * lerp(0.3, 1, backOut(clamp(p))) * (1 + 0.15 * Math.sin(t * 3 + i))); });
+  LINKS.forEach((l, k) => { const p = expoOut(prog(t, A.connect - 0.2 + k * 0.035, 0.5)); l.style.strokeDashoffset = l.dataset.len * (1 - p); l.style.opacity = netOn ? netFade * 0.85 : 0; });
+  show(S.c, t, A.huit, A.s3);
+  pop(S.c.querySelector("#c1"), t, A.connect);
+  // 4. Tournage, coût, annulation
+  if ((u = show(S.d, t, A.s3, A.date1)) !== null) {
+    [["#d16", 16, A.v16], ["#d13", 13, A.v13]].forEach(([id, n, at]) => {
+      const el = S.d.querySelector(id), p = expoOut(prog(t, at - 0.1, 0.6));
+      el.style.opacity = prog(t, at - 0.15, 0.15); el.querySelector(".n").textContent = Math.round(n * p);
+    });
+    pop(S.d.querySelector("#d2"), t, A.trop, 0.3);
+  }
+  if ((u = show(S.e, t, A.date1, A.s4)) !== null) {
+    pop(S.e.querySelector("#e1"), t, A.date1 + 0.9);
+    stamp(S.e.querySelector("#e2"), t, A.stop);
+  }
+  // 5. Les fans : compteur et foule
+  if ((u = show(S.f, t, A.s4, A.s5)) !== null) {
+    const p = expoOut(prog(t, A.v500 - 0.1, 1.6));
+    S.f.querySelector("#f1").textContent = fmt(500000 * p) + (p > 0.98 ? "+" : "");
+  }
+  const fansOn = t >= A.s4 - 0.2 && t < A.s5 + 0.3;
+  FANS.forEach((c, i) => { const at = A.s4 + 0.3 + (i / FANS.length) * Math.max(1.5, A.s5 - A.s4 - 0.8); c.style.opacity = fansOn ? expoOut(prog(t, at, 0.25)) * (1 - prog(t, A.s5, 0.3)) * 0.85 : 0; });
+  // 6. Netflix cède
+  if ((u = show(S.g, t, A.s5, A.s6)) !== null) {
+    pop(S.g.querySelector("#g1"), t, A.cede);
+    pop(S.g.querySelector("#g2"), t, A.final);
+    pop(S.g.querySelector("#g3"), t, A.y2018 - 0.6);
+  }
+  // 7. Ce qui reste : chaque mot quand il est dit
+  if ((u = show(S.h, t, A.s6, A.outro)) !== null) {
+    S.h.querySelectorAll("#reste span").forEach((w, j) => { const pw = expoOut(prog(t - (CAP[j] ?? A.s6 + 1 + j * 0.3), 0, 0.22)); w.style.opacity = pw; w.style.transform = `translateY(${lerp(14, 0, pw)}px)`; });
+  }
+  // 8. Fin : la question
+  if ((u = show(S.o, t, A.outro, DUR + 1, { inD: 0.45 })) !== null) {
+    S.o.querySelector("img").style.transform = `scale(${lerp(0.6, 1, backOut(prog(u, 0, 0.45)))})`;
+    pop(S.o.querySelector(".oq2"), t, A.outro + 0.5);
+    S.o.querySelector(".oq3").style.opacity = expoOut(prog(t, A.outro + 1.2, 0.4));
+  }
+}
+window.render = render;
+window.DUR = DUR;
+render(0);
+</script>
+</body>
+</html>

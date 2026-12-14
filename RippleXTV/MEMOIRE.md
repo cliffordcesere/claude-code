@@ -116,6 +116,10 @@ Idée à garder : décider avant de publier quels commentaires on veut voir. →
 - Vidéo suivante proposée : **Sense8, la série que ses fans ont arrachée à Netflix** (pilier Comprendre, « Pourquoi ça marque ») :
   annulée le 1er juin 2017 après 2 saisons, pétition de plus de 500 000 signatures, Netflix accorde fin juin 2017 un épisode final de 2 h
   (diffusé en 2018 : date exacte à vérifier). Référence à compléter : « les deux sœurs de la pilule rouge » (Matrix).
+- **Vidéo Sense8 en cours** (`work/videos/2026-12-14_sense8/`) : texte `voix-off-sense8_v1.txt` (843 caractères, ~50 s) envoyé au propriétaire ;
+  page `sense8.html` prête (temps provisoires). Faits vérifiés : annulée le 1.6.2017 (23 épisodes, 16 villes, 13 pays selon Netflix),
+  ~9 M$/épisode (estimation presse, non confirmée), pétition > 500 000, finale annoncée le 29.6.2017, « Amor Vincit Omnia » sortie le 8.6.2018
+  (~2 h 31). À la réception de la voix : `anchors.py voix.mp3 texte plan-sense8.json timings-sense8.js`, `sfx-sense8.py`, `render.sh`.
 - Idées du propriétaire : chaîne WhatsApp RippleXTV (avis : oui, mais seulement en reprenant ce qui est publié) ; liste de lecture TikTok
   pour les tops (avis : oui, coût nul, nom « Quoi lancer ce soir »).
 
