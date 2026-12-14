@@ -118,7 +118,7 @@ S.e = add(`<div class="layer">
 S.f = add(`<div class="layer">
   <div class="lab" style="top:470px;color:var(--white);font-size:38px">Les fans refusent</div>
   <div class="big" id="f1" style="top:560px;font-size:170px">500 000+</div>
-  <div class="lab" style="top:760px">signatures</div></div>`);
+  <div class="lab" id="f2" style="top:760px">signatures</div></div>`);
 S.g = add(`<div class="layer">
   <div class="ttl" style="top:520px;font-size:120px">29 juin<br>2017</div>
   <div class="ttl cy" id="g1" style="top:810px;font-size:78px">Netflix cède.</div>
@@ -213,7 +213,8 @@ function render(t) {
   // 5. Les fans : compteur et foule
   if ((u = show(S.f, t, A.s4, A.s5)) !== null) {
     const p = expoOut(prog(t, A.v500 - 0.1, 1.6));
-    S.f.querySelector("#f1").textContent = fmt(500000 * p) + (p > 0.98 ? "+" : "");
+    const f1 = S.f.querySelector("#f1"); f1.textContent = fmt(500000 * p) + (p > 0.98 ? "+" : "");
+    const pv = expoOut(prog(t, A.v500 - 0.2, 0.25)); f1.style.opacity = pv; S.f.querySelector("#f2").style.opacity = pv;  // pas de « 0 signatures » avant le compte
   }
   const fansOn = t >= A.s4 - 0.2 && t < A.s5 + 0.3;
   FANS.forEach((c, i) => { const at = A.s4 + 0.3 + (i / FANS.length) * Math.max(1.5, A.s5 - A.s4 - 0.8); c.style.opacity = fansOn ? expoOut(prog(t, at, 0.25)) * (1 - prog(t, A.s5, 0.3)) * 0.85 : 0; });
