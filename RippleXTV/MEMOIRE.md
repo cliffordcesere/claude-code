@@ -86,8 +86,11 @@ Usage à confirmer avec le propriétaire.
 - 14.12 : « certains films n'ont rien à voir avec des films chauds » (ex. Kill Boksoon). Juste : pour compléter le top 10 films, j'avais fait
   passer le seuil de note avant le thème (ajouts Raat Akeli Hai, Kill Boksoon, The Power of the Dog). **Règle : le thème promis par le titre
   (« brûlants ») passe avant tout ; un titre hors thème ne rentre pas, même bien noté.** Vidéo films v01 à ne pas publier en l'état.
-  Recherche confiée par le propriétaire à un autre agent (14.12). Ma proposition de top 10 films v2, à valider (IMDb · RT · intensité 1-3) :
+  Recherche confiée par le propriétaire à un autre agent (14.12). **Top 10 films v2 validé le 14.12** (IMDb · RT · intensité 1-3) :
   Monica 7,4·81 %·1 ; My Wonder Women 7,0·87 %·2 (Netflix France/Suisse seulement) ; Haseen Dillruba 6,9·62 %·2 ;
   Benedetta 6,7·84 %·3 (Netflix Canada seulement) ; L'Amant de Lady Chatterley 6,6·87 %·3 ; Cobalt Blue 6,6·(RT incohérent : 62 % sur 1 critique)·2 ;
   Fair Play 6,4·86 %·3 ; Newness 6,3·71 %·3 ; Lust Stories 6,3·100 %·2 ; L'Amour en laisse (Love and Leashes) 6,3·89 %·1.
   Écartés : Jessie (horreur), Carol, Loving Adults, La Dernière Lettre de son amant (intensité 1), Lust Stories 2 (5,7).
+  Texte de la voix : `voix-off-films_v3.txt` (1 548 caractères) ; page `films.html` et `plan-films.json` à jour (points de zoom provisoires).
+  **En attente** : 6 affiches par courriel (My Wonder Women, Benedetta, Cobalt Blue, Newness, Lust Stories, L'Amour en laisse) et la voix.
+  Description à compléter : « Certains films ne sont pas disponibles dans tous les pays » (Benedetta : Canada ; My Wonder Women : France, Suisse).

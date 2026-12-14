@@ -81,19 +81,19 @@
 let DUR = 85.0;
 const P = "affiches/films/";
 const HOOK = { a: P + "fall-for-me.jpg", b: P + "mea-culpa.jpg", c: P + "au-plaisir-de-se-faire-trahir.jpg" };
-const T = { h1: 0, h2: 1.30, h3: 3.30, h4: 4.20, h5: 6.10, h5b: 8.40, h6: 9.60, h6b: 12.40, items: 13.90, outro: 84.61 };
+const T = { h1: 0, h2: 1.30, h3: 3.30, h4: 4.20, h5: 6.10, h5b: 8.40, h6: 9.60, h6b: 12.40, items: 13.90, outro: 87.56 };
 const S = [
-  // [rang, titre, méta, synopsis (= texte dit), IMDb, RT critique (null = pas de note, "nv" = non vérifiée), fichier, début, fin, point de zoom]
-  [10, "Fair Play", "États-Unis · 2023", "Deux collègues cachent leur couple au bureau… jusqu’à ce qu’une promotion fasse tout exploser.", 6.4, [86], "fair-play", 13.90, 20.48, "55% 16%"],
-  [9, "Jessie", "États-Unis · 2017", "Un week-end coquin vire au cauchemar : menottée au lit, elle voit son mari mourir d’un coup.", 6.5, [91], "jessie", 20.48, 26.73, "45% 46%"],
-  [8, "Kill Boksoon", "Corée du Sud · 2023", "La meilleure tueuse à gages de Corée… est aussi une mère célibataire dépassée par sa fille ado.", 6.6, [79], "kill-boksoon", 26.73, 33.31, "36% 24%"],
-  [7, "L’Amant de Lady Chatterley", "Royaume-Uni · 2022", "Son mari revient paralysé de la guerre. Elle tombe amoureuse du garde-chasse.", 6.6, [86], "lamant-de-lady-chatterley", 33.31, 38.91, "45% 30%"],
-  [6, "The Lost Daughter", "États-Unis · 2021", "En vacances en Grèce, une prof devient obsédée par une jeune mère… et son passé refait surface.", 6.7, [94], "the-lost-daughter", 38.91, 45.81, "60% 58%"],
-  [5, "Atlantique", "Sénégal / France · 2019", "À Dakar, Ada aime Souleiman, parti en mer vers l’Espagne. Puis, la nuit, d’étranges choses commencent.", 6.7, [96], "atlantique", 45.81, 51.74, "40% 16%"],
-  [4, "The Power of the Dog", "Nouvelle-Zélande · 2021", "Un éleveur cruel tourmente la femme de son frère, dans le Montana des années vingt.", 6.8, [94], "the-power-of-the-dog", 51.74, 60.28, "62% 55%"],
-  [3, "Haseen Dillruba", "Inde · 2021", "Son mari meurt dans une explosion. Fan de romans policiers, elle devient la principale suspecte.", 6.9, [62], "haseen-dillruba", 60.28, 67.52, "45% 28%"],
-  [2, "Raat Akeli Hai", "Inde · 2020", "Un notable est tué la nuit de ses noces. Dans sa famille, chacun cache un secret.", 7.2, [100], "raat-akeli-hai", 67.52, 75.08, "48% 34%"],
-  [1, "Monica, O My Darling", "Inde · 2022", "Trois collègues veulent se débarrasser de Monica, qui menace leurs carrières. Rien ne se passe comme prévu.", 7.4, [81], "monica-o-my-darling", 75.08, 84.61, "50% 9%"],
+  // [rang, titre, méta, synopsis (= texte dit), IMDb, RT critique (null = pas de note ; texte = raison affichée), fichier, début, fin, point de zoom]
+  [10, "L’Amour en laisse", "Corée du Sud · 2022", "Une employée reçoit par erreur le colis de son nouveau collègue : un collier pour chien. Il aime être dominé… et elle accepte de jouer le jeu.", 6.3, [89], "lamour-en-laisse", 13.90, 25.07, "50% 30%"],
+  [9, "Lust Stories", "Inde · 2018", "Quatre histoires, quatre femmes face à leur désir… et aux règles de la société indienne.", 6.3, [100], "lust-stories", 25.07, 30.99, "50% 30%"],
+  [8, "Newness", "États-Unis · 2017", "Ils se rencontrent sur une appli. Pour sauver leur couple, ils décident de l’ouvrir à d’autres.", 6.3, [71], "newness", 30.99, 36.92, "50% 30%"],
+  [7, "Fair Play", "États-Unis · 2023", "Deux collègues cachent leur couple au bureau… jusqu’à ce qu’une promotion fasse tout exploser.", 6.4, [86], "fair-play", 36.92, 42.51, "55% 16%"],
+  [6, "Cobalt Blue", "Inde · 2022", "Un frère et une sœur tombent amoureux du même homme : le locataire de la famille.", 6.6, "trop peu de critiques", "cobalt-blue", 42.51, 48.76, "50% 30%"],
+  [5, "L’Amant de Lady Chatterley", "Royaume-Uni · 2022", "Son mari revient paralysé de la guerre. Elle tombe amoureuse du garde-chasse.", 6.6, [87], "lamant-de-lady-chatterley", 48.76, 54.36, "45% 30%"],
+  [4, "Benedetta", "France · 2021", "Italie, dix-septième siècle. Une religieuse a des visions… et une liaison interdite avec une jeune novice.", 6.7, [84], "benedetta", 54.36, 61.92, "50% 30%"],
+  [3, "Haseen Dillruba", "Inde · 2021", "Son mari meurt dans une explosion. Fan de romans policiers, elle devient la principale suspecte.", 6.9, [62], "haseen-dillruba", 61.92, 69.16, "45% 28%"],
+  [2, "My Wonder Women", "États-Unis · 2017", "Un professeur, sa femme et leur étudiante vivent à trois, en secret. Une histoire vraie… qui a inspiré Wonder Woman.", 7.0, [87], "my-wonder-women", 69.16, 78.03, "50% 30%"],
+  [1, "Monica, O My Darling", "Inde · 2022", "Trois collègues veulent se débarrasser de Monica, qui menace leurs carrières. Rien ne se passe comme prévu.", 7.4, [81], "monica-o-my-darling", 78.03, 87.56, "50% 9%"],
 ];
 // Calage au mot près (align.py → timings-series.js) quand il est présent ; sinon, les temps ci-dessus.
 // L'image devance la voix de LEAD secondes : on voit, puis on entend.
@@ -151,7 +151,7 @@ H.f = scenes.appendChild($(`<div class="layer"><div class="mosaic">${S.concat(S)
 // Fiches
 const ITEMS = S.map(s => {
   const [rank, title, meta, syn, imdb, rt, file] = s;
-  const rtTxt = rt === "nv" ? `—<small>non vérifiée</small>` : rt ? (rt.length > 1 ? `${rt[0]}–${rt[1]}<small>%</small>` : `${rt[0]}<small>%</small>`) : `—<small>pas de note</small>`;
+  const rtTxt = typeof rt === "string" ? `—<small>${rt}</small>` : rt ? (rt.length > 1 ? `${rt[0]}–${rt[1]}<small>%</small>` : `${rt[0]}<small>%</small>`) : `—<small>pas de note</small>`;
   const kick = rank === 1 ? "N°1 · Meilleure note du public" : rank <= 3 ? "Podium" : "";
   const n = $(`<div class="layer item">
     <div class="poster"><div style="background-image:url(${P + file}.jpg)"></div></div>
@@ -183,7 +183,7 @@ const O = scenes.appendChild($(`<div class="layer">
   <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:420px;top:560px;width:140px">
   <div class="htitle" style="top:820px;text-align:center;left:64px;width:852px;font-size:74px">Lequel allez‑vous lancer ce soir ?</div>
   <div class="lab" style="top:1180px;left:64px;right:164px;font-size:34px;color:var(--white)">Dites-le en commentaire</div>
-  <div class="lab" style="top:1330px;left:64px;right:164px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 13.12.2026</div></div>`));
+  <div class="lab" style="top:1330px;left:64px;right:164px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 14.12.2026</div></div>`));
 
 // ---------------------------------------------------------------------------
 // Rendu déterministe : tout ce qui est visible est une fonction de t.
