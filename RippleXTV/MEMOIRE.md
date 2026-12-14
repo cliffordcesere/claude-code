@@ -102,6 +102,15 @@ Dernière mise à jour : 13.12.2026.
 probablement une voix parlée ou rappée sur une musique (rythme syllabique, hauteur médiane 161 Hz), tempo ≈ 76/152 BPM.
 Usage à confirmer avec le propriétaire.
 
+## Audio « Tik_1795882702155.mp3 » (reçu le 14.12) — techniques de commentaires
+
+Transcrit avec ElevenLabs (speech-to-text, sans toucher aux 10 000 caractères). Créateur qui enseigne à « préparer les commentaires » :
+erreur volontaire, référence à compléter, second degré. Forme : question d'accroche + promesse simple (0–4 s), preuve chiffrée, question que
+le spectateur se pose, liste comptée, exemple concret ; 4,8 mots/s sans pause (nous : 3,0 mots/s). Pour RippleXTV : **références à compléter
+= oui** (ex. Sense8 → « les deux sœurs de la pilule rouge » ; Benedetta → Verhoeven, Basic Instinct ; Fair Play → Alden Ehrenreich, Han Solo) ;
+**erreur volontaire = non** (contredit les règles de confiance) ; second degré = non pour l'instant (moquerie, public international).
+Idée à garder : décider avant de publier quels commentaires on veut voir.
+
 ## Retours du propriétaire à retenir
 
 - « J'ai l'impression que tu me prends pour une entreprise » : faire simple et utile d'abord.
