@@ -1,6 +1,9 @@
 # Vidéo « Sense8 : la série que ses fans ont arrachée à Netflix »
 
-**v01 (à publier)** : `RXTV_FR_Sense8-pourquoi-ca-marque_VIDEO_fr_v01.mp4` — 1080 × 1920, 30 i/s, 47,4 s, H.264 + AAC 48 kHz, -13,7 LUFS (crête -1,0 dBFS).
+**v02 (à publier)** : même vidéo que la v01, transitions corrigées (une scène sort complètement avant que la suivante entre ;
+contrôle sur les 1 423 images : aucune superposition).
+
+**v01** : `RXTV_FR_Sense8-pourquoi-ca-marque_VIDEO_fr_v01.mp4` — 1080 × 1920, 30 i/s, 47,4 s, H.264 + AAC 48 kHz, -13,7 LUFS (crête -1,0 dBFS).
 Pilier **Comprendre**, rubrique « Pourquoi ça marque ». Voix ElevenLabs (Mathieu, eleven_v4, balises posées par nous), générée par le
 propriétaire ; calage au mot près (alignement ElevenLabs). Bruitages synthétisés. Musique : à ajouter dans TikTok, volume bas sous la voix.
 
