@@ -3,6 +3,13 @@
 À lire en premier à chaque nouvelle session. Mise à jour à chaque décision du propriétaire.
 Dernière mise à jour : 13.12.2026.
 
+## Reprendre dans une nouvelle session (économie d'usage)
+
+Une conversation très longue coûte cher : chaque message relit tout le contexte (le 14.12, cette session ouverte le 22.10 en était
+à ~718 000 jetons de contexte, Opus en effort « xhigh », et la limite hebdomadaire du propriétaire à 77 %). Repartir d'une session neuve
+sur la branche `claude/new-session-ijidqb` ; premier message : « Lis RippleXTV/MEMOIRE.md et reprends. » Limiter les captures d'écran et
+les planches de contrôle au nécessaire.
+
 ## Le propriétaire et ses contraintes
 
 - Jeune créateur en Haïti, travaille seul avec un smartphone. **Ne pas le traiter comme une entreprise** : simple, concret, pas de processus lourd.
