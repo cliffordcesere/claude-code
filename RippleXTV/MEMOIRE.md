@@ -83,6 +83,8 @@ Usage à confirmer avec le propriétaire.
 - « J'ai l'impression que tu me prends pour une entreprise » : faire simple et utile d'abord.
 - « Tu n'as pas gardé en mémoire » : relire ce fichier ; noter ici tout chiffre ou contexte qu'il donne.
 - La voix « Numéro dix, numéro neuf… » sonnait robotique.
+- 14.12 : « pourquoi les descriptions reprennent mot pour mot la voix off ? » Juste. **Règle : la description complète la vidéo**
+  (1re ligne = raison d'enregistrer, liste des titres du 10 au 1, question différente de celle de la fin), elle ne répète pas la voix.
 - 14.12 : « certains films n'ont rien à voir avec des films chauds » (ex. Kill Boksoon). Juste : pour compléter le top 10 films, j'avais fait
   passer le seuil de note avant le thème (ajouts Raat Akeli Hai, Kill Boksoon, The Power of the Dog). **Règle : le thème promis par le titre
   (« brûlants ») passe avant tout ; un titre hors thème ne rentre pas, même bien noté.** Vidéo films v01 à ne pas publier en l'état.

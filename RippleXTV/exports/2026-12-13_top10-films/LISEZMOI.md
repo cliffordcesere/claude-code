@@ -13,13 +13,22 @@ Atlantique, The Lost Daughter) : le titre aurait trompé les spectateurs.
 Titre : `10 films Netflix aussi brûlants, mais bien notés`
 
 ```text
-Tout le monde regarde Fall for Me. La critique l’a détesté. Voici 10 films Netflix aussi brûlants… et vraiment bons.
+La liste complète, à enregistrer pour ce soir :
+10. L’Amour en laisse
+9. Lust Stories
+8. Newness
+7. Fair Play
+6. Cobalt Blue
+5. L’Amant de Lady Chatterley
+4. Benedetta
+3. Haseen Dillruba
+2. My Wonder Women
+1. Monica, O My Darling
 
-Classés selon la note du public (IMDb). Notes relevées le 14.12.2026. Certains films ne sont pas disponibles dans tous les pays.
+Lequel avez-vous déjà vu ? Dites-le en commentaire.
 
-Lequel allez-vous lancer ce soir ?
-—
-#Netflix #FilmNetflix #QuoiRegarder #Films #RippleXTV
+Notes IMDb et Rotten Tomatoes relevées le 14.12.2026. Certains films ne sont pas disponibles dans tous les pays.
+#Netflix #FilmNetflix #QuoiRegarder #FilmsAVoir #RippleXTV
 ```
 
 ## Notes (relevées le 14.12.2026)

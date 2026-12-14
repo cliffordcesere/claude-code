@@ -18,13 +18,22 @@ Pas de musique : à ajouter dans TikTok au moment de publier, volume bas sous la
 Titre : `10 séries Netflix aussi brûlantes, mais bien notées`
 
 ```text
-Tout le monde regarde Sex/Life. La critique l’a détestée. Voici 10 séries Netflix aussi brûlantes… et vraiment bonnes.
+La liste complète, à enregistrer pour ce soir :
+10. Sexify
+9. Sombre désir
+8. Sky Rojo
+7. Valeria
+6. Intimité
+5. Mon amie Adèle
+4. Mask Girl
+3. The Naked Director
+2. Altered Carbon
+1. Sense8
 
-Classées selon la note du public (IMDb). Notes relevées le 13.12.2026.
+Laquelle avez-vous déjà vue ? Dites-le en commentaire.
 
-Laquelle allez-vous lancer ce soir ?
-—
-#Netflix #SerieNetflix #QuoiRegarder #Series #RippleXTV
+Notes IMDb et Rotten Tomatoes relevées le 13.12.2026.
+#Netflix #SerieNetflix #QuoiRegarder #SeriesAVoir #RippleXTV
 ```
 
 ## Contrôles
