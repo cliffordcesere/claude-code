@@ -92,5 +92,5 @@ Usage à confirmer avec le propriétaire.
   Fair Play 6,4·86 %·3 ; Newness 6,3·71 %·3 ; Lust Stories 6,3·100 %·2 ; L'Amour en laisse (Love and Leashes) 6,3·89 %·1.
   Écartés : Jessie (horreur), Carol, Loving Adults, La Dernière Lettre de son amant (intensité 1), Lust Stories 2 (5,7).
   Texte de la voix : `voix-off-films_v3.txt` (1 548 caractères) ; page `films.html` et `plan-films.json` à jour (points de zoom provisoires).
-  **En attente** : 6 affiches par courriel (My Wonder Women, Benedetta, Cobalt Blue, Newness, Lust Stories, L'Amour en laisse) et la voix.
+  Affiches reçues (PDF « lot 2 », 14.12) et voix v3 (88,3 s, 530 mots alignés) → **vidéo films v02** (`exports/2026-12-13_top10-films/`).
   Description à compléter : « Certains films ne sont pas disponibles dans tous les pays » (Benedetta : Canada ; My Wonder Women : France, Suisse).
