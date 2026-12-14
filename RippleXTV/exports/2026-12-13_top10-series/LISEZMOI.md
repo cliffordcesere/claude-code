@@ -30,7 +30,7 @@ La liste complète, à enregistrer pour ce soir :
 2. Altered Carbon
 1. Sense8
 
-Laquelle avez-vous déjà vue ? Dites-le en commentaire.
+Il manque une série à cette liste ? Laquelle tu aurais mise ?
 
 Notes IMDb et Rotten Tomatoes relevées le 13.12.2026.
 #Netflix #SerieNetflix #QuoiRegarder #SeriesAVoir #RippleXTV

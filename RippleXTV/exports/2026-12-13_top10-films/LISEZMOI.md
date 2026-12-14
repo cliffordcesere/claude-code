@@ -25,7 +25,7 @@ La liste complète, à enregistrer pour ce soir :
 2. My Wonder Women
 1. Monica, O My Darling
 
-Lequel avez-vous déjà vu ? Dites-le en commentaire.
+Il manque un film à cette liste ? Lequel tu aurais mis ?
 
 Notes IMDb et Rotten Tomatoes relevées le 14.12.2026. Certains films ne sont pas disponibles dans tous les pays.
 #Netflix #FilmNetflix #QuoiRegarder #FilmsAVoir #RippleXTV
