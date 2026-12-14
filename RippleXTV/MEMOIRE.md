@@ -18,7 +18,7 @@ Dernière mise à jour : 13.12.2026.
   Règle de sélection : IMDb ≥ 6,4 et Rotten Tomatoes ≥ 60 % quand la note existe. Classement par note IMDb (à égalité : Rotten Tomatoes).
 - Les titres connus mais mal notés servent d'**accroche au début** (« tout le monde les regarde, la critique les a détestés »), chiffres à l'appui, jamais « nuls » ni « pourris ».
 - Chaque fait est vérifié (recherche web) ; ce qui ne l'est pas est signalé. Vérifier aussi que le titre est **encore sur Netflix**.
-- Vouvoiement dans les textes. Titres de post courts, avec les mots que les gens cherchent (« séries Netflix »).
+- Tutoiement sur TikTok depuis le 14.12 (avant : vouvoiement). Titres de post courts, avec les mots que les gens cherchent (« séries Netflix »).
 
 ## Décisions de marque
 
@@ -72,7 +72,13 @@ Dernière mise à jour : 13.12.2026.
   **Fondations décidées le 14.12** (même document, réécrit) : mission = aider chacun à trouver ce qui vaut la peine d'être regardé, et à
   mieux l'apprécier ; 4 piliers (Vibrer, Choisir, Découvrir, Comprendre), une publication = un pilier ; public = grand public d'abord,
   cinéphiles ensuite ; ton = surtout « l'ami qui a tout vu », avec la précision de l'érudit et la franchise du critique ;
-  slogan à revoir après la mission. Ouverts : slogan, bios, tutoiement, rythme, éditions Haïti/Official, cobalt.
+  slogan à revoir après la mission.
+  **Décisions du 14.12 (mes 6 recommandations acceptées)** : slogans gardés comme signature ; bios = slogan + mission
+  (FR « Films et séries qui valent le coup, et pourquoi. ») ; **tutoiement sur TikTok** (remplace le vouvoiement) ;
+  3 publications/semaine (Vibrer, Choisir, Découvrir ou Comprendre) ; tout sur le compte France, Haïti et Official en pause ;
+  cobalt réservé aux numéros des classements.
+  Retour du propriétaire : la charte « parle encore de RippleXTV comme d'une marque de recommandation » et « n'est pas assez robuste ».
+  Piste proposée : faire de « l'empreinte » l'idée centrale (les œuvres qui laissent une empreinte, et ce qui les rend marquantes).
 
 ## Livré
 
