@@ -69,6 +69,10 @@ Dernière mise à jour : 13.12.2026.
 - **Charte de marque v3** : le premier jet du 14.12 (https://claude.ai/artifact/FYLg1DVpBDNCHJuFGRfJnL) a été **refusé** :
   il résumait les vidéos Netflix au lieu de définir la marque. On repart des fondations (mission, public, ton, slogan)
   décidées avec le propriétaire ; base de travail : la charte v2.0 (média cinéma, analyse, « L'empreinte cinématographique »).
+  **Fondations décidées le 14.12** (même document, réécrit) : mission = aider chacun à trouver ce qui vaut la peine d'être regardé, et à
+  mieux l'apprécier ; 4 piliers (Vibrer, Choisir, Découvrir, Comprendre), une publication = un pilier ; public = grand public d'abord,
+  cinéphiles ensuite ; ton = surtout « l'ami qui a tout vu », avec la précision de l'érudit et la franchise du critique ;
+  slogan à revoir après la mission. Ouverts : slogan, bios, tutoiement, rythme, éditions Haïti/Official, cobalt.
 
 ## Livré
 
