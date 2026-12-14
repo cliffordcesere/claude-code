@@ -59,6 +59,10 @@
   #hook { position: absolute; left: 64px; width: 952px; top: 260px; font: 700 64px/1.04 "Syne"; text-transform: uppercase; letter-spacing: .01em; z-index: 15;
           text-shadow: 0 6px 30px rgba(0,0,0,.8); }
   #hook b { color: var(--cyan); font-weight: 700; }
+  #oq { position: absolute; left: 64px; width: 852px; top: 640px; text-align: center; font-size: 72px; }
+  #oq .oq1, #oq .oq2 { font: 700 1em/1.05 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  #oq .oq2 { color: var(--cyan); margin-top: .4em; }
+  #oq .oq3 { margin-top: 44px; font: 400 26px/1.3 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
   .mosaic div { height: 380px; border-radius: 8px; background-size: cover; background-position: center; }
 </style>
 <body>
@@ -74,7 +78,7 @@
 <script>
 // ---------------------------------------------------------------------------
 // Données. Temps en secondes, calés sur les pauses de la voix (voix-series_v2.mp3).
-const DUR = 83.0;
+let DUR = 83.0;
 const P = "affiches/series/";
 const HOOK = { sexlife: P + "sex-life.jpg", obsession: P + "obsession.jpg" };
 const T = { h1: 0, h2: 1.10, h3: 2.88, h4: 3.83, h5: 5.80, h5b: 7.55, h6: 9.55, h6b: 12.25, items: 13.93, outro: 80.05 };
@@ -97,7 +101,7 @@ const LEAD = 0.12;
 if (window.TIMINGS) {
   const TM = window.TIMINGS;
   Object.entries(TM.hook).forEach(([k, v]) => { T[k] = v - LEAD; });
-  T.items = TM.items[0].start - LEAD; T.outro = TM.outro - LEAD;
+  T.items = TM.items[0].start - LEAD; T.outro = TM.outro - LEAD; if (TM.outro2) T.outro2 = TM.outro2 - LEAD; if (TM.dur) DUR = TM.dur;
   S.forEach((s, i) => { const it = TM.items[i]; s[7] = it.start - LEAD; s[8] = it.end - LEAD; s[10] = it.words.map(w => w - LEAD); });
 }
 
@@ -164,7 +168,8 @@ const ITEMS = S.map(s => {
 });
 // Mise en page verticale selon la hauteur réelle du titre (1 ou 2 lignes), une fois les polices chargées
 let LAID = false;
-function layout() { ITEMS.forEach(n => {
+function fitOutro() { const c = document.getElementById("oq"); let fs = 72; c.style.fontSize = fs + "px"; while ((c.offsetHeight > 600 || c.scrollWidth > c.clientWidth + 1) && fs > 40) { fs -= 2; c.style.fontSize = fs + "px"; } }
+function layout() { fitOutro(); ITEMS.forEach(n => {
   const t = n.querySelector(".title"), h = t.offsetHeight;
   const y = 1022 + h + 14;   // zone sûre TikTok : rien d'essentiel sous 1440 px (nom, description, son)
   n.querySelector(".gauges").style.top = y + "px";
@@ -173,9 +178,8 @@ function layout() { ITEMS.forEach(n => {
 
 // Fin
 const O = scenes.appendChild($(`<div class="layer">
-  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:420px;top:560px;width:140px">
-  <div class="htitle" style="top:820px;text-align:center;left:64px;width:852px;font-size:74px">Laquelle allez‑vous lancer ce soir ?</div>
-  <div class="lab" style="top:1180px;left:64px;right:164px;font-size:34px;color:var(--white)">Dites-le en commentaire</div>
+  <img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" style="position:absolute;left:420px;top:430px;width:140px">
+  <div id="oq"><div class="oq1">Le public a mis<br>Sense8&nbsp;numéro&nbsp;un.</div><div class="oq2">Il a raison…<br>ou&nbsp;il&nbsp;s’est&nbsp;trompé&nbsp;?</div><div class="oq3">Réponds en commentaire</div></div>
   <div class="lab" style="top:1330px;left:64px;right:164px;font-size:20px">Notes IMDb et Rotten Tomatoes relevées le 13.12.2026</div></div>`));
 
 // ---------------------------------------------------------------------------
@@ -267,6 +271,10 @@ function render(t) {
   if ((u = show(O, t, T.outro, DUR + 1, { dx: 0, inD: 0.45 })) !== null) {
     const im = O.querySelector("img"), pi = backOut(prog(u, 0, 0.45));
     im.style.transform = `scale(${lerp(0.6, 1, pi)})`;
+    // la question arrive avec la voix (« Il a raison… »), puis l'invitation à répondre
+    const q2 = O.querySelector(".oq2"), p2 = expoOut(prog(t, T.outro2 ?? T.outro + 2.5, 0.4));
+    q2.style.opacity = p2; q2.style.transform = `translateY(${lerp(30, 0, p2)}px)`;
+    O.querySelector(".oq3").style.opacity = expoOut(prog(t, (T.outro2 ?? T.outro + 2.5) + 0.5, 0.4));
   }
 }
 window.render = render;

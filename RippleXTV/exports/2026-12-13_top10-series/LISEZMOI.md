@@ -1,6 +1,9 @@
 # Vidéo « Top 10 séries Netflix aussi brûlantes, et vraiment bonnes »
 
-**v03 (à publier si la v02 n'est pas encore en ligne)** : même vidéo que la v02, mais calée au mot près sur la voix
+**v04 (à publier)** : la v03 avec une nouvelle fin. La question ouvre un débat (« Le public a mis Sense8 numéro un. Il a raison… ou il s'est trompé ? »),
+avec une voix plus posée (nouvelle prise du propriétaire, balises [thoughtful] et [short pause]). 86,7 s.
+
+**v03** : même vidéo que la v02, mais calée au mot près sur la voix
 (alignement ElevenLabs) : chaque mot du résumé apparaît quand il est dit, le tampon « Mal notées » tombe sur « détestées »
 (il arrivait 1,2 s trop tôt en v02), et les bruitages suivent. Si la v02 est déjà publiée, inutile de la remplacer.
 Mise en page remontée pour l'interface TikTok : chaque fiche finit au-dessus de 1 440 px (la fin des résumés de la v02

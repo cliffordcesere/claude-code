@@ -112,6 +112,8 @@ Usage à confirmer avec le propriétaire.
 - 14.12 : la fin des vidéos (« Lequel allez-vous lancer ce soir ? ») est trop générique et la voix trop excitée. **Règle : la question de fin
   ouvre un débat** (contester le n°1 : « Le public a mis X numéro un. Il a raison… ou il s'est trompé ? ») ; la description pose une autre
   question (« Il manque un film à cette liste ? Lequel tu aurais mis ? »). Le propriétaire régénère seulement la phrase de fin, voix plus posée.
+  Fait le 14.12 : nouvelles fins reçues (balises non lues, vérifié par alignement), collées par `fin.py` (coupe dans le silence avant l'ancienne fin,
+  même volume) → **séries v04 (86,7 s) et films v03 (94,1 s)**. À l'écran : l'affirmation, puis la question en cyan quand la voix la pose.
 - 14.12 : « pourquoi les descriptions reprennent mot pour mot la voix off ? » Juste. **Règle : la description complète la vidéo**
   (1re ligne = raison d'enregistrer, liste des titres du 10 au 1, question différente de celle de la fin), elle ne répète pas la voix.
 - 14.12 : « certains films n'ont rien à voir avec des films chauds » (ex. Kill Boksoon). Juste : pour compléter le top 10 films, j'avais fait

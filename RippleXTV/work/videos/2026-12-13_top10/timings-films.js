@@ -249,5 +249,6 @@ window.TIMINGS = {
   }
  ],
  "outro": 85.78,
- "dur": 88.5
+ "dur": 94.11,
+ "outro2": 91.14
 };

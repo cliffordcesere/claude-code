@@ -82,11 +82,13 @@ LEAD = 0.12  # comme dans la page : l'image (et son bruitage) devance la voix
 H = dict(h2=1.10, h3=2.88, h4=3.83, h5=5.80, h5b=7.55, h6=9.55, h6b=12.25)
 ITEMS = [13.93, 20.42, 26.50, 31.95, 38.02, 44.74, 50.21, 58.05, 65.99, 72.88]
 OUTRO = 80.05
+OUTRO2 = None
 if len(sys.argv) > 2:
     tm = json.loads(open(sys.argv[2]).read().split("=", 1)[1].strip().rstrip(";"))
     H = {k: v - LEAD for k, v in tm["hook"].items()}
     ITEMS = [it["start"] - LEAD for it in tm["items"]]
     OUTRO = tm["outro"] - LEAD
+    OUTRO2 = tm.get("outro2", 0) - LEAD if tm.get("outro2") else None
 EVENTS = [
     (0.00, impact(gain=0.55)),
     (H["h2"] - 0.02, whoosh(0.3, 0.25)), (H["h2"] + 0.02, impact(gain=0.7)),
@@ -98,6 +100,8 @@ EVENTS = [
     (H["h6b"], impact(gain=0.45, f=70)), (H["h6b"], shimmer(0.10)),
     (OUTRO - 0.05, whoosh(0.5, 0.25)), (OUTRO + 0.05, shimmer(0.12)),
 ]
+if OUTRO2:
+    EVENTS += [(OUTRO2 - 0.04, whoosh(0.3, 0.15))]  # la question de fin apparaît
 for i, a in enumerate(ITEMS):
     EVENTS += [(a - 0.14, whoosh()), (a + 0.02, tick()), (a + 0.60, blip()), (a + 1.42, whoosh(0.3, 0.18))]  # dernier : zoom sur l'affiche
     if i >= 7:  # podium
