@@ -78,7 +78,13 @@ Dernière mise à jour : 13.12.2026.
   3 publications/semaine (Vibrer, Choisir, Découvrir ou Comprendre) ; tout sur le compte France, Haïti et Official en pause ;
   cobalt réservé aux numéros des classements.
   Retour du propriétaire : la charte « parle encore de RippleXTV comme d'une marque de recommandation » et « n'est pas assez robuste ».
-  Piste proposée : faire de « l'empreinte » l'idée centrale (les œuvres qui laissent une empreinte, et ce qui les rend marquantes).
+  **Validé le 14.12 : « l'empreinte » est l'idée centrale.** Mission : « RippleXTV cherche les films et les séries qui laissent une
+  empreinte, et montre ce qui les rend marquants. » Piliers = 4 façons de parler de l'empreinte (Vibrer : la ressentir ; Choisir : trouver
+  les œuvres qui en laissent une ; Découvrir : celles qu'on ne connaît pas ; Comprendre : ce qui la crée).
+  **Test RippleXTV** (un « non » = ça ne passe pas) : 1) peut-on dire en une phrase ce que l'œuvre laisse ? 2) la publication tient-elle la
+  promesse de son titre ? 3) le pilier est-il clair ? 4) tout est-il vérifié ?
+  **Signatures** : phrase « Ce qui reste : … » ; rubriques à tester (« La scène », « Quoi lancer ce soir », « Sous les radars »,
+  « Pourquoi ça marque ») ; bruitages maison ; cadre visuel (rang cobalt, jauges, grain, X final) ; fin tutoyée « Lequel vas-tu lancer ce soir ? ».
 
 ## Livré
 
