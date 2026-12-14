@@ -22,7 +22,7 @@ Dernière mise à jour : 13.12.2026.
 
 ## Décisions de marque
 
-- Monogramme X-Beam « A-signature », noir ou blanc, jamais en couleur. Avatar : X blanc sur noir. Fichiers : `assets/logos/`.
+- Monogramme X-Beam « A-signature », noir ou blanc, jamais en couleur. Un seul avatar : X blanc sur noir (variante cobalt retirée le 14.12). Fichiers : `assets/logos/`.
 - Polices : Syne (titres), Inter (texte), Space Mono (métadonnées). Fichiers et licences OFL : `assets/fonts/`.
 - Fond Abyss `#08090C`, filet cyan `#00D2FF`, cobalt `#0052FF` en accent seulement, gris des métadonnées `#8B949E`.
 - Pas de logo Netflix, pas de vente d'abonnements sous la marque RippleXTV (conditions de Netflix, charte §1 et §2.5).
@@ -77,6 +77,8 @@ Dernière mise à jour : 13.12.2026.
   (FR « Films et séries qui valent le coup, et pourquoi. ») ; **tutoiement sur TikTok** (remplace le vouvoiement) ;
   3 publications/semaine (Vibrer, Choisir, Découvrir ou Comprendre) ; tout sur le compte France, Haïti et Official en pause ;
   cobalt réservé aux numéros des classements.
+  14.12 : **variante d'avatar X noir sur cobalt retirée** (fichiers, générateur, planche) ; un seul avatar, X blanc sur noir.
+  Charte : sections Logo (images, versions, règles), Couleurs (palette en image, contrastes WCAG) et Typographie ajoutées.
   Retour du propriétaire : la charte « parle encore de RippleXTV comme d'une marque de recommandation » et « n'est pas assez robuste ».
   **Validé le 14.12 : « l'empreinte » est l'idée centrale.** Mission : « RippleXTV cherche les films et les séries qui laissent une
   empreinte, et montre ce qui les rend marquants. » Piliers = 4 façons de parler de l'empreinte (Vibrer : la ressentir ; Choisir : trouver

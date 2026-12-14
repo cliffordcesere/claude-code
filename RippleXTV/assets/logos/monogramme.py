@@ -39,7 +39,6 @@ PROTECTION = 2 * 13 * U
 
 ABYSS = "#08090C"
 TITANIUM = "#F0F2F5"
-COBALT = "#0052FF"
 
 PHI = math.atan2(PENTE[0], PENTE[1])
 COS, SIN = math.cos(PHI), math.sin(PHI)
@@ -322,7 +321,6 @@ if __name__ == "__main__":
         "RXTV_monogramme-petite-taille_blanc_v01.svg": svg_monogramme("petite-taille", TITANIUM),
         "RXTV_monogramme-petite-taille_noir_v01.svg": svg_monogramme("petite-taille", ABYSS),
         "RXTV_avatar_blanc-sur-noir_v01.svg": svg_avatar(TITANIUM, ABYSS),
-        "RXTV_avatar_noir-sur-cobalt_v01.svg": svg_avatar(ABYSS, COBALT),
         "RXTV_monogramme_plan-construction_v01.svg": svg_plan(),
     }
     for name, content in out.items():

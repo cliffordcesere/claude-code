@@ -8,7 +8,6 @@ const jobs = [
   ['RXTV_monogramme_blanc_v01.svg', 'RXTV_monogramme_blanc_v01.png', 2048, true],
   ['RXTV_monogramme_noir_v01.svg', 'RXTV_monogramme_noir_v01.png', 2048, true],
   ['RXTV_avatar_blanc-sur-noir_v01.svg', 'RXTV_avatar_blanc-sur-noir_v01.png', 1080, false],
-  ['RXTV_avatar_noir-sur-cobalt_v01.svg', 'RXTV_avatar_noir-sur-cobalt_v01.png', 1080, false],
   ['RXTV_monogramme_plan-construction_v01.svg', 'RXTV_monogramme_plan-construction_v01.png', 1400, false],
 ];
 (async () => {
