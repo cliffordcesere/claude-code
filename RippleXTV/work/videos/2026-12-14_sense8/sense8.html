@@ -156,11 +156,12 @@ const FANS = Array.from({ length: 260 }, () => {
 });
 
 // ---------------------------------------------------------------------------
+// Une scène sort complètement (fin à b) avant que la suivante entre (début à a) : jamais deux scènes de texte superposées.
 function show(node, t, a, b, opt = {}) {
-  const pre = opt.pre ?? 0.12, inD = opt.inD ?? 0.35, outD = opt.outD ?? 0.28, dx = opt.dx ?? 0;
-  if (t < a - pre || t > b + outD) { node.style.opacity = 0; node.style.visibility = "hidden"; return null; }
+  const inD = opt.inD ?? 0.3, outD = opt.outD ?? 0.22, dx = opt.dx ?? 0;
+  if (t < a || t > b) { node.style.opacity = 0; node.style.visibility = "hidden"; return null; }
   node.style.visibility = "visible";
-  const e = expoOut(prog(t, a - pre, inD + pre)), x = cubicIn(prog(t, b, outD));
+  const e = expoOut(prog(t, a, inD)), x = cubicIn(prog(t, b - outD, outD));
   node.style.opacity = Math.min(e, 1 - x);
   node.style.transform = `translateX(${lerp(dx, 0, e) - x * dx * 1.4}px)`;
   return t - a;
@@ -177,10 +178,10 @@ function render(t) {
   document.getElementById("bg").style.transform = `scale(${1.05 + 0.06 * t / DUR})`;
   document.getElementById("head").style.opacity = clamp((t - A.s2) / 0.4) * (1 - prog(t, A.outro, 0.3));
   const hk = document.getElementById("hook");
-  hk.style.opacity = 1 - prog(t, A.s2 - 0.25, 0.3);
+  hk.style.opacity = 1 - prog(t, A.s2 - 0.3, 0.25);
   let u;
   // 1. Accroche : 9 M$, annulée, les fans
-  if ((u = show(S.a, t, -1, A.s2, { pre: 0 })) !== null) {
+  if ((u = show(S.a, t, -1, A.s2)) !== null) {
     const p9 = expoOut(prog(t, 0, 0.6)); S.a.querySelector("#a9").style.transform = `scale(${lerp(1.25, 1, p9)})`;
     stamp(S.a.querySelector("#a1"), t, A.annulee);
     pop(S.a.querySelector("#a2"), t, A.fans);
@@ -192,8 +193,8 @@ function render(t) {
     pop(S.b.querySelector("#b1"), t, A.soeurs);
   }
   // 3. Huit inconnus connectés (réseau)
-  const netOn = Math.max(t >= A.huit - 0.2 && t < A.s3 + 0.3 ? 1 : 0, t >= A.s6 - 0.2 && t < A.outro + 0.3 ? 0.35 : 0);
-  const netFade = t < A.s3 ? expoOut(prog(t, A.huit - 0.2, 0.4)) * (1 - prog(t, A.s3, 0.3)) : 0.35 * expoOut(prog(t, A.s6 - 0.2, 0.6)) * (1 - prog(t, A.outro, 0.3));
+  const netOn = (t >= A.huit && t < A.s3) || (t >= A.s6 && t < A.outro);
+  const netFade = t < A.s3 ? expoOut(prog(t, A.huit, 0.35)) * (1 - prog(t, A.s3 - 0.22, 0.22)) : 0.35 * expoOut(prog(t, A.s6, 0.5)) * (1 - prog(t, A.outro - 0.22, 0.22));
   DOTS.forEach((c, i) => { const p = expoOut(prog(t, A.huit + i * 0.12, 0.3)); c.style.opacity = netOn ? netFade * p : 0; c.setAttribute("r", 16 * lerp(0.3, 1, backOut(clamp(p))) * (1 + 0.15 * Math.sin(t * 3 + i))); });
   LINKS.forEach((l, k) => { const p = expoOut(prog(t, A.connect - 0.2 + k * 0.035, 0.5)); l.style.strokeDashoffset = l.dataset.len * (1 - p); l.style.opacity = netOn ? netFade * 0.85 : 0; });
   show(S.c, t, A.huit, A.s3);
@@ -216,8 +217,8 @@ function render(t) {
     const f1 = S.f.querySelector("#f1"); f1.textContent = fmt(500000 * p) + (p > 0.98 ? "+" : "");
     const pv = expoOut(prog(t, A.v500 - 0.2, 0.25)); f1.style.opacity = pv; S.f.querySelector("#f2").style.opacity = pv;  // pas de « 0 signatures » avant le compte
   }
-  const fansOn = t >= A.s4 - 0.2 && t < A.s5 + 0.3;
-  FANS.forEach((c, i) => { const at = A.s4 + 0.3 + (i / FANS.length) * Math.max(1.5, A.s5 - A.s4 - 0.8); c.style.opacity = fansOn ? expoOut(prog(t, at, 0.25)) * (1 - prog(t, A.s5, 0.3)) * 0.85 : 0; });
+  const fansOn = t >= A.s4 && t < A.s5;
+  FANS.forEach((c, i) => { const at = A.s4 + 0.3 + (i / FANS.length) * Math.max(1.5, A.s5 - A.s4 - 0.8); c.style.opacity = fansOn ? expoOut(prog(t, at, 0.25)) * (1 - prog(t, A.s5 - 0.22, 0.22)) * 0.85 : 0; });
   // 6. Netflix cède
   if ((u = show(S.g, t, A.s5, A.s6)) !== null) {
     pop(S.g.querySelector("#g1"), t, A.cede);

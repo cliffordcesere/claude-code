@@ -49,6 +49,9 @@ Dernière mise à jour : 13.12.2026.
   Mesuré le 13.12 sur une capture du fil du propriétaire (téléphone 20:9) : onglets ≈ 50–130 px, colonne des boutons à partir de x ≈ 945 et
   y ≈ 1 040, nom et description à partir de ≈ 1 800 px ; nos marges sont plus prudentes pour les téléphones moins hauts.
   Contrôle : calque des zones sur les images + mesure des blocs de texte par script.
+- **Transitions** (retour du propriétaire, 14.12, captures de Sense8 v01) : jamais deux scènes de texte superposées. Une scène sort
+  complètement avant que la suivante entre (pas de fondu croisé). Contrôle : `node verif-superposition.cjs page.html` (dans
+  `work/videos/2026-12-14_sense8/`) compte les images où deux scènes sont visibles. Les tops v04/v03 ont encore des fondus croisés (~0,4 s × 11).
 - **Rendu complet** : `bash render.sh page.html voix.mp3 bruitages.wav durée sortie.mp4` (images + mixage v02 + encodage + mesure du volume).
 - **Musique** : ajoutée par le propriétaire dans TikTok (sons sous licence TikTok). **Bruitages** : fabriqués par nous (souffles, impacts, tics), sans problème de droits.
 - **Compétences de motion design** (GitHub, officielles) : `remotion-dev/skills`, `heygen-com/hyperframes` (le propriétaire accepte la note d'utilisation à HeyGen), `LottieFiles/motion-design-skill`.
