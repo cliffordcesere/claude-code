@@ -17,7 +17,8 @@ les planches de contrôle au nécessaire.
 L'appli mobile refuse les fichiers d'environ 30 Mo et plus ; le connecteur Gmail refuse les pièces jointes de plus de 12 Mo.
 Piste à tester en premier : le propriétaire dépose la vidéo dans son **Google Drive** (l'appli Drive accepte les gros fichiers),
 puis la session la récupère avec le **connecteur Google Drive** (`download_file_content`) ; limite de taille du connecteur inconnue,
-à vérifier sur une vraie vidéo. Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
+**vérifié le 15.12 : le connecteur Drive refuse au-delà de 10 Mo** (bande-annonce Black Doves de 13 Mo refusée) ; le réseau de la session
+bloque drive.google.com (pas de lien public possible sans changer l'environnement). Donc : fichiers ≤ 10 Mo, ou couper en morceaux. Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
 pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu final en haute qualité.
 
 ## Le propriétaire et ses contraintes
