@@ -18,7 +18,11 @@ L'appli mobile refuse les fichiers d'environ 30 Mo et plus ; le connecteur Gmail
 Piste à tester en premier : le propriétaire dépose la vidéo dans son **Google Drive** (l'appli Drive accepte les gros fichiers),
 puis la session la récupère avec le **connecteur Google Drive** (`download_file_content`) ; limite de taille du connecteur inconnue,
 **vérifié le 15.12 : le connecteur Drive refuse au-delà de 10 Mo** (bande-annonce Black Doves de 13 Mo refusée) ; le réseau de la session
-bloque drive.google.com (pas de lien public possible sans changer l'environnement). Donc : fichiers ≤ 10 Mo, ou couper en morceaux. Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
+bloque drive.google.com (pas de lien public possible sans changer l'environnement). Couper en deux ne marche pas (le téléphone ré-encode, les moitiés sont plus lourdes).
+**Solution du 15.12** : drive.google.com et drive.usercontent.google.com ajoutés au réseau de l'environnement RippleXTV ; le propriétaire
+partage la vidéo « Tous les utilisateurs disposant du lien » et colle le lien ; téléchargement :
+`curl -L -o x.mp4 "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"` ; puis il remet le partage en « Limité ».
+Pas encore testé sur un vrai fichier (15.12). Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
 pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu final en haute qualité.
 
 ## Le propriétaire et ses contraintes
