@@ -22,7 +22,7 @@ bloque drive.google.com (pas de lien public possible sans changer l'environnemen
 **Solution du 15.12** : drive.google.com et drive.usercontent.google.com ajoutés au réseau de l'environnement RippleXTV ; le propriétaire
 partage la vidéo « Tous les utilisateurs disposant du lien » et colle le lien ; téléchargement :
 `curl -L -o x.mp4 "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"` ; puis il remet le partage en « Limité ».
-Pas encore testé sur un vrai fichier (15.12). Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
+Testé le 15.12 : OK (14,8 Mo, bande-annonce S2 1080p). Le fichier doit être réellement partagé, sinon page « Sign-in ». Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
 pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu final en haute qualité.
 
 ## Le propriétaire et ses contraintes

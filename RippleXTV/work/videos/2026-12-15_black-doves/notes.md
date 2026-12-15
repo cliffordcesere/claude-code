@@ -10,3 +10,7 @@ Faits vérifiés (recherche web 15.12) :
 - S1 : 5.12.2024 ; S2 : 5.11.2026, 6 épisodes ; S3 confirmée le 10.12.2026 (sans date).
 - Rotten Tomatoes critique : S1 92–98 % selon la date, S2 94–97 % → « plus de neuf sur dix ». Public : S1 64 %, S2 76 % (< 50 notes).
 - Non vérifié : note IMDb ; « depuis dix ans » (retiré du texte).
+
+## Bande-annonce saison 2 (ba-hd.mp4, reçue le 15.12 par lien Drive)
+1920 × 1080, 120,9 s. **Sous-titres français incrustés** (bas de l'image, jusqu'à y ≈ 710 pour deux lignes) sur une partie des plans.
+0–1:45 plans ; 1:45 titre ; 1:48 générique ; 1:55 « Le 5 novembre » + logos Netflix (à couper).
