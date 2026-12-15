@@ -148,7 +148,18 @@ Idée à garder : décider avant de publier quels commentaires on veut voir. →
 - Idées du propriétaire : chaîne WhatsApp RippleXTV (avis : oui, mais seulement en reprenant ce qui est publié) ; liste de lecture TikTok
   pour les tops (avis : oui, coût nul, nom « Quoi lancer ce soir »).
 
+## Résultats publiés (captures du 15.12, 15:53)
+
+- Sense8 v02 (publiée le 15.12 à 15:03, 47 s) : 38 vues en 50 min, 7 j'aime, 0 commentaire, 1 partage ; visionnage moyen 12,8 s (27 %),
+  7 % jusqu'au bout ; **la plupart décrochent à 0:01** ; 0 nouvel abonné. Trop tôt pour juger le total, pas le décrochage.
+- Top films 97 vues, top séries 96, 5 séries week-end 133, carrousel Coen 188 ; **meilleur score récent : 362 vues, un extrait filmé
+  (The Rookie, « Réal : Alexi Hawley »)**, l'ancien format du compte.
+- Hypothèse (non prouvée) : nos vidéos ouvrent sur un écran de texte fixe, sans image en mouvement → décrochage à la première seconde.
+  Le compte a grandi avec des extraits de séries. Bio du profil encore l'ancienne (« L'empreinte cinématographique… »).
+
 ## Retours du propriétaire à retenir
+
+- 15.12 : « J'ai déjà publié les trois vidéos, elles ont floppé. »
 
 - « J'ai l'impression que tu me prends pour une entreprise » : faire simple et utile d'abord.
 - « Tu n'as pas gardé en mémoire » : relire ce fichier ; noter ici tout chiffre ou contexte qu'il donne.
