@@ -12,6 +12,14 @@ contient la clé ElevenLabs ; renommé le 15.12, il s'appelait « Default » com
 premier message : « Passe sur la branche claude/new-session-ijidqb, lis RippleXTV/MEMOIRE.md et reprends. » Limiter les captures d'écran et
 les planches de contrôle au nécessaire.
 
+## Vidéos lourdes du propriétaire (à mettre en place, 15.12)
+
+L'appli mobile refuse les fichiers d'environ 30 Mo et plus ; le connecteur Gmail refuse les pièces jointes de plus de 12 Mo.
+Piste à tester en premier : le propriétaire dépose la vidéo dans son **Google Drive** (l'appli Drive accepte les gros fichiers),
+puis la session la récupère avec le **connecteur Google Drive** (`download_file_content`) ; limite de taille du connecteur inconnue,
+à vérifier sur une vraie vidéo. Repli simple : exporter la vidéo en 720p depuis le téléphone (CapCut ou l'éditeur de la galerie)
+pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu final en haute qualité.
+
 ## Le propriétaire et ses contraintes
 
 - Jeune créateur en Haïti, travaille seul avec un smartphone. **Ne pas le traiter comme une entreprise** : simple, concret, pas de processus lourd.
