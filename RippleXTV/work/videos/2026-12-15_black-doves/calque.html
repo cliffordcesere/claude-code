@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>RippleXTV — Black Doves (calque de texte)</title>
+<!-- Calque transparent posé par ffmpeg sur le montage de la bande-annonce (montage.sh). Zone vidéo : y 240–1200. -->
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-ext-600-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  :root { --cobalt: #0052FF; --cyan: #00D2FF; --white: #F0F2F5; --meta: #8B949E; --body: #D5D9DF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; color: var(--white); font-family: Inter; }
+  #cadre { position: absolute; inset: 0; background: linear-gradient(180deg, #08090C 0, #08090C 240px, rgba(8,9,12,0) 330px, rgba(8,9,12,0) 960px, rgba(8,9,12,.85) 1130px, #08090C 1200px, #08090C 100%); }
+  .s { position: absolute; left: 64px; width: 852px; display: none; }
+  #head { position: absolute; left: 64px; right: 64px; top: 172px; display: flex; justify-content: space-between; align-items: center;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; text-transform: uppercase; }
+  #head .brand { display: flex; align-items: center; gap: 14px; }
+  #head img { height: 30px; }
+  #head .rub { color: var(--cyan); }
+  #hook { top: 1150px; font: 700 66px/1.04 "Syne"; text-transform: uppercase; letter-spacing: .01em; }
+  #hook b { color: var(--cyan); font-weight: 700; }
+  #cap { top: 1240px; font: 600 58px/1.22 "Inter"; }
+  #cap span { color: rgba(240,242,245,.38); }
+  #cap span.on { color: var(--white); }
+  #cap span.now { color: var(--cyan); }
+  #fiche { top: 1170px; }
+  #fiche .t { font: 700 104px/1 "Syne"; text-transform: uppercase; letter-spacing: .02em; }
+  #fiche .m { margin-top: 26px; font: 400 28px/1.5 "Space Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--body); }
+  #fiche .m.c { color: var(--cyan); }
+  #reste { top: 1180px; }
+  #reste .l { font: 400 28px/1 "Space Mono"; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 22px; }
+  #reste .p { font: 600 54px/1.24 "Inter"; }
+  #reste .p span { visibility: hidden; }
+  #notes { top: 1150px; display: none; }
+  #notes .row { display: flex; align-items: baseline; justify-content: space-between; border-top: 2px solid rgba(240,242,245,.18); padding: 18px 0 14px; }
+  #notes .k { font: 400 28px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--body); }
+  #notes .v { font: 700 92px/1 "Syne"; }
+  #notes .v.cy { color: var(--cyan); }
+  #notes .src { margin-top: 10px; font: 400 22px/1.3 "Space Mono"; letter-spacing: .06em; color: var(--meta); text-transform: uppercase; }
+  #fin { top: 1170px; text-align: left; }
+  #fin .a { font: 700 60px/1.06 "Syne"; text-transform: uppercase; }
+  #fin .q { margin-top: 18px; font: 700 96px/1 "Syne"; text-transform: uppercase; color: var(--cyan); }
+</style>
+<body>
+<div id="cadre"></div>
+<div id="head"><div class="brand"><img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">RippleXTV</div><div class="rub">Quoi lancer ce soir</div></div>
+<div id="hook" class="s">Une série de Noël<br>pour ceux qui <b>détestent</b><br>les films de Noël</div>
+<div id="cap" class="s"></div>
+<div id="fiche" class="s"><div class="t">Black Doves</div><div class="m">Keira Knightley · Ben Whishaw</div><div class="m c" id="fs">2 saisons · saison 3 confirmée</div></div>
+<div id="reste" class="s"><div class="l">Ce qui reste</div><div class="p" id="rp"></div></div>
+<div id="notes" class="s">
+  <div class="row"><div class="k">Critique</div><div class="v cy">92–98 %</div></div>
+  <div class="row" id="pub"><div class="k">Public</div><div class="v">64–76 %</div></div>
+  <div class="src">Rotten Tomatoes · saisons 1 et 2</div>
+</div>
+<div id="fin" class="s"><div class="a">La critique adore.<br>Le public hésite.</div><div class="q">Qui a raison ?</div></div>
+<script src="timings-black-doves.js"></script>
+<script src="timings-mots.js"></script>
+<script>
+  // Les segments de texte se succèdent sans jamais se superposer (règle du 14.12).
+  const A = TIMINGS.anchors, W = WORDS, LEAD = 0.12;
+  window.DUR = TIMINGS.dur;
+  const seg = [ ['hook', 0, A.p2], ['cap', A.p2, A.p4], ['fiche', A.p4, A.p5], ['reste', A.p5, A.p6], ['notes', A.p6, A.qui], ['fin', A.qui, 99] ];
+  // Sous-titres par groupes de mots (une phrase ou une moitié de phrase).
+  const groups = [['Londres,', 'décembre.'], ['Helen', 'Défense.'], ['Depuis', 'espions.'], ['Le', 'assassiné,'], ['on', 'protéger.'], ['Son', 'ami.']];
+  const capWords = W.filter(w => w.t >= A.p2 - 0.01 && w.t < A.p4 - 0.01);
+  const chunks = []; let cur = null;
+  for (const w of capWords) {
+    if (!cur) { cur = []; chunks.push(cur); }
+    cur.push(w);
+    if (/[.,]$/.test(w.w) && groups.some(g => g[1] === w.w)) cur = null;
+  }
+  const rp = document.getElementById('rp');
+  const resteText = W.filter(w => w.t >= A.p5 - 0.01 && w.t < A.p6 - 0.01 && !['Ce', 'qui', 'reste', ':'].includes(w.w));
+  rp.innerHTML = resteText.map(w => `<span>${w.w}</span>`).join(' ');
+  window.render = t => {
+    const tv = t + LEAD;
+    for (const [id, a, b] of seg) document.getElementById(id).style.display = (tv >= a && tv < b) ? 'block' : 'none';
+    if (tv >= A.p2 && tv < A.p4) {
+      const c = chunks.findLast(ch => ch[0].t <= tv) || chunks[0];
+      const cap = document.getElementById('cap');
+      cap.innerHTML = c.map((w, i) => {
+        const next = c[i + 1] ? c[i + 1].t : 1e9;
+        const cls = tv >= w.t && tv < next ? 'now' : tv >= w.t ? 'on' : '';
+        return `<span class="${cls}">${w.w}</span>`;
+      }).join(' ');
+    }
+    [...rp.children].forEach((s, i) => s.style.visibility = tv >= resteText[i].t ? 'visible' : 'hidden');
+    document.getElementById('fs').style.visibility = tv >= A.saisons ? 'visible' : 'hidden';
+    document.getElementById('pub').style.visibility = tv >= A.public ? 'visible' : 'hidden';
+  };
+  render(0);
+</script>
+</body>
+</html>
