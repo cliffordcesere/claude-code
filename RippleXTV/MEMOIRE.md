@@ -7,7 +7,9 @@ Dernière mise à jour : 13.12.2026.
 
 Une conversation très longue coûte cher : chaque message relit tout le contexte (le 14.12, cette session ouverte le 22.10 en était
 à ~718 000 jetons de contexte, Opus en effort « xhigh », et la limite hebdomadaire du propriétaire à 77 %). Repartir d'une session neuve
-sur la branche `claude/new-session-ijidqb` ; premier message : « Lis RippleXTV/MEMOIRE.md et reprends. » Limiter les captures d'écran et
+sur la branche `claude/new-session-ijidqb`, **dans l'environnement cloud « RippleXTV »** (`env_01L632SvCzJAeN75YJzFqEJS`, celui qui
+contient la clé ElevenLabs ; renommé le 15.12, il s'appelait « Default » comme un autre environnement sans la clé) ;
+premier message : « Passe sur la branche claude/new-session-ijidqb, lis RippleXTV/MEMOIRE.md et reprends. » Limiter les captures d'écran et
 les planches de contrôle au nécessaire.
 
 ## Le propriétaire et ses contraintes
