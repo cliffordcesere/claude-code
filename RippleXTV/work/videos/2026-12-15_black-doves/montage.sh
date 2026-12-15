@@ -46,7 +46,7 @@ for i in $(seq 0 $((n-1))); do f+="[p$i]"; done
 dur=$(python3 -c "import re;print(re.search(r'\"dur\": ([0-9.]+)',open('timings-black-doves.js').read()).group(1))")
 f+="concat=n=$n:v=1:a=0,tpad=stop_mode=clone:stop_duration=3,trim=0:$dur[m];color=c=0x08090C:s=1080x1920:r=30:d=$dur[bg];[bg][m]overlay=0:240[v0];[v0][1:v]overlay=0:0,format=yuv420p[v]"
 NODE_PATH=/opt/node22/lib/node_modules node frames-alpha.cjs calque.html "$tmp/c" 30 | tail -1
-ffmpeg -y -hide_banner -loglevel error -i "$src" -framerate 30 -i "$tmp/c/f_%05d.png" -i "$voix" -filter_complex "$f;[2:a]aresample=48000,apad=whole_dur=$dur,volume=10.5dB,alimiter=limit=0.89:attack=3:release=60:level=false[a]" \
+ffmpeg -y -hide_banner -loglevel error -i "$src" -framerate 30 -i "$tmp/c/f_%05d.png" -i "$voix" -i bruitages.wav -filter_complex "$f;[2:a]aresample=48000,apad=whole_dur=$dur[vo];[3:a]aresample=48000,volume=0.55[sx];[vo][sx]amix=inputs=2:duration=first:normalize=0,volume=10.5dB,alimiter=limit=0.89:attack=3:release=60:level=false[a]" \
   -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 18 -r 30 -c:a aac -b:a 256k -ar 48000 -movflags +faststart -t "$dur" "$out"
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$out"
 ffmpeg -hide_banner -nostats -i "$out" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | grep -E " I:|Peak:"

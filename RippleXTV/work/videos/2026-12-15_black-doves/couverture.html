@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>RippleXTV — Black Doves (couverture)</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #08090C; color: #F0F2F5; }
+  #img { position: absolute; left: 0; top: 240px; width: 1080px; height: 960px; background: url(couverture-image.jpg) center/cover; }
+  #cadre { position: absolute; inset: 0; background: linear-gradient(180deg, #08090C 0, #08090C 240px, rgba(8,9,12,0) 290px, rgba(8,9,12,0) 1040px, rgba(8,9,12,.85) 1160px, #08090C 1200px, #08090C 100%); }
+  #head { position: absolute; left: 64px; right: 64px; top: 172px; display: flex; justify-content: space-between; align-items: center; font: 400 24px/1 "Space Mono"; letter-spacing: .08em; text-transform: uppercase; }
+  #head .brand { display: flex; align-items: center; gap: 14px; } #head img { height: 30px; } #head .rub { color: #00D2FF; }
+  #bloc { position: absolute; left: 64px; width: 952px; top: 1160px; } #t { font: 700 128px/.96 "Syne"; text-transform: uppercase; }
+  #s { margin-top: 24px; font: 700 58px/1.05 "Syne"; text-transform: uppercase; color: #00D2FF; }
+</style>
+<div id="img"></div><div id="cadre"></div>
+<div id="head"><div class="brand"><img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">RippleXTV</div><div class="rub">Quoi lancer ce soir</div></div>
+<div id="bloc"><div id="t">Black<br>Doves</div><div id="s">Une série de Noël…<br>avec des tueurs</div></div>
+<script>window.DUR = 1 / 30; window.render = () => {};</script>
+</html>
