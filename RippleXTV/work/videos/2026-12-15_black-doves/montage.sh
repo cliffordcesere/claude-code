@@ -3,7 +3,7 @@
 # Usage : bash montage.sh sortie.mp4
 set -euo pipefail
 cd "$(dirname "$0")"
-out=$1 src=ba-v1.mp4 voix=voix-v1.mp3
+out=$1 src=ba-s1-hd.mp4 voix=voix-v1.mp3
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 # début source, fin source, vitesse (0.5 = ralenti)
 plans="36.79 37.46 0.5
