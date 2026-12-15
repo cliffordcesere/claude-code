@@ -116,7 +116,7 @@ pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu fi
 
 ## Black Doves (15.12)
 
-**v01 livrée** (`exports/2026-12-15_black-doves/`, 34,4 s), premier essai du format « image en mouvement dès la 1re seconde » :
+**v01 validée le 15.12, v02 = même vidéo éclaircie (« manque de luminosité »)** (`exports/2026-12-15_black-doves/`, 34,4 s), premier essai du format « image en mouvement dès la 1re seconde » :
 plans de la bande-annonce S1 (1280 × 720, version 7 Mo) dans une bande 1080 × 960 (y 240–1200), texte dessous sur fond Abyss.
 Méthode nouvelle : `montage.sh` (liste des plans + calque HTML transparent `calque.html` rendu en PNG par `frames-alpha.cjs` + voix).
 Voix choisie par le propriétaire : « Yann – Narrator » (eleven_v4). À comparer avec Sense8 : décrochage à 0:01, % regardé jusqu'au bout.

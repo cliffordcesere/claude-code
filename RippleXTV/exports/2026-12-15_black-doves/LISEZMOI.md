@@ -1,6 +1,6 @@
 # Black Doves — vidéo TikTok v01 (15.12.2026)
 
-`RXTV_FR_Black-Doves_VIDEO_fr_v01.mp4` : 1080 × 1920, 34,4 s, -15,3 LUFS (voix seule ; musique à ajouter dans TikTok).
+`RXTV_FR_Black-Doves_VIDEO_fr_v02.mp4` (v02 = image éclaircie : gamma 1,3, demande du propriétaire ; v01 validée mais trop sombre) : 1080 × 1920, 34,4 s, -15,3 LUFS (voix seule ; musique à ajouter dans TikTok).
 Images : bande-annonce saison 1 (fournie par le propriétaire), recadrée ; logos Netflix et carton de date coupés.
 Voix : « Yann – Narrator », eleven_v4, générée par le propriétaire ; 99 mots alignés, aucune balise lue.
 

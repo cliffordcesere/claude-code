@@ -40,7 +40,7 @@ plans="36.79 37.46 0.5
 36.79 37.49 0.5"
 f=""; n=0
 while read a b v; do
-  f+="[0:v]trim=$a:$b,setpts=(PTS-STARTPTS)/$v,fps=30,scale=1707:960,crop=1080:960,setsar=1[p$n];"; n=$((n+1))
+  f+="[0:v]trim=$a:$b,setpts=(PTS-STARTPTS)/$v,fps=30,scale=1707:960,crop=1080:960,eq=gamma=1.3:contrast=1.04:saturation=1.08,setsar=1[p$n];"; n=$((n+1))
 done <<< "$plans"
 for i in $(seq 0 $((n-1))); do f+="[p$i]"; done
 dur=$(python3 -c "import re;print(re.search(r'\"dur\": ([0-9.]+)',open('timings-black-doves.js').read()).group(1))")
