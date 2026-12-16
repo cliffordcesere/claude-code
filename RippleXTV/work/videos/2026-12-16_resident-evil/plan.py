@@ -1,0 +1,51 @@
+"""Plan de montage + sous-titres (mots horodatés d'ElevenLabs) ramenés sur la ligne de temps du montage.
+Usage : python3 -I plan.py  → plan.txt (début fin) et sous-titres.js
+"""
+import json
+
+PLANS = [(81.0, 82.6), (35.8, 43.4), (44.2, 47.0), (58.0, 67.2), (71.8, 86.6), (87.8, 91.4), (93.3, 98.6), (102.5, 104.0), (108.8, 131.0)]
+CARD = 2.4  # carton final (question)
+words = [w for w in json.load(open("stt.json"))["words"] if w.get("type") == "word"]
+
+segs, t = [], 0.0
+for a, b in PLANS:
+    segs.append((a, b, t))
+    t += b - a
+DUR = round(t + CARD, 2)
+
+
+chunks = []
+for a, b, o in segs:  # chaque plan garde ses propres mots (un même passage peut servir deux fois)
+    cur = []
+    for w in words:
+        if not (a <= w["start"] < b):
+            continue
+        tl = o + w["start"] - a
+        if cur and tl - cur[-1]["t"] > 1.2:
+            chunks.append(cur); cur = []
+        cur.append({"w": w["text"], "t": round(tl, 2), "e": round(o + min(w["end"], b, w["start"] + 1.5) - a, 2)})
+        # La fin de la scène (cris) est mal horodatée : tous les mots à 119,5 s restent dans un seul groupe, affiché ~5 s.
+        if w["text"][-1] in ".?!" and w["start"] < 119 and (len(cur) > 1 or w["text"] not in ("?", "!")):
+            chunks.append(cur); cur = []
+    if cur:
+        chunks.append(cur)
+# Ponctuation isolée (« ? », « ! ») collée au mot précédent.
+out = []
+for c in chunks:
+    ws = []
+    for w in c:
+        if w["w"] in ("?", "!") and ws:
+            ws[-1]["w"] += "\u00a0" + w["w"]
+        else:
+            ws.append(w)
+    if ws:
+        late = ws[0]["t"] > 55 and ws[-1]["t"] - ws[0]["t"] < 0.1
+        out.append({"start": ws[0]["t"], "end": ws[0]["t"] + 5.0 if late else max(x["e"] for x in ws) + 0.5, "words": ws})
+for i in range(len(out) - 1):
+    out[i]["end"] = min(out[i]["end"], out[i + 1]["start"])
+# Coupe au premier plan (réplique d'ouverture) : le sous-titre ne déborde pas sur le plan suivant.
+open("plan.txt", "w").write("\n".join(f"{a} {b}" for a, b, _ in segs))
+open("sous-titres.js", "w").write("window.DUR = %s; window.VID = %s;\nwindow.CAPS = %s;\n" % (DUR, round(t, 2), json.dumps(out, ensure_ascii=False)))
+print("durée", DUR, "vidéo", round(t, 2), "· groupes", len(out))
+for c in out:
+    print(f"{c['start']:6.2f}-{c['end']:6.2f}", " ".join(w["w"] for w in c["words"]))

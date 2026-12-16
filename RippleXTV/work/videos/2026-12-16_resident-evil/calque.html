@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>RippleXTV — Resident Evil, la scène (calque)</title>
+<!-- Calque transparent posé par ffmpeg sur l'extrait (montage.sh). Sous-titres : sous-titres.js (plan.py). -->
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-600-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(../../../assets/fonts/inter-latin-ext-600-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Space Mono"; src: url(../../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  :root { --abyss: #08090C; --cyan: #00D2FF; --white: #F0F2F5; --body: #D5D9DF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; color: var(--white); font-family: Inter; }
+  #voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,.75) 0, rgba(8,9,12,0) 320px, rgba(8,9,12,0) 1000px, rgba(8,9,12,.55) 1220px, rgba(8,9,12,.55) 1480px, rgba(8,9,12,0) 1640px); }
+  #head { position: absolute; left: 64px; right: 64px; top: 172px; display: flex; justify-content: space-between; align-items: center;
+          font: 400 24px/1 "Space Mono"; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  #head .brand { display: flex; align-items: center; gap: 14px; }
+  #head img { height: 30px; }
+  #head .rub { color: var(--cyan); }
+  #film { position: absolute; left: 64px; top: 222px; font: 700 44px/1 "Syne"; text-transform: uppercase; letter-spacing: .02em; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+  #cap { position: absolute; left: 64px; width: 952px; top: 1250px; text-align: center; font: 600 54px/1.24 "Inter";
+         text-shadow: 0 3px 14px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.9); }
+  #carte { position: absolute; inset: 0; background: var(--abyss); display: none; }
+  #carte .f { position: absolute; left: 64px; top: 700px; font: 400 28px/1 "Space Mono"; letter-spacing: .12em; text-transform: uppercase; color: var(--body); }
+  #carte .q { position: absolute; left: 64px; width: 952px; top: 760px; font: 700 92px/1.04 "Syne"; text-transform: uppercase; color: var(--cyan); }
+</style>
+<body>
+<div id="voile"></div>
+<div id="head"><div class="brand"><img src="../../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">RippleXTV</div><div class="rub">La scène</div></div>
+<div id="film">Resident Evil</div>
+<div id="cap"></div>
+<div id="carte"><div class="f">Resident Evil</div><div class="q">Toi, tu l'aurais prise dans tes bras ?</div></div>
+<script src="sous-titres.js"></script>
+<script>
+  const cap = document.getElementById('cap'), carte = document.getElementById('carte');
+  window.render = t => {
+    const c = CAPS.find(c => t >= c.start && t < c.end);
+    cap.textContent = c ? c.words.map(w => w.w).join(' ') : '';
+    carte.style.display = t >= VID ? 'block' : 'none';
+  };
+  render(0);
+</script>
+</body>
+</html>
