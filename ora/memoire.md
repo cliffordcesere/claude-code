@@ -201,6 +201,11 @@ Fabrication : captures d'écran réelles du téléphone du propriétaire, animé
 Vidéo existante « Nou Blende Ekran Tout Telefòn » (06-06) : 260 vues, 12 j'aime, 1 enregistrement. Légende « Invisible. Impénétrable. Sur mesure. » : « blende » absent de la légende ; « Impénétrable » = promesse excessive (§1), proposer « Invisible. Résistant. Sur mesure. » Le propriétaire dit l'avoir corrigé par un post sur le canal et TikTok ; la légende de la vidéo reste à modifier si TikTok le permet.
 Post canal « La vérité sur l'hydrogel » (25 mai 2026) : bon fond (l'hydrogel ne remplace pas le verre trempé) ; forme pré-v3.1 (tutoiement, capitales, 3 emojis). Sujet à refaire en vidéo « En clair » avec le nano liquide.
 
+## Montage vidéo réelle (2026-12-16) : film hydrogel mat Privacy
+
+Première vidéo tournée à l'atelier (mains seules) : brut 4K 60 i/s HEVC, 7 min, 2,9 Go, déposé sur Google Drive (lien « tous les utilisateurs », téléchargé via drive.usercontent.google.com, hôte autorisé dans l'environnement ORA). Montage ffmpeg : 8 plans choisis, accélérés (×2,5 à ×16), éclaircis (courbe + contraste 1,04, saturation 1,1 — demandé par le propriétaire), textes ORA en images (Jost), fin logo + WhatsApp + Gérald Bataille, habillage sonore -10 LUFS. 44,9 s. La cliente a accepté que sa photo (fond d'écran) apparaisse : ouverture = écran visible de face puis noir de côté.
+Leçon technique : `ffmpeg -nostdin` dans les boucles ; extraire par plans avec -ss avant -i (le brut 4K se décode lentement).
+
 ## Relevé du 2026-12-08 (profil TikTok) — « on n'avance pas » (propriétaire)
 
 137 abonnés (134 le 2 déc. : +3 en 6 jours), 521 j'aime. Vues : zaza 2 « Il passe un appel » 156 (récent) · « Pas perdue » (photo) 153 · WhatsApp programmé 634 · bonus 135 · iPhone plein 3/3 633 · 2/3 666 · zaza 1 « La batterie » 855 · câble 90° 444. Plafond : 150–850 vues par tuto ; meilleurs historiques : WITV 5 937, ventilateur « délestage » 1 108 (produits + problème local).
