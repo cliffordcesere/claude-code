@@ -125,6 +125,13 @@ plans de la bande-annonce S1 (1280 × 720, version 7 Mo) dans une bande 1080 × 
 Méthode nouvelle : `montage.sh` (liste des plans + calque HTML transparent `calque.html` rendu en PNG par `frames-alpha.cjs` + voix).
 Voix choisie par le propriétaire : « Yann – Narrator » (eleven_v4). À comparer avec Sense8 : décrochage à 0:01, % regardé jusqu'au bout.
 
+## Resident Evil, « La scène » (16–17.12)
+
+Extrait vertical du propriétaire (163,7 s, VF, reçu par lien Drive) → **v01 livrée** (`exports/2026-12-16_resident-evil/`, 71 s) :
+ouverture sur la réplique de la fillette, 9 plans, sous-titres mot à mot (transcription ElevenLabs), fin sur la transformation,
+carton « Toi, tu l'aurais prise dans tes bras ? ». Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
+Leçons techniques : `while read` + ffmpeg → mettre `-nostdin` ; le fichier de plans doit finir par un saut de ligne (sinon dernier plan perdu).
+
 ## Livré
 
 - 23.10.2026 : carrousels Coen, Minotaure, Moulin (`exports/2026-10-23_carrousels/`).

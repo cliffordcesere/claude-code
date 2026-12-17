@@ -4,6 +4,7 @@ Usage : python3 -I plan.py  → plan.txt (début fin) et sous-titres.js
 import json
 
 PLANS = [(81.0, 82.6), (35.8, 43.4), (44.2, 47.0), (58.0, 67.2), (71.8, 86.6), (87.8, 91.4), (93.3, 98.6), (102.5, 104.0), (108.8, 131.0)]
+VIDEO_START = {81.0: 83.2}  # ouverture : image de la fillette (83,2 s) sous sa réplique (81,0 s)
 CARD = 2.4  # carton final (question)
 words = [w for w in json.load(open("stt.json"))["words"] if w.get("type") == "word"]
 
@@ -44,7 +45,7 @@ for c in chunks:
 for i in range(len(out) - 1):
     out[i]["end"] = min(out[i]["end"], out[i + 1]["start"])
 # Coupe au premier plan (réplique d'ouverture) : le sous-titre ne déborde pas sur le plan suivant.
-open("plan.txt", "w").write("\n".join(f"{a} {b}" for a, b, _ in segs))
+open("plan.txt", "w").write("\n".join(f"{a} {b}" + (f" {VIDEO_START[a]}" if a in VIDEO_START else "") for a, b, _ in segs) + "\n")
 open("sous-titres.js", "w").write("window.DUR = %s; window.VID = %s;\nwindow.CAPS = %s;\n" % (DUR, round(t, 2), json.dumps(out, ensure_ascii=False)))
 print("durée", DUR, "vidéo", round(t, 2), "· groupes", len(out))
 for c in out:
