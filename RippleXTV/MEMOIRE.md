@@ -71,6 +71,10 @@ pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu fi
   Mesuré le 13.12 sur une capture du fil du propriétaire (téléphone 20:9) : onglets ≈ 50–130 px, colonne des boutons à partir de x ≈ 945 et
   y ≈ 1 040, nom et description à partir de ≈ 1 800 px ; nos marges sont plus prudentes pour les téléphones moins hauts.
   Contrôle : calque des zones sur les images + mesure des blocs de texte par script.
+  **Règle du propriétaire (17.12) : aucun texte (sous-titres compris) ne s'approche de la colonne des boutons.** Sous y = 840 px, tout texte
+  tient entre x = 64 et x = 900 (bloc de 836 px). Contrôle obligatoire avant rendu : `node work/videos/verif-zone.cjs calque.html` (≤ 900).
+  Barre de progression maison en haut de l'image : non retenue (17.12) — TikTok affiche déjà la sienne, elle tombe dans la zone des onglets,
+  et aucune donnée fiable ne montre qu'elle retient ; à tester une fois au plus si le propriétaire le souhaite.
 - **Transitions** (retour du propriétaire, 14.12, captures de Sense8 v01) : jamais deux scènes de texte superposées. Une scène sort
   complètement avant que la suivante entre (pas de fondu croisé). Contrôle : `node verif-superposition.cjs page.html` (dans
   `work/videos/2026-12-14_sense8/`) compte les images où deux scènes sont visibles. Les tops v04/v03 ont encore des fondus croisés (~0,4 s × 11).
@@ -120,7 +124,7 @@ pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu fi
 
 ## Black Doves (15.12)
 
-**v01 validée le 15.12, v02 = même vidéo éclaircie (« manque de luminosité »), v03 = source 1080p (ba-s1-hd.mp4, reçue par lien Drive), v04 = + bruitages (`sfx-black-doves.py`), accroche raccourcie, couverture ; v04 à publier** (`exports/2026-12-15_black-doves/`, 34,4 s), premier essai du format « image en mouvement dès la 1re seconde » :
+**v01 validée le 15.12, v02 = même vidéo éclaircie (« manque de luminosité »), v03 = source 1080p (ba-s1-hd.mp4, reçue par lien Drive), v04 = + bruitages (`sfx-black-doves.py`), accroche raccourcie, couverture ; v04 publiable ; v05 (17.12) = textes éloignés des boutons (accroche sur 2 lignes à 62 px)** (`exports/2026-12-15_black-doves/`, 34,4 s), premier essai du format « image en mouvement dès la 1re seconde » :
 plans de la bande-annonce S1 (1280 × 720, version 7 Mo) dans une bande 1080 × 960 (y 240–1200), texte dessous sur fond Abyss.
 Méthode nouvelle : `montage.sh` (liste des plans + calque HTML transparent `calque.html` rendu en PNG par `frames-alpha.cjs` + voix).
 Voix choisie par le propriétaire : « Yann – Narrator » (eleven_v4). À comparer avec Sense8 : décrochage à 0:01, % regardé jusqu'au bout.
@@ -129,7 +133,7 @@ Voix choisie par le propriétaire : « Yann – Narrator » (eleven_v4). À comp
 
 Extrait vertical du propriétaire (163,7 s, VF, reçu par lien Drive) → **v01 livrée** (`exports/2026-12-16_resident-evil/`, 71 s) :
 ouverture sur la réplique de la fillette, 9 plans, sous-titres mot à mot (transcription ElevenLabs), fin sur la transformation,
-carton « Toi, tu l'aurais prise dans tes bras ? ». Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
+carton « Toi, tu l'aurais prise dans tes bras ? ». **v02** (17.12) : sous-titres et carton éloignés des boutons (≤ 900 px). Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
 Leçons techniques : `while read` + ffmpeg → mettre `-nostdin` ; le fichier de plans doit finir par un saut de ligne (sinon dernier plan perdu).
 
 ## Livré

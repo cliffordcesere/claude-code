@@ -1,6 +1,6 @@
 # Black Doves — vidéo TikTok v01 (15.12.2026)
 
-`RXTV_FR_Black-Doves_VIDEO_fr_v04.mp4` (v04 = v03 + bruitages maison, accroche écrite raccourcie « Une série de Noël… avec des tueurs » ; v03 = même montage depuis la bande-annonce 1080p, plus nette ; v02 = image éclaircie ; v01 validée mais trop sombre) : 1080 × 1920, 34,4 s, -15,3 LUFS (voix + bruitages synthétisés ; musique à ajouter dans TikTok).
+`RXTV_FR_Black-Doves_VIDEO_fr_v05.mp4` (v05 = textes éloignés des boutons TikTok ; v04 = v03 + bruitages maison, accroche écrite raccourcie « Une série de Noël… avec des tueurs » ; v03 = même montage depuis la bande-annonce 1080p, plus nette ; v02 = image éclaircie ; v01 validée mais trop sombre) : 1080 × 1920, 34,4 s, -15,3 LUFS (voix + bruitages synthétisés ; musique à ajouter dans TikTok).
 Images : bande-annonce saison 1 (fournie par le propriétaire), recadrée ; logos Netflix et carton de date coupés.
 Voix : « Yann – Narrator », eleven_v4, générée par le propriétaire ; 99 mots alignés, aucune balise lue.
 
