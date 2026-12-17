@@ -184,6 +184,10 @@ Idée à garder : décider avant de publier quels commentaires on veut voir. →
 
 ## Retours du propriétaire à retenir
 
+- 17.12 : **aucune vidéo faite depuis le 13.12 n'a dépassé 200 vues.** Vérification du compte passée ; **2 vidéos « restreintes et
+  inéligibles »** : une archivée, l'autre supprimée (seule option). Lesquelles : à préciser. Compte RippleXTV_Haïti : n'existe pas,
+  on attend (d'accord le 17.12). Canal WhatsApp : oui, en reprenant seulement ce qui est publié. Liste de lecture « La scène » proposée.
+
 - 15.12 : « J'ai déjà publié les trois vidéos, elles ont floppé. »
 
 - « J'ai l'impression que tu me prends pour une entreprise » : faire simple et utile d'abord.
