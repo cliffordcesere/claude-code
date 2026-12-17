@@ -18,9 +18,10 @@ while read a b va; do
 done < plan.txt
 ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i "$tmp/liste.txt" -c copy "$tmp/brut.mov"
 f="[0:v]tpad=stop_mode=add:stop_duration=3:color=0x08090C,trim=0:$dur,setpts=PTS-STARTPTS[vv];[vv][1:v]overlay=0:0,format=yuv420p[v];"
-f+="[0:a]apad=whole_dur=$dur,loudnorm=I=-14:TP=-1.2:LRA=11,aresample=48000[a]"
+python3 -I coeur.py "$tmp/coeur.wav" "$dur" 21.8 50.4
+f+="[0:a]apad=whole_dur=$dur[fa];[2:a]aresample=48000,volume=0.35[ca];[fa][ca]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=11,aresample=48000[a]"
 NODE_PATH=/opt/node22/lib/node_modules node frames-alpha.cjs calque.html "$tmp/c" 30 | tail -1
-ffmpeg -y -hide_banner -loglevel error -i "$tmp/brut.mov" -framerate 30 -i "$tmp/c/f_%05d.png" -filter_complex "$f" \
+ffmpeg -y -hide_banner -loglevel error -i "$tmp/brut.mov" -framerate 30 -i "$tmp/c/f_%05d.png" -i "$tmp/coeur.wav" -filter_complex "$f" \
   -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 18 -r 30 -c:a aac -b:a 256k -ar 48000 -movflags +faststart -t "$dur" "$out"
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$out"
 ffmpeg -hide_banner -nostats -i "$out" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | grep -E " I:|Peak:"

@@ -71,8 +71,10 @@ pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu fi
   Mesuré le 13.12 sur une capture du fil du propriétaire (téléphone 20:9) : onglets ≈ 50–130 px, colonne des boutons à partir de x ≈ 945 et
   y ≈ 1 040, nom et description à partir de ≈ 1 800 px ; nos marges sont plus prudentes pour les téléphones moins hauts.
   Contrôle : calque des zones sur les images + mesure des blocs de texte par script.
-  **Règle du propriétaire (17.12) : aucun texte (sous-titres compris) ne s'approche de la colonne des boutons.** Sous y = 840 px, tout texte
-  tient entre x = 64 et x = 900 (bloc de 836 px). Contrôle obligatoire avant rendu : `node work/videos/verif-zone.cjs calque.html` (≤ 900).
+  **Règle du propriétaire (17.12) : sous-titres courts qui changent souvent** — une ligne par écran (≤ 6 mots, ≤ 30 caractères),
+  morceaux équilibrés coupés après une ponctuation, jamais de long discours sur un écran (`plan.py`, fonction `couper`). Ils restent
+  centrés sur l'écran (le propriétaire ne publie pas que sur TikTok : ne pas les décaler à gauche) ; courts, ils évitent d'eux-mêmes
+  les boutons. Les autres blocs de texte sous y = 840 px restent ≤ 900 px. Contrôle obligatoire avant rendu : `node work/videos/verif-zone.cjs calque.html` (≤ 900).
   Barre de progression maison en haut de l'image : non retenue (17.12) — TikTok affiche déjà la sienne, elle tombe dans la zone des onglets,
   et aucune donnée fiable ne montre qu'elle retient ; à tester une fois au plus si le propriétaire le souhaite.
 - **Transitions** (retour du propriétaire, 14.12, captures de Sense8 v01) : jamais deux scènes de texte superposées. Une scène sort
@@ -133,7 +135,7 @@ Voix choisie par le propriétaire : « Yann – Narrator » (eleven_v4). À comp
 
 Extrait vertical du propriétaire (163,7 s, VF, reçu par lien Drive) → **v01 livrée** (`exports/2026-12-16_resident-evil/`, 71 s) :
 ouverture sur la réplique de la fillette, 9 plans, sous-titres mot à mot (transcription ElevenLabs), fin sur la transformation,
-carton « Toi, tu l'aurais prise dans tes bras ? ». **v02** (17.12) : sous-titres et carton éloignés des boutons (≤ 900 px). Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
+carton « Toi, tu l'aurais prise dans tes bras ? ». **v03** (17.12) : sous-titres d'une ligne (≤ 6 mots) + battement de cœur discret (`coeur.py`, 60 Hz + harmonique 120 Hz pour les haut-parleurs de téléphone, 58 → 80 bpm) de l'apparition du pied à l'attaque. Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
 Leçons techniques : `while read` + ffmpeg → mettre `-nostdin` ; le fichier de plans doit finir par un saut de ligne (sinon dernier plan perdu).
 
 ## Livré

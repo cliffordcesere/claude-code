@@ -42,6 +42,37 @@ for c in chunks:
     if ws:
         late = ws[0]["t"] > 55 and ws[-1]["t"] - ws[0]["t"] < 0.1
         out.append({"start": ws[0]["t"], "end": ws[0]["t"] + 5.0 if late else max(x["e"] for x in ws) + 0.5, "words": ws})
+# Sous-titres courts (retour du propriétaire, 17.12) : une ligne courte par écran (≤ 6 mots, ≤ 30 caractères),
+# coupée en morceaux équilibrés, de préférence après une ponctuation, sans mot isolé. Chaque morceau reste jusqu'au suivant.
+MAXW, MAXC = 6, 30
+
+
+def tient(ws):
+    return len(ws) <= MAXW and len(" ".join(x["w"] for x in ws)) <= MAXC
+
+
+def couper(ws):
+    if tient(ws) or len(ws) < 4:
+        return [ws]
+    mid = len(ws) / 2
+    cands = range(2, len(ws) - 1)  # au moins 2 mots de chaque côté
+    best = min(cands, key=lambda i: abs(i - mid) - (2.5 if ws[i - 1]["w"][-1] in ",.?!" else 0))
+    return couper(ws[:best]) + couper(ws[best:])
+
+
+court = []
+for c in out:
+    parts = couper(c["words"])
+    same = len(parts) > 1 and parts[-1][0]["t"] == parts[0][0]["t"]  # cris mal horodatés : répartis sur la durée du groupe
+    for k, ws in enumerate(parts):
+        if same:
+            st = c["start"] + k * (c["end"] - c["start"]) / len(parts)
+            en = c["start"] + (k + 1) * (c["end"] - c["start"]) / len(parts)
+        else:
+            st = ws[0]["t"]
+            en = parts[k + 1][0]["t"] if k + 1 < len(parts) else c["end"]
+        court.append({"start": round(st, 2), "end": round(en, 2), "words": ws})
+out = court
 for i in range(len(out) - 1):
     out[i]["end"] = min(out[i]["end"], out[i + 1]["start"])
 # Coupe au premier plan (réplique d'ouverture) : le sous-titre ne déborde pas sur le plan suivant.
