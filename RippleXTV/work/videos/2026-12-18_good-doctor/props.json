@@ -1,0 +1,164 @@
+{
+ "video": "videos/2026-12-18_good-doctor/extrait.mp4",
+ "titre": "The Good Doctor",
+ "rubrique": "La scène",
+ "plans": [
+  {
+   "debut": 57.1,
+   "fin": 58.65,
+   "image": 57.1,
+   "a": 0.0
+  },
+  {
+   "debut": 9.0,
+   "fin": 76.5,
+   "image": 9.0,
+   "a": 1.55
+  }
+ ],
+ "sousTitres": [
+  {
+   "debut": 0.08,
+   "fin": 1.62,
+   "texte": "Mais toi, tu m'as jamais aimé."
+  },
+  {
+   "debut": 4.11,
+   "fin": 5.31,
+   "texte": "Ça te rappelle rien ?"
+  },
+  {
+   "debut": 6.07,
+   "fin": 7.13,
+   "texte": "Ça devrait ?"
+  },
+  {
+   "debut": 9.49,
+   "fin": 9.91,
+   "texte": "Alors, tu te"
+  },
+  {
+   "debut": 9.91,
+   "fin": 11.09,
+   "texte": "souviens vraiment pas ?"
+  },
+  {
+   "debut": 12.63,
+   "fin": 13.37,
+   "texte": "Non."
+  },
+  {
+   "debut": 17.41,
+   "fin": 18.29,
+   "texte": "Qu'est-ce qu'il y a ?"
+  },
+  {
+   "debut": 20.53,
+   "fin": 21.07,
+   "texte": "Lors de notre"
+  },
+  {
+   "debut": 21.07,
+   "fin": 21.91,
+   "texte": "première garde de nuit,"
+  },
+  {
+   "debut": 21.91,
+   "fin": 22.67,
+   "texte": "cette chanson passait"
+  },
+  {
+   "debut": 22.67,
+   "fin": 23.59,
+   "texte": "à la radio."
+  },
+  {
+   "debut": 25.43,
+   "fin": 26.27,
+   "texte": "Et on s'est embrassés"
+  },
+  {
+   "debut": 26.27,
+   "fin": 27.45,
+   "texte": "pour la première fois."
+  },
+  {
+   "debut": 30.99,
+   "fin": 32.97,
+   "texte": "Je suis vraiment désolée,"
+  },
+  {
+   "debut": 32.97,
+   "fin": 34.83,
+   "texte": "mais la journée a été longue."
+  },
+  {
+   "debut": 35.87,
+   "fin": 36.65,
+   "texte": "Ouais."
+  },
+  {
+   "debut": 37.35,
+   "fin": 38.67,
+   "texte": "Jared, je t'assure que"
+  },
+  {
+   "debut": 38.67,
+   "fin": 39.93,
+   "texte": "ça veut rien dire."
+  },
+  {
+   "debut": 41.31,
+   "fin": 42.57,
+   "texte": "Si, au contraire."
+  },
+  {
+   "debut": 47.49,
+   "fin": 48.69,
+   "texte": "Je t'aime, Claire."
+  },
+  {
+   "debut": 49.73,
+   "fin": 51.27,
+   "texte": "Mais toi, tu m'as jamais aimé."
+  },
+  {
+   "debut": 52.45,
+   "fin": 53.05,
+   "texte": "J'espérais qu'en"
+  },
+  {
+   "debut": 53.05,
+   "fin": 53.79,
+   "texte": "montrant patience,"
+  },
+  {
+   "debut": 53.79,
+   "fin": 55.27,
+   "texte": "ça pourrait changer, mais..."
+  },
+  {
+   "debut": 56.79,
+   "fin": 57.77,
+   "texte": "j'avais tort."
+  },
+  {
+   "debut": 64.17,
+   "fin": 65.17,
+   "texte": "Au revoir, Claire."
+  }
+ ],
+ "question": "Il a eu raison de partir ?",
+ "dureeVideo": 69.05,
+ "dureeCarte": 3.4,
+ "luminosite": 1.35,
+ "afficherTitre": false,
+ "accroche": {
+  "lignes": [
+   "Elle a compris",
+   "qu'elle l'aimait.",
+   "Trop tard."
+  ],
+  "duree": 3.8
+ }
+}

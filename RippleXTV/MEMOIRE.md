@@ -143,6 +143,17 @@ ouverture sur la réplique de la fillette, 9 plans, sous-titres mot à mot (tran
 carton « Toi, tu l'aurais prise dans tes bras ? ». **v03** (17.12) : sous-titres d'une ligne (≤ 6 mots) + battement de cœur discret (`coeur.py`, 60 Hz + harmonique 120 Hz pour les haut-parleurs de téléphone, 58 → 80 bpm) de l'apparition du pied à l'attaque. Film exact non confirmé (probablement Zach Cregger, 2026). Risque de droits signalé.
 Leçons techniques : `while read` + ffmpeg → mettre `-nostdin` ; le fichier de plans doit finir par un saut de ligne (sinon dernier plan perdu).
 
+## Good Doctor, « La scène » (18.12) — premier rendu Remotion
+
+Extrait vertical (84,5 s, VF, lien Drive) → **v01** (`exports/2026-12-18_good-doctor/`, 72,5 s). Modèle Remotion `LaScene`
+(`remotion/src/LaScene.tsx`) : props produites par `work/videos/<sujet>/plan.py` (plans, sous-titres courts, accroche, question) ;
+rendu final : `bash remotion/rendu.sh LaScene <props.json> <sortie.mp4>` (≈ 4–5 min pour 72 s).
+**Pièges Remotion** : sortie en yuvj420p « pc » BT.601 → `rendu.sh` la convertit en BT.709 « tv » ; Remotion assombrit les extraits
+d'environ 13 % → `luminosite` 1,35 ≈ +20 % sur la source. Typographie : espace insécable avant ? ! : ; (fonction `fr`).
+**Règles du propriétaire (18.12)** : chaque « La scène » a une vraie accroche écrite dès l'image 0 (ici « Elle a compris qu'elle l'aimait.
+Trop tard. ») ; **le titre de l'œuvre est caché** (vidéo, description, mots-dièse) pour que les gens le demandent en commentaire ;
+on répond aux commentaires, puis on épingle. Le carton final : question + X + signature (pas de titre).
+
 ## Livré
 
 - 23.10.2026 : carrousels Coen, Minotaure, Moulin (`exports/2026-10-23_carrousels/`).
