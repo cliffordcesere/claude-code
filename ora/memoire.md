@@ -241,6 +241,14 @@ Tuto « iPhone d'occasion / zaza » (TikTok, publié le 2026-11-05 15:30, relev�
 Leçons : le format éducatif produit des enregistrements (0 pour le reel produit) ; 37 s est trop long (viser 20–25 s) ; l'accroche visuelle seule ne suffit pas, la première phrase doit frapper.
 Objectif 1000 : 124 abonnés au 2026-11-05 ; à 2–3 abonnés par vidéo, ~290 vidéos ; à 10, ~88. Leviers : accroche (0:02), durée, régularité.
 
+## Montage Remotion et rétention TikTok (2026-12-18)
+
+- **Remotion** : projet `ora/remotion/` (composition `ArenaGPT63`, modèle à copier pour les vidéos à partir d'un enregistrement d'écran). Dans le conteneur cloud, remotion.media est bloqué : rendre avec `ORA_CHROME=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell npx remotion render ArenaGPT63 out.mp4 --muted`, puis son.py + mastering.py (-10 LUFS) comme avant. Les sources (écrans, voix) restent hors de GitHub (`public/*.mp4|flac|wav` ignorés).
+- **Zones sûres TikTok (1080×1920)** : rien d'important au-dessus de y=210 (onglets), sous y=1480 (pseudo, légende, musique), ni à droite de x=940 entre y=700 et 1700 (boutons). Sous-titres à y≈1325, pas 1430.
+- **Rétention, à appliquer par défaut** : accroche écrite lisible dès l'image 0 (pas de fondu) ; la voix commence par la promesse (couper l'introduction si besoin) ; sous-titres mot à mot ; un changement visuel toutes les 2 à 3 s (coupe + petit zoom) ; « Étape x sur 3 » ; avertissements posés sur l'image plutôt que sur un carton noir ; fin courte (la vidéo s'arrête ≈0,5 s après la voix) ; couverture = première image ; mot recherché (« ChatGPT ») dans la légende si c'est exact ; chemin et détails dans le commentaire épinglé.
+- **Voix Adobe Podcast** : déjà sèche (traînes ≈80 ms mesurées le 2026-12-18). Traitement léger seulement (passe-haut 85 Hz, expandeur, -3 dB à 380 Hz) ; jamais le traitement « pièce vide » complet, qui l'amincit.
+- **Noms de produits** : ne pas inventer « ChatGPT 6.3 » ; le modèle s'appelle GPT-6.3 Astra et Arena n'est pas l'application ChatGPT.
+
 ## Produits en stock (2026-11-04)
 
 | Produit | Données confirmées | À confirmer |
