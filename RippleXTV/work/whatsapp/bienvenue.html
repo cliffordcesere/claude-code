@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>RippleXTV — bienvenue sur le canal WhatsApp</title>
+<style>
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../assets/fonts/syne-latin-700-normal.woff) format("woff"); }
+  @font-face { font-family: "Syne"; font-weight: 700; src: url(../../assets/fonts/syne-latin-ext-700-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../assets/fonts/inter-latin-400-normal.woff) format("woff"); }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url(../../assets/fonts/inter-latin-ext-400-normal.woff) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
+  @font-face { font-family: "Space Mono"; src: url(../../assets/fonts/space-mono-latin-400-normal.woff) format("woff"); }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; background: #08090C; color: #F0F2F5; overflow: hidden; }
+  #grain { position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  #x { position: absolute; left: 96px; top: 120px; height: 120px; }
+  #lab { position: absolute; left: 96px; top: 380px; font: 400 28px/1 "Space Mono"; letter-spacing: .14em; text-transform: uppercase; color: #00D2FF; }
+  #t { position: absolute; left: 96px; width: 888px; top: 460px; font: 700 104px/1.02 "Syne"; text-transform: uppercase; letter-spacing: .005em; }
+  #filet { position: absolute; left: 96px; top: 850px; width: 120px; height: 4px; background: #00D2FF; }
+  #s { position: absolute; left: 96px; width: 820px; top: 892px; font: 400 40px/1.35 "Inter"; color: #D5D9DF; }
+  #pied { position: absolute; left: 96px; right: 96px; bottom: 96px; display: flex; justify-content: space-between; font: 400 24px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: #8B949E; }
+</style>
+<div id="grain"></div>
+<img id="x" src="../../assets/logos/RXTV_monogramme_blanc_v01.svg" alt="">
+<div id="lab">Bienvenue sur le canal</div>
+<div id="t">Des films et des séries qui restent.</div>
+<div id="filet"></div>
+<div id="s">Connus ou oubliés, d'ici ou d'ailleurs.</div>
+<div id="pied"><span>RippleXTV</span><span>@ripplextv.france</span></div>
+</html>
