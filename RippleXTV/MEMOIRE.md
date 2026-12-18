@@ -184,6 +184,12 @@ Idée à garder : décider avant de publier quels commentaires on veut voir. →
 
 ## Retours du propriétaire à retenir
 
+- 18.12 (même erreur que le 14.12, refaite pour la description du canal WhatsApp) : « tu donnes les trois dernières vidéos et les deux
+  listes de lecture comme si c'était ça RippleXTV ». **Règle renforcée : un texte qui présente la marque (bio, canal, charte) part des
+  fondations (mission, regard, ton, promesse de confiance), jamais des vidéos récentes, des rubriques ni des listes de lecture.**
+  Signature encore à choisir (candidates : « L'empreinte cinématographique », « Pas seulement quoi regarder. Pourquoi ça reste. »,
+  « Au-delà de la note » — cette dernière déconseillée : elle ramène la marque aux notes). Graphie recommandée : RippleXTV.
+
 - 17.12 : **aucune vidéo faite depuis le 13.12 n'a dépassé 200 vues.** Vérification du compte passée ; **2 vidéos « restreintes et
   inéligibles »** : anciennes vidéos (une pour adultes sans la case cochée, une trop sensible) ; une archivée, l'autre supprimée. Pas liées au contenu « non original ». Compte RippleXTV_Haïti : n'existe pas,
   on attend (d'accord le 17.12). Canal WhatsApp : oui, en reprenant seulement ce qui est publié. Liste de lecture « La scène » proposée.
