@@ -10,6 +10,7 @@
 | `RXTV_monogramme_noir_v01.svg` / `.png` | Sur fond clair (presse, documents). PNG transparent, 2048 px de haut. |
 | `RXTV_monogramme-petite-taille_{blanc,noir}_v01.svg` | Sous 64 px de hauteur affichée : faisceau 15U, onde 4U. |
 | `RXTV_avatar_blanc-sur-noir_v01.svg` / `.png` | Avatar principal, 1080 × 1080. |
+| `RXTV_avatar_blanc-sur-noir_v01_2048.png` | Même avatar en 2048 × 2048 (profil WhatsApp, 18.12.2026). |
 | `RXTV_monogramme_plan-construction_v01.svg` / `.png` | Plan coté : la référence pour redessiner le monogramme. |
 
 `monogramme.py` est la définition du monogramme ; tous les fichiers en sont dérivés. Pour les régénérer : `python3 monogramme.py`, puis `node exporter.cjs` (Playwright).
