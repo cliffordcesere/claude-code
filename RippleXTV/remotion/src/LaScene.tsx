@@ -46,9 +46,9 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
       {/* Voile : lisibilité de l'en-tête et des sous-titres */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,9,12,.75) 0, rgba(8,9,12,0) 320px, rgba(8,9,12,0) 1000px, rgba(8,9,12,.55) 1220px, rgba(8,9,12,.55) 1480px, rgba(8,9,12,0) 1640px)'}} />
       <div style={{position: 'absolute', left: 64, right: 64, top: 172, display: 'flex', justifyContent: 'space-between',
-        font: '400 24px/1 "Space Mono"', letterSpacing: '.08em', textTransform: 'uppercase', textShadow: ombre}}>
+        font: '400 30px/1 "Space Mono"', letterSpacing: '.08em', textTransform: 'uppercase', textShadow: ombre}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-          <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{height: 30}} />RippleXTV
+          <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{height: 38}} />RippleXTV
         </div>
         <div style={{color: C.cyan}}>{p.rubrique}</div>
       </div>

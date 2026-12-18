@@ -148,16 +148,15 @@
    "texte": "Au revoir, Claire."
   }
  ],
- "question": "Il a eu raison de partir ?",
+ "question": "Il a eu raison d'arrêter d'attendre ?",
  "dureeVideo": 69.05,
  "dureeCarte": 3.4,
  "luminosite": 1.35,
  "afficherTitre": false,
  "accroche": {
   "lignes": [
-   "Elle a compris",
-   "qu'elle l'aimait.",
-   "Trop tard."
+   "Elle l'aimait.",
+   "Lui n'espérait plus."
   ],
   "duree": 3.8
  }
