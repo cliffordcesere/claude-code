@@ -1,6 +1,6 @@
 # Good Doctor — « La scène », vidéo TikTok v01 (18.12.2026)
 
-`RXTV_FR_Good-Doctor-la-scene_VIDEO_fr_v02.mp4` (v02 = accroche « Elle l'aimait. Lui n'espérait plus. », question « Il a eu raison d'arrêter d'attendre ? », en-tête agrandi ; proposées par Kimi) : 1080 × 1920, 72,5 s, -15,1 LUFS (son de la série, VF). **Premier rendu fait avec Remotion.**
+`RXTV_FR_Good-Doctor-la-scene_VIDEO_fr_v03.mp4` (v03 = accroche réduite de 76 à 66 px ; v02 = accroche « Elle l'aimait. Lui n'espérait plus. », question « Il a eu raison d'arrêter d'attendre ? », en-tête agrandi ; proposées par Kimi) : 1080 × 1920, 72,5 s, -15,1 LUFS (son de la série, VF). **Premier rendu fait avec Remotion.**
 Source : extrait vertical fourni par le propriétaire (84,5 s) → réplique d'ouverture (« Mais toi, tu m'as jamais aimé. ») puis la scène de 9 à 76,5 s,
 carton final « Il a eu raison de partir ? » + X + signature. Image éclaircie (environ +10 à +20 % par rapport à la source).
 Accroche écrite (0–3,8 s) : « Elle a compris qu'elle l'aimait. Trop tard. » (contexte donné par le propriétaire).

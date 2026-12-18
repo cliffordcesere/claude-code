@@ -56,7 +56,7 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
         <div style={{position: 'absolute', left: 64, top: 222, font: '700 44px/1 Syne', textTransform: 'uppercase', textShadow: ombre}}>{p.titre}</div>
       ) : null}
       {p.accroche && t < p.accroche.duree ? (
-        <div style={{position: 'absolute', left: 64, width: 952, top: 300, font: '700 76px/1.06 Syne', textTransform: 'uppercase', textShadow: ombre,
+        <div style={{position: 'absolute', left: 64, width: 952, top: 300, font: '700 66px/1.08 Syne', textTransform: 'uppercase', textShadow: ombre,
           opacity: interpolate(t, [p.accroche.duree - 0.3, p.accroche.duree], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
           {p.accroche.lignes.map((l, i) => (
             <div key={i} style={{color: i === p.accroche!.lignes.length - 1 ? C.cyan : C.blanc}}>{fr(l)}</div>
