@@ -150,7 +150,7 @@ Extrait vertical (84,5 s, VF, lien Drive) → **v01** (`exports/2026-12-18_good-
 rendu final : `bash remotion/rendu.sh LaScene <props.json> <sortie.mp4>` (≈ 4–5 min pour 72 s).
 **Pièges Remotion** : sortie en yuvj420p « pc » BT.601 → `rendu.sh` la convertit en BT.709 « tv » ; Remotion assombrit les extraits
 d'environ 13 % → `luminosite` 1,35 ≈ +20 % sur la source. Typographie : espace insécable avant ? ! : ; (fonction `fr`).
-**Règles du propriétaire (18.12)** : chaque « La scène » a une vraie accroche écrite dès l'image 0 (v02 : « Elle l'aimait. Lui n'espérait plus. », question « Il a eu raison d'arrêter d'attendre ? »,
+**Règles du propriétaire (18.12)** : chaque « La scène » a une vraie accroche écrite dès l'image 0 (v04 : « Elle tenait à lui. Lui n'espérait plus. » — elle n'était pas amoureuse, elle tenait à lui plus qu'elle ne le pensait, question « Il a eu raison d'arrêter d'attendre ? »,
 proposées par Kimi : une accroche ne désigne pas un coupable) ; **le titre de l'œuvre est caché** (vidéo, description, mots-dièse) pour que les gens le demandent en commentaire ;
 on répond aux commentaires, puis on épingle. Le carton final : question + X + signature (pas de titre).
 

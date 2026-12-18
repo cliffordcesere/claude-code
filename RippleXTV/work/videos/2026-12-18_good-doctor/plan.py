@@ -55,7 +55,7 @@ for i in range(len(caps) - 1):
     caps[i]["fin"] = min(caps[i]["fin"], caps[i + 1]["debut"])
 props = {"video": VIDEO, "titre": "The Good Doctor", "rubrique": "La scène", "plans": segs, "sousTitres": caps,
          "question": "Il a eu raison d'arrêter d'attendre ?", "dureeVideo": VID, "dureeCarte": CARTE, "luminosite": 1.35,
-         "afficherTitre": False, "accroche": {"lignes": ["Elle l'aimait.", "Lui n'espérait plus."], "duree": 3.8}}
+         "afficherTitre": False, "accroche": {"lignes": ["Elle tenait à lui.", "Lui n'espérait plus."], "duree": 3.8}}
 json.dump(props, open("props.json", "w"), ensure_ascii=False, indent=1)
 print("vidéo", VID, "s + carton", CARTE, "s ·", len(caps), "sous-titres")
 for c in caps:
