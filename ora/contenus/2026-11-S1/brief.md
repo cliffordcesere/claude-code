@@ -243,3 +243,7 @@ Suite de la vidéo zaza (batterie, référence, IMEI ; 855 vues). **Attention : 
 
 Historique : Épisode 3 — pièces d'origine : plus d'accès à la cliente (iPhone 13 Pro). Écrans reconstruits d'après la page Apple 102658 (« Historique des pièces et des réparations » : « Pièce d'origine Apple », « Pièce inconnue », « Finaliser la réparation » ; la rubrique n'apparaît qu'après un remplacement) ; vérification sur le prochain iPhone réparé à la boutique (capture, avec accord).
 
+## Vidéo express — GPT-6.3 Astra gratuit sur Arena (2026-12-18)
+
+Voix : La dernière intelligence artificielle d’OpenAI, GPT-6.3 Astra, est gratuite jusqu’à lundi. / Allez sur arena.ai. / En bas, choisissez gpt-6.3-astra-medium. / Posez votre question : un message pour vos clients, une lettre, un devoir. / C’est gratuit jusqu’au lundi 21 décembre à 13 h. N’y mettez rien de personnel. / Enregistrez cette vidéo, et envoyez-la à quelqu’un qui utilise l’IA.
+TikTok : GPT-6.3 Astra d’OpenAI gratuit jusqu’à lundi, sur arena.ai. Rien de personnel dedans. #ia #chatgpt #haiti

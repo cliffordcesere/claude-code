@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ORA — GPT-6.3 Astra gratuit sur Arena</title>
+<link rel="stylesheet" href="../../templates/ora.css">
+<!--
+  Vidéo express (9:16, ~19,6 s, sans voix). Source : capture d'écran arena.ai et e-mail Arena reçus par le propriétaire le 18 déc. 2026 :
+  « GPT-6.3 Astra (Medium) » d'OpenAI gratuit 72 h en « Direct Mode », jusqu'au lundi 21 déc. 10 h PT (13 h en Haïti) ;
+  ensuite toujours disponible en « Battle » et « Agent Mode ». Site non vérifiable depuis la machine de montage.
+  Rendu : node ora/tools/render.mjs ora/contenus/2026-11-S1/arena-gpt.html sortie.mp4
+-->
+<style>
+  .canvas { --W: 1080; --H: 1920; }
+  #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; will-change: transform; }
+  #tel { position: absolute; left: 190px; top: 440px; width: 700px; height: 1540px; border-radius: 70px; overflow: hidden;
+         box-shadow: 0 0 0 10px #1a1a1a, 0 0 0 12px #3a3a3a, 0 40px 80px rgba(0,0,0,.6); }
+  #tel img { display: block; width: 700px; }
+  .cadre { position: absolute; border: 5px solid var(--cuivre); border-radius: 26px; opacity: 0; }
+  #c-url { left: 255px; top: 528px; width: 470px; height: 74px; }
+  #c-mod { left: 600px; top: 1745px; width: 280px; height: 70px; }
+  #tape { position: absolute; left: 228px; top: 1678px; width: 600px; font: 400 25px -apple-system, "Jost", sans-serif; color: #f0ece6; white-space: nowrap; overflow: hidden; }
+  #tape i { display: inline-block; width: 2px; height: 28px; background: var(--cuivre); vertical-align: -5px; margin-left: 2px; }
+  #masque-tape { position: absolute; left: 222px; top: 1668px; width: 620px; height: 52px; background: #2d2a29; opacity: 0; }
+  #voile { position: absolute; inset: 0; background: #0b0b0b; opacity: 0; }
+  .bloc { position: absolute; left: var(--marge); right: var(--marge); top: 230px; opacity: 0; }
+  .bloc .label { margin-bottom: 22px; }
+  .bloc .titre { font-size: 100px; line-height: 1.05; }
+  .bloc .sous { font-size: 46px; font-weight: 300; color: var(--gris); margin-top: 22px; line-height: 1.3; }
+  #b-info { top: 520px; }
+  #b-info .titre { font-size: 84px; }
+  #fin { position: absolute; inset: 0; background: #0b0b0b; opacity: 0; }
+  #fin img { position: absolute; left: 50%; top: 700px; width: 340px; margin-left: -170px; }
+  #fin .c { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font-size: 44px; }
+  #fin .l { position: absolute; left: 0; right: 0; top: 1310px; text-align: center; font-size: 32px; color: var(--gris); font-weight: 300; }
+  #fond { position: absolute; inset: -200px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <div id="fond"></div>
+  <div id="cam">
+    <div id="tel"><img id="ecran" src="../../produits/arena/arena-ecran.jpg" alt="Page d'accueil d'arena.ai, modèle gpt-6.3-astra-medium"></div>
+    <div id="masque-tape"></div>
+    <div id="tape"></div>
+    <div class="cadre" id="c-url"></div>
+    <div class="cadre" id="c-mod"></div>
+  </div>
+  <div id="voile"></div>
+  <div id="haut" style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(#0b0b0b 55%,rgba(11,11,11,0))"></div>
+  <div class="bloc" id="b1"><div class="label">Intelligence artificielle</div><div class="titre">GPT-6.3 Astra.<br>Gratuit 72 h.</div><div class="sous">Le dernier modèle d’OpenAI,<br>sur le site Arena.</div></div>
+  <div class="bloc" id="b2"><div class="label">Étape 1</div><div class="titre">Allez sur<br>arena.ai</div></div>
+  <div class="bloc" id="b3"><div class="label">Étape 2</div><div class="titre">Choisissez<br>gpt-6.3-astra.</div></div>
+  <div class="bloc" id="b4"><div class="label">Étape 3</div><div class="titre">Posez votre<br>question.</div></div>
+  <div class="bloc" id="b-info"><div class="label">Jusqu’à quand</div><div class="titre">Lundi 21 déc.,<br>13 h (Haïti).</div><div class="sous">Après : le mode « Battle »<br>reste gratuit.<br><br>N’y mettez rien de personnel.</div></div>
+  <div id="fin"><img src="../../logo/svg/ORA_logo_vertical_cuivre-sur-noir.svg" alt="ORA"><div class="c">La tech, en clair.</div><div class="l">WhatsApp +509 4630 2424 · Gérald Bataille</div></div>
+</div>
+<script>
+const D = 19.6; window.ORA_DURATION = D;
+window.ORA_SONS = { souffles: [2.6, 6.0, 10.0, 13.6], crans: [4.3, 7.0, 11.0], impact: 16.9 };
+const clamp = x => Math.min(Math.max(x, 0), 1), io = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const out = x => 1 - Math.pow(1 - clamp(x), 4), back = (x, o = 1.4) => { x = clamp(x); return 1 + (o + 1) * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2); };
+// plans caméra : [t, zoom, point x, point y, y à l'écran]
+const P = [[0, 0.62, 540, 1210, 1260], [2.6, 0.62, 540, 1210, 1180], [4.0, 1.6, 490, 565, 1000], [6.0, 0.9, 540, 1500, 1250], [7.0, 1.7, 740, 1780, 1150],
+           [10.0, 1.4, 480, 1700, 1300], [13.6, 0.62, 540, 1210, 1260]];
+const PROMPT = 'Écris un message pour annoncer une promo à mes clients';
+const $ = s => document.getElementById(s);
+const bloc = (id, a, b, t) => { const e = $(id), k = out((t - a) / 0.5), f = clamp((t - (b - 0.3)) / 0.3);
+  e.style.opacity = t >= a && t < b ? Math.min(k, 1 - f) : 0; e.style.transform = `translateY(${(1 - k) * 40}px)`; };
+window.oraSeek = t => {
+  let i = 0; while (i + 1 < P.length && t >= P[i + 1][0]) i++;
+  const st = p => ({ z: p[1], x: 540 - p[2] * p[1], y: p[4] - p[3] * p[1] });
+  const A = st(P[Math.max(0, i - 1)]), B = st(P[i]), k = i ? io((t - P[i][0]) / 0.8) : 1;
+  const z = A.z + (B.z - A.z) * k, x = A.x + (B.x - A.x) * k, y = A.y + (B.y - A.y) * k;
+  $('cam').style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  $('cam').style.opacity = out((t - 0.1) / 0.5);
+  $('fond').style.background = `radial-gradient(circle at ${50 + 15 * Math.sin(t * .6)}% ${55 + 10 * Math.cos(t * .5)}%, rgba(184,115,51,.12), rgba(184,115,51,0) 40%)`;
+  $('voile').style.opacity = t < 2.6 ? 0.55 : t >= 13.6 ? 0.8 * out((t - 13.6) / 0.4) : 0;
+  [['c-url', 4.4, 6.0], ['c-mod', 7.4, 10.0]].forEach(([id, a, b]) => { const kk = back((t - a) / 0.35); $(id).style.opacity = t >= a && t < b ? 1 : 0; $(id).style.transform = `scale(${t >= a ? 1.15 - 0.15 * kk : 1})`; });
+  const n = Math.round(PROMPT.length * clamp((t - 10.8) / 2.2));
+  $('masque-tape').style.opacity = t >= 10.6 && t < 13.6 ? 1 : 0;
+  $('tape').innerHTML = t >= 10.6 && t < 13.6 ? PROMPT.slice(0, n) + '<i></i>' : '';
+  bloc('b1', -1, 2.6, t); bloc('b2', 2.6, 6.0, t); bloc('b3', 6.0, 10.0, t); bloc('b4', 10.0, 13.6, t); bloc('b-info', 13.6, 16.9, t);
+  if (t < 0.01) $('b1').style.opacity = 1;
+  $('fin').style.opacity = out((t - 16.6) / 0.5);
+};
+window.ORA_READY = false;
+Promise.all([...document.images].map(i => i.decode().catch(() => {}))).then(() => document.fonts.ready).then(() => { oraSeek(0); window.ORA_READY = true; });
+</script>
+</body>
+</html>
