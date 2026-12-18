@@ -80,6 +80,11 @@ pour passer sous 30 Mo ; suffisant pour regarder et monter, pas pour un rendu fi
 - **Transitions** (retour du propriétaire, 14.12, captures de Sense8 v01) : jamais deux scènes de texte superposées. Une scène sort
   complètement avant que la suivante entre (pas de fondu croisé). Contrôle : `node verif-superposition.cjs page.html` (dans
   `work/videos/2026-12-14_sense8/`) compte les images où deux scènes sont visibles. Les tops v04/v03 ont encore des fondus croisés (~0,4 s × 11).
+- **Remotion installé le 18.12** (`remotion/`, version 4.0.550 figée, React 19.2.0) : rendu testé (extrait vidéo + titre animé, 3 s en 20 s).
+  Navigateur : le Chrome sans interface du conteneur (`remotion.config.ts`), pas de téléchargement. `public/assets` et `public/videos`
+  sont des liens vers `assets/` et `work/videos/`. Rendu : `cd remotion && npx remotion render src/index.ts <Composition> out/x.mp4`.
+  Licence vérifiée (LICENSE.md) : gratuite pour un particulier ou une entreprise de 3 personnes au plus. Réinstallation : `npm ci` (12 s).
+  Prochaine étape : construire le modèle « La scène » en Remotion sur la prochaine vidéo.
 - **Rendu complet** : `bash render.sh page.html voix.mp3 bruitages.wav durée sortie.mp4` (images + mixage v02 + encodage + mesure du volume).
 - **Musique** : ajoutée par le propriétaire dans TikTok (sons sous licence TikTok). **Bruitages** : fabriqués par nous (souffles, impacts, tics), sans problème de droits.
 - **Compétences de motion design** (GitHub, officielles) : `remotion-dev/skills`, `heygen-com/hyperframes` (le propriétaire accepte la note d'utilisation à HeyGen), `LottieFiles/motion-design-skill`.

@@ -1,0 +1,14 @@
+{
+  "name": "ripplextv-remotion",
+  "private": true,
+  "description": "Modèles vidéo RippleXTV en Remotion (installé le 18.12.2026).",
+  "scripts": {
+    "rendu": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  }
+}
