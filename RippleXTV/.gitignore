@@ -1,0 +1,3 @@
+# Vidéos finies : envoyées au propriétaire, jamais stockées dans le dépôt (décision du 18.12.2026).
+exports/**/*.mp4
+exports/**/*.mov

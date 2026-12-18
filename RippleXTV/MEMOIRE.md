@@ -154,6 +154,12 @@ d'environ 13 % → `luminosite` 1,35 ≈ +20 % sur la source. Typographie : espa
 Trop tard. ») ; **le titre de l'œuvre est caché** (vidéo, description, mots-dièse) pour que les gens le demandent en commentaire ;
 on répond aux commentaires, puis on épingle. Le carton final : question + X + signature (pas de titre).
 
+## Stockage (18.12)
+
+**Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
+propriétaire à la livraison ; pour en refaire une, on relance son rendu depuis `work/` (sources, plans, scripts restent suivis).
+Les anciennes restent dans l'historique git (pas de réécriture de l'historique).
+
 ## Livré
 
 - 23.10.2026 : carrousels Coen, Minotaure, Moulin (`exports/2026-10-23_carrousels/`).
