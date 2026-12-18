@@ -193,8 +193,8 @@ Idée à garder : décider avant de publier quels commentaires on veut voir. →
   listes de lecture comme si c'était ça RippleXTV ». **Règle renforcée : un texte qui présente la marque (bio, canal, charte) part des
   fondations (mission, regard, ton, promesse de confiance), jamais des vidéos récentes, des rubriques ni des listes de lecture.**
   Accroche testée sur l'image WhatsApp v02 (proposée par Kimi, 18.12) : « Il y a ce qu'on regarde. Et ce qui reste. » ; bio TikTok proposée :
-  « Des films et des séries qui restent. / Connus ou oubliés, d'ici ou d'ailleurs. » (75 caractères). Identifiant TikTok : **@ripplextv.france**
-  (avec un point ; « Ripplextv_France » est le nom affiché, pas l'identifiant). Signature encore à choisir (candidates : « L'empreinte cinématographique », « Pas seulement quoi regarder. Pourquoi ça reste. »,
+  « Des films et des séries qui restent. / Connus ou oubliés, d'ici ou d'ailleurs. » (ancienne proposition à 80 caractères, remplacée par la bio v02). Identifiant TikTok : **@ripplextv.france**
+  (avec un point ; « Ripplextv_France » est le nom affiché, pas l'identifiant). **Signature validée le 18.12 : « Il y a ce qu'on regarde. Et ce qui reste. »** (mot pour mot, remplace « L'empreinte cinématographique » ; voir `brand/decisions.md`). Bio TikTok : `brand/bios.md` v02 (limite TikTok : 160 caractères, pas 80). Anciennes candidates (écartées : « L'empreinte cinématographique », « Pas seulement quoi regarder. Pourquoi ça reste. »,
   « Au-delà de la note » — cette dernière déconseillée : elle ramène la marque aux notes). Graphie recommandée : RippleXTV.
 
 - 17.12 : **aucune vidéo faite depuis le 13.12 n'a dépassé 200 vues.** Vérification du compte passée ; **2 vidéos « restreintes et

@@ -9,6 +9,7 @@ Décisions prises avec le propriétaire, à intégrer dans la réécriture de la
 | 2026-10-22 | Avatar principal : **X blanc sur noir**. Variante : X noir sur cobalt. | Modifie §5.3. |
 | 2026-10-22 | Une version officielle **sur fond clair** existe (presse, documents). | Exception à §3.3. |
 | 2026-12-14 | Variante d'avatar **X noir sur cobalt retirée** : un seul avatar, X blanc sur noir. Le cobalt est réservé aux numéros des classements. | Charte v3, sections Logo et Couleurs. |
+| 2026-12-18 | **Signature unique : « Il y a ce qu'on regarde. Et ce qui reste. »** Toujours mot pour mot. Remplace « L'empreinte cinématographique » (retirée). À côté, une phrase descriptive qui peut varier (« Des films et des séries à découvrir ou redécouvrir. Connus ou oubliés, d'ici ou d'ailleurs. »). Aucune autre accroche en parallèle. Graphie : **RippleXTV**. | Charte v3 : signature, bios, en-têtes de carrousels, fins de vidéo (logo + signature). |
 
 ## Points ouverts
 
