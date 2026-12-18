@@ -50,7 +50,7 @@ const PLANS: Plan[] = [
   {
     nom: 'Accroche', de: 0, a: 3.7, src: 42.5, vitesse: 1.7,
     cam: [{ t: 0, cx: 540, cy: 880, s: 0.8 }, { t: 3.7, cx: 540, cy: 1060, s: 0.66 }],
-    etiquette: 'La dernière IA d’OpenAI', titre: ['GPT-6.3', 'gratuit.'], taille: 108,
+    etiquette: 'La dernière IA d’OpenAI', titre: ['GPT-6.3 Astra', 'gratuit.'], taille: 108,
   },
   {
     nom: 'arena.ai', de: 3.7, a: 5.7, src: 2.0, vitesse: 1,
@@ -87,7 +87,7 @@ const PLANS: Plan[] = [
     nom: 'Attention', de: 17.9, a: 19.4, src: 48.6, vitesse: 0.1,
     cam: [{ t: 0, cx: 540, cy: 980, s: 0.74 }, { t: 1.5, cx: 540, cy: 960, s: 0.78 }],
     voile: true,
-    etiquette: 'Attention', titre: ['Rien de', 'personnel.'], sous: 'Ce n’est pas l’application ChatGPT.',
+    etiquette: 'Attention', titre: ['Rien de', 'personnel.'], sous: 'Ce n’est pas le site d’OpenAI.',
   },
 ];
 
@@ -95,9 +95,9 @@ const PLANS: Plan[] = [
 const D = 2.9;
 const MOTS: [string, number, number?, boolean?][] = (
   [
-    ['GPT-6.3', 3.06], ['Astra,', 4.33], ['est', 4.74], ['gratuite', 4.9, 5.26, true], ['jusqu’à', 5.44], ['lundi.', 5.75, 6.13],
+    ['ChatGPT', 3.06, 3.55], ['6.3', 3.55, 4.27], ['Astra,', 4.33], ['est', 4.74], ['gratuite', 4.9, 5.26, true], ['jusqu’à', 5.44], ['lundi.', 5.75, 6.13],
     ['Allez', 6.69], ['sur', 6.95], ['arena.ai.', 7.21, 8.15, true],
-    ['En', 8.72], ['bas,', 8.9], ['choisissez', 9.2, 9.85], ['gpt-6.3-astra-medium.', 10.01, 12.39, true],
+    ['En', 8.72], ['bas,', 8.9], ['choisissez', 9.2, 9.85], ['ChatGPT', 10.01, 10.6], ['6.3', 10.6, 11.41], ['Astra', 11.6, 11.95, true], ['Medium.', 11.95, 12.39, true],
     ['Posez', 13.06], ['votre', 13.4], ['question :', 13.66, 14.13], ['un', 14.28], ['message', 14.4], ['pour', 14.8], ['vos', 15.0],
     ['clients,', 15.2, 15.8], ['une', 15.86], ['lettre,', 16.1, 16.4], ['un', 16.46], ['devoir.', 16.65, 17.09],
     ['C’est', 17.27], ['gratuit', 17.45, undefined, true], ['jusqu’au', 17.9], ['lundi', 18.26], ['21', 18.58], ['décembre', 18.85, 19.3],
