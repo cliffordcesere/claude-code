@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import {Essai} from './Essai';
 import {AvatarEssai} from './Avatar';
 import {ChatEssai} from './Chat';
+import {ChatMascotte} from './ChatMascotte';
 import {LaScene, calculerDuree} from './LaScene';
 import type {ScèneProps} from './LaScene';
 
@@ -10,6 +11,7 @@ const exemple: ScèneProps = {video: '', titre: 'Titre', rubrique: 'La scène', 
 
 export const Racine: React.FC = () => (
   <>
+    <Composition id="ChatMascotte" component={ChatMascotte} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="ChatEssai" component={ChatEssai} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="AvatarEssai" component={AvatarEssai} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="Essai" component={Essai} durationInFrames={90} fps={30} width={1080} height={1920} />

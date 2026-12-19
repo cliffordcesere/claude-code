@@ -170,6 +170,14 @@ vectoriel fait main, génération d'images payante → **décision : rester en v
 paupière qui plisse), collier cyan, médaille au X officiel, oreilles et moustaches qui bougent, queue qui balaie, bouche « ω » qui
 s'ouvre avec crocs, mêmes 5 expressions et effets manga, sauts. En attente du retour.
 
+**Mascotte retenue (19.12) : chat noir en hoodie, illustration générée par le propriétaire** (`assets/avatar/chat_source_v01.png`,
+1024 × 1536 ; elle lui appartient). Logos effacés (couronne → X officiel, swoosh et marques des baskets) et détourage :
+`work/avatar/nettoyage.py` → `chat_net_v01.png`, `chat_detoure_v01.png`. Calques animables (`work/avatar/calques.py`) : corps,
+tête (pivot 540,262), queue (pivot 372,870). Animation « marionnette » : `remotion/src/ChatMascotte.tsx` (composition
+`ChatMascotte`) — bonds, balancement, tête qui penche, queue qui balaie, paupières (clignement, regard plissé), bouche qui s'ouvre
+sur la voix (visèmes), effets manga ; ≈ 600 px de haut. Repères du visage dans le cadre d'origine : yeux (495,167) et (591,195),
+bouche (545,245). Limites : le bras tendu ne bouge pas ; léger liseré clair sur le contour de la tête.
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
