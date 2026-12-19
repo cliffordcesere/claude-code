@@ -183,7 +183,17 @@ poses dans Remotion selon le texte. **5 poses reçues (19.12)** (planche 1254 ×
 bras croisés, doigt levé, mains dans les poches, main au menton, haussement d'épaules. `work/avatar/poses.py` → une image détourée par
 pose (`assets/avatar/chat_pose_<nom>_v01.png`, ≈ 620 px de haut, taille d'affichage) : swooshs peints en noir, étiquettes des
 languettes fondues, X officiel sur la poitrine. Les baskets restent un modèle reconnaissable (forme), sans logo.
-**Nom proposé par le propriétaire : Lucie ou Lucy** (son chat noir Lucifer, surnommé Lucie) — mon avis : Lucie. Non tranché.
+**Nom décidé le 19.12 : Lucie, « elle »** (c'est une femelle ; son nom vient de Lucifer, le chat du propriétaire ; Lucifer reste un
+clin d'œil discret). Section « Mascotte : Lucie » ajoutée à la charte. **Voix de Lucie** : féminine, drôle, sarcastique, à choisir
+dans la bibliothèque ElevenLabs (le compte gratuit ne peut pas l'utiliser par l'API : le propriétaire génère dans l'appli).
+Extraits français envoyés le 19.12 (`work/avatar/voix-lucie/`) : Charlotte (accent du Sud, « comédie », 1TLYDjqJQ2RtnaajKcoY),
+Awa (Afrique de l'Ouest, enjouée, EXSbulqzBlzMUWQhag8z), Agathe (grave, théâtrale, kuhfKSumgV0xTgtZhfIY), Sylvie (grave, sûre d'elle,
+parisienne, kwluiD8dM3kyU2lZqMbf), Rose (jeune, parisienne, réseaux sociaux, Eesh1YeUfxPcrjBtqr3X).
+**Prochaine vidéo proposée (19.12) : « La bola negra »** (Los Javis), premier test de Lucie. Faits trouvés (à revérifier avant le
+texte) : sortie en France le 16.12.2026 (ELLE, Wikipédia ; distributeur Le Pacte) ; en Espagne depuis le 25.09.2026, plus grosse recette
+de 2026 (40,5 M€, 5,9 M de spectateurs, Infobae) ; prix de la mise en scène à Cannes 2026 ; présélectionné aux Oscars dans 5 catégories
+(15.12) ; Guitarricadelafuente (premier rôle), Miguel Bernardeau, Carlos González, Milo Quifes, Lola Dueñas, Penélope Cruz (deux numéros
+de cabaret), Glenn Close ; d'après une pièce inachevée de Lorca. Netflix aurait les droits hors d'Espagne (Infobae) : à éclaircir.
 
 ## Stockage (18.12)
 
