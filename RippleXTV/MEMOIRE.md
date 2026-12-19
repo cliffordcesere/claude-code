@@ -154,6 +154,16 @@ d'environ 13 % → `luminosite` 1,35 ≈ +20 % sur la source. Typographie : espa
 proposées par Kimi : une accroche ne désigne pas un coupable) ; **le titre de l'œuvre est caché** (vidéo, description, mots-dièse) pour que les gens le demandent en commentaire ;
 on répond aux commentaires, puis on épingle. Le carton final : question + X + signature (pas de titre).
 
+## Avatar (19.12) — prototype
+
+Idée du propriétaire : un avatar **style manga** qui bouge, se déplace, réagit et parle avec la voix off (pas coincé dans un coin).
+Choix : **silhouette encapuchonnée**, visage dans l'ombre (anonymat), deux reflets cyan pour les yeux, bas du visage éclairé qui parle,
+X officiel sur la poitrine. Pas de faux humain réaliste (confiance, étiquetage IA, abonnements). Réservé aux vidéos avec voix off.
+Prototype v01 (10 s, voix Black Doves) : `remotion/src/Avatar.tsx` (composition `AvatarEssai`), bouche synchronisée par
+`remotion/scripts/visemes.py` (caractères alignés par ElevenLabs → formes A, O, E, M, F, C, repos) ; entrée avec lignes de vitesse,
+geste du doigt et traits d'exclamation sur « détestent », haussement d'épaules, déplacement sur « Londres », regard plissé sur « parfaite ».
+En attente du retour du propriétaire.
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
