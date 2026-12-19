@@ -164,6 +164,12 @@ Prototype v01 (10 s, voix Black Doves) : `remotion/src/Avatar.tsx` (composition 
 geste du doigt et traits d'exclamation sur « détestent », haussement d'épaules, déplacement sur « Londres », regard plissé sur « parfaite ».
 Retour sur v01 : « pas encore notre avatar », garder la base, plus anime et expressif, trop grand. **v02** : cape effilée aux bords déchirés qui flottent, écharpe cyan, capuche pointue rabattue, menton pointu, 5 expressions (neutre, fier, gêné, malin, surpris : yeux en arc, paupières mi-closes, sourire en coin avec croc), effets manga (« ! », goutte de sueur, éclat, onde d'impact, petit saut), ~500 px de haut (pieds à y 1440). En attente du retour.
 
+Retour sur v02 : il voulait un rendu type illustration manga (images IA détaillées, exemple « Kai Musculation ») ; trop riche pour du
+vectoriel fait main, génération d'images payante → **décision : rester en vectoriel, plus réaliste, et passer à un chat**.
+**Chat v01** (`remotion/src/Chat.tsx`, composition `ChatEssai`) : chat noir assis, yeux cyan à pupille fendue (ronde quand surpris,
+paupière qui plisse), collier cyan, médaille au X officiel, oreilles et moustaches qui bougent, queue qui balaie, bouche « ω » qui
+s'ouvre avec crocs, mêmes 5 expressions et effets manga, sauts. En attente du retour.
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
