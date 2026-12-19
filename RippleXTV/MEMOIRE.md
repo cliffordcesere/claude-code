@@ -177,6 +177,9 @@ tête (pivot 540,262), queue (pivot 372,870). Animation « marionnette » : `rem
 `ChatMascotte`) — bonds, balancement, tête qui penche, queue qui balaie, paupières (clignement, regard plissé), bouche qui s'ouvre
 sur la voix (visèmes), effets manga ; ≈ 600 px de haut. Repères du visage dans le cadre d'origine : yeux (495,167) et (591,195),
 bouche (545,245). Limites : le bras tendu ne bouge pas ; léger liseré clair sur le contour de la tête.
+**Validée par le propriétaire le 19.12 (« Oui c'est lui »).** Il génère d'autres poses (même chat, même tenue, fond blanc uni,
+sans logos, bouche fermée, yeux ouverts, même cadrage plein pied) ; pour chacune : nettoyage.py + calques.py, puis alternance des
+poses dans Remotion selon le texte. Nom et caractère de la mascotte : à décider.
 
 ## Stockage (18.12)
 
