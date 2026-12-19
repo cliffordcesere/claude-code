@@ -179,7 +179,11 @@ sur la voix (visèmes), effets manga ; ≈ 600 px de haut. Repères du visage da
 bouche (545,245). Limites : le bras tendu ne bouge pas ; léger liseré clair sur le contour de la tête.
 **Validée par le propriétaire le 19.12 (« Oui c'est lui »).** Il génère d'autres poses (même chat, même tenue, fond blanc uni,
 sans logos, bouche fermée, yeux ouverts, même cadrage plein pied) ; pour chacune : nettoyage.py + calques.py, puis alternance des
-poses dans Remotion selon le texte. Nom et caractère de la mascotte : à décider.
+poses dans Remotion selon le texte. **5 poses reçues (19.12)** (planche 1254 × 1254, `assets/avatar/chat_poses_planche_v01.png`, identique au fichier Drive) :
+bras croisés, doigt levé, mains dans les poches, main au menton, haussement d'épaules. `work/avatar/poses.py` → une image détourée par
+pose (`assets/avatar/chat_pose_<nom>_v01.png`, ≈ 620 px de haut, taille d'affichage) : swooshs peints en noir, étiquettes des
+languettes fondues, X officiel sur la poitrine. Les baskets restent un modèle reconnaissable (forme), sans logo.
+**Nom proposé par le propriétaire : Lucie ou Lucy** (son chat noir Lucifer, surnommé Lucie) — mon avis : Lucie. Non tranché.
 
 ## Stockage (18.12)
 
