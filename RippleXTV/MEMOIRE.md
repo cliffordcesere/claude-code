@@ -162,7 +162,7 @@ X officiel sur la poitrine. Pas de faux humain réaliste (confiance, étiquetage
 Prototype v01 (10 s, voix Black Doves) : `remotion/src/Avatar.tsx` (composition `AvatarEssai`), bouche synchronisée par
 `remotion/scripts/visemes.py` (caractères alignés par ElevenLabs → formes A, O, E, M, F, C, repos) ; entrée avec lignes de vitesse,
 geste du doigt et traits d'exclamation sur « détestent », haussement d'épaules, déplacement sur « Londres », regard plissé sur « parfaite ».
-En attente du retour du propriétaire.
+Retour sur v01 : « pas encore notre avatar », garder la base, plus anime et expressif, trop grand. **v02** : cape effilée aux bords déchirés qui flottent, écharpe cyan, capuche pointue rabattue, menton pointu, 5 expressions (neutre, fier, gêné, malin, surpris : yeux en arc, paupières mi-closes, sourire en coin avec croc), effets manga (« ! », goutte de sueur, éclat, onde d'impact, petit saut), ~500 px de haut (pieds à y 1440). En attente du retour.
 
 ## Stockage (18.12)
 
