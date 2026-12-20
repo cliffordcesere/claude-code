@@ -194,6 +194,10 @@ texte) : sortie en France le 16.12.2026 (ELLE, Wikipédia ; distributeur Le Pact
 de 2026 (40,5 M€, 5,9 M de spectateurs, Infobae) ; prix de la mise en scène à Cannes 2026 ; présélectionné aux Oscars dans 5 catégories
 (15.12) ; Guitarricadelafuente (premier rôle), Miguel Bernardeau, Carlos González, Milo Quifes, Lola Dueñas, Penélope Cruz (deux numéros
 de cabaret), Glenn Close ; d'après une pièce inachevée de Lorca. Netflix aurait les droits hors d'Espagne (Infobae) : à éclaircir.
+**Revérifié le 20.12** : France en salles le 16.12 par Le Pacte (Allociné, Pathé, Unifrance) ; Netflix seulement aux États-Unis et au
+Canada (depuis le 02.12), pas en France ; shortlists Oscars du 15.12 confirmées (5 catégories), nominations le 21.01.2027. Bande-annonce
+reçue (`work/videos/2026-12-20_la-bola-negra/`, VO espagnole) : zones à éviter (laurier, cartons, citations de presse dès ~1:42, logo
+« original M+ » et bloc de logos à la fin) dans `notes.md`. L'audio TikTok de référence envoyé le 20.12 ne contient aucune parole.
 
 ## Stockage (18.12)
 
