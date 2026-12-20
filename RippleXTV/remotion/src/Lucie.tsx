@@ -26,7 +26,7 @@ const FORMES: Record<string, Forme> = {
 // yeux (centres), bouche (centre, échelle par rapport à la marionnette d'après l'écart des yeux, inclinaison de la tête).
 type DonneesPose = {
   w: number; h: number; pieds: number; haut: number; yeux: number; cou: [number, number]; queue?: [number, number] | null;
-  oeils: [number, number][]; bouche: {x: number; y: number; k: number; rot: number}; calques: boolean;
+  oeils: [number, number][]; bouche: {x: number; y: number; k: number; rot: number} | null; calques: boolean;   // bouche null : pose de réaction, pas de bouche animée
 };
 const POSES: Record<string, DonneesPose> = {
   'bras-croises': {w: 360, h: 622, pieds: 619, haut: 2, yeux: 184, cou: [184, 108], queue: [108, 395], oeils: [[164, 73.5], [204, 73.5]], bouche: {x: 185, y: 98, k: 0.4, rot: 0}, calques: true},
@@ -118,9 +118,11 @@ export const Lucie: React.FC<{e: EtatLucie; id: string}> = ({e, id}) => {
             {p.oeils.map(([cx, cy], i) => (
               <Paupiere key={i} id={`${id}-o${i}`} cx={cx} cy={cy} rx={11} ry={8} rot={0} ferme={e.ferme} trait={1.5} />
             ))}
-            <g transform={`translate(${p.bouche.x} ${p.bouche.y}) rotate(${p.bouche.rot}) scale(${p.bouche.k})`}>
-              <Bouche b={e.b} />
-            </g>
+            {p.bouche ? (
+              <g transform={`translate(${p.bouche.x} ${p.bouche.y}) rotate(${p.bouche.rot}) scale(${p.bouche.k})`}>
+                <Bouche b={e.b} />
+              </g>
+            ) : null}
           </svg>
         </div>
       </div>

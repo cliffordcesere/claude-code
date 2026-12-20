@@ -18,9 +18,14 @@ from PIL import Image, ImageDraw
 PLANCHES = [
     ("assets/avatar/chat_poses_planche2a_v01.png", 0.62, [None, "mains-jointes", None, None, "montre"]),
     ("assets/avatar/chat_poses_planche2b_v01.png", 0.6, ["mi-haussement", "bras-se-croisent", None, None, "montre-mi"]),
+    # Planche 3 (expressions, 20.12) : deux versions générées ; on garde la meilleure de chaque expression.
+    ("assets/avatar/chat_poses_planche3a_v01.png", 0.645, ["surprise", "fou-rire", None, "pop-corn", None]),
+    ("assets/avatar/chat_poses_planche3b_v01.png", 1.0, [None, None, "consterne", None, "applaudit"]),
 ]
+# Poses de réaction : pas de bouche animée par-dessus (fou rire bouche ouverte, pop-corn la patte devant la bouche).
+SANS_BOUCHE = {"fou-rire", "pop-corn"}
 # Poses tenues longtemps : découpées en calques (queue : boîte relevée sur la planche de contrôle, en coordonnées de la pose).
-CALQUES = {"mains-jointes": None, "montre": None}
+CALQUES = {"mains-jointes": None, "montre": None, "surprise": None, "consterne": None, "pop-corn": None, "applaudit": None}
 X_MONO = "assets/logos/RXTV_monogramme_blanc_v01.png"
 
 
@@ -100,9 +105,22 @@ for chemin, echelle, noms in PLANCHES:
         # Yeux : pixels cyan (bleu et vert forts, rouge faible).
         cyan = (p[..., 2] > 150) & (p[..., 1] > 130) & (p[..., 0] < 110)
         cy_, cx_ = np.nonzero(cyan)
-        mid = np.median(cx_)
-        g, d_ = (cx_ < mid), (cx_ >= mid)
-        oeils = [(float(cx_[g].mean()), float(cy_[g].mean())), (float(cx_[d_].mean()), float(cy_[d_].mean()))]
+        oeils = None
+        if len(cx_) > 30:
+            mid = np.median(cx_)
+            g, d_ = (cx_ < mid), (cx_ >= mid)
+            oeils = [(float(cx_[g].mean()), float(cy_[g].mean())), (float(cx_[d_].mean()), float(cy_[d_].mean()))]
+            if math.dist(*oeils) < 15:
+                oeils = None
+        if oeils is None:
+            # Yeux fermés (fou rire) : estimés d'après la tête (le haut du personnage, oreilles comprises).
+            noir = l < 80
+            yh = np.argmax(noir.any(axis=1))
+            haut_tete = noir[yh:yh + int(0.13 * h)]
+            xs_t = np.nonzero(haut_tete.any(axis=0))[0]
+            cxh, e0 = (xs_t.min() + xs_t.max()) / 2, 0.06 * h
+            oeils = [(cxh - e0 / 2, yh + 0.12 * h), (cxh + e0 / 2, yh + 0.12 * h)]
+            print(f"  {nom} : yeux non visibles, position estimée")
         ecart = math.dist(*oeils)
         rot = math.degrees(math.atan2(oeils[1][1] - oeils[0][1], oeils[1][0] - oeils[0][0]))
         mx, my = (oeils[0][0] + oeils[1][0]) / 2, (oeils[0][1] + oeils[1][1]) / 2
@@ -143,7 +161,7 @@ for chemin, echelle, noms in PLANCHES:
         cou = (mx, my + 0.86 * ecart)
         info = {"w": w, "h": h, "pieds": int(ys.max()), "haut": int(ys.min()), "yeux": round(mx, 1),
                 "cou": [round(cou[0], 1), round(cou[1], 1)], "oeils": [[round(x, 1), round(y, 1)] for x, y in oeils],
-                "bouche": {"x": round(mx + 0.02 * ecart, 1), "y": round(my + 0.65 * ecart, 1), "k": round(ecart / 100, 3), "rot": round(rot, 1)},
+                "bouche": None if nom in SANS_BOUCHE else {"x": round(mx + 0.02 * ecart, 1), "y": round(my + 0.65 * ecart, 1), "k": round(ecart / 100, 3), "rot": round(rot, 1)},
                 "calques": nom in CALQUES}
         if nom in CALQUES:
             e = ecart
