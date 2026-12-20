@@ -200,6 +200,8 @@ reçue (`work/videos/2026-12-20_la-bola-negra/`, VO espagnole) : zones à évite
 « original M+ » et bloc de logos à la fin) dans `notes.md`. L'audio TikTok de référence envoyé le 20.12 ne contient aucune parole.
 **Voix de Lucie (20.12)** : le propriétaire la crée lui-même (création de voix d'ElevenLabs, dans l'appli ; l'API refuse la création sur le compte gratuit). Description v01 : `work/avatar/voix-lucie/description.md`. Netflix (capture du propriétaire, 19.12) : le film est sur Netflix dans son pays, durée affichée 2 h 39 (2 h 35 selon Allociné).
 
+**ElevenLabs bloqué (20.12)** : « Unusual activity detected, Free Tier access disabled ». Cause la plus probable : nos appels API depuis le conteneur cloud (IP de proxy partagée avec d'autres comptes gratuits). L'aide ElevenLabs dit que le support ne peut rien débloquer ; seuls un abonnement payant ou une autre IP non signalée lèvent le blocage. **Règle : plus aucun appel à l'API ElevenLabs depuis le cloud tant que le compte est gratuit.** Ne pas créer d'autre compte gratuit (c'est ce que le filtre détecte). Rappel : le plan gratuit n'a pas de licence commerciale (attribution exigée) ; Starter l'inclut (1 $ le 1er mois puis 6 $/mois selon la page tarifs).
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
