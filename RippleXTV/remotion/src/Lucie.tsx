@@ -1,0 +1,124 @@
+import {Img, interpolate, staticFile} from 'remotion';
+
+// Lucie, la mascotte RippleXTV (chat noir en hoodie, « elle »). Deux rendus qui se relaient :
+// - la marionnette (calques corps / tête / queue du dessin debout, paupières et bouche animées) ;
+// - les 5 poses (images fixes détourées), avec la même bouche posée par-dessus.
+// La tête reste au même endroit d'un rendu à l'autre : le changement de pose se fait « sur place », avec un petit bond.
+
+export const ECHELLE = 0.42;     // marionnette : ≈ 636 px de haut à l'écran
+export const PIEDS = 1515;       // bas des baskets dans le cadre d'origine (1024 × 1536)
+const TETE_X = 543;              // milieu des yeux dans le cadre d'origine
+const HAUTEUR = 636;             // hauteur de Lucie à l'écran, poses comprises
+
+type Forme = {w: number; h: number};
+export type Cle = {t: number; f: string};
+export type NomPose = 'bras-croises' | 'doigt-leve' | 'mains-poches' | 'main-menton' | 'haussement';
+
+const FORMES: Record<string, Forme> = {
+  R: {w: 30, h: 0}, A: {w: 40, h: 24}, O: {w: 26, h: 20}, E: {w: 44, h: 12}, M: {w: 32, h: 0}, F: {w: 36, h: 6}, C: {w: 34, h: 10},
+};
+
+// Poses (work/avatar/poses.py) : taille de l'image, bas des pieds, haut de la tête, milieu des yeux (x),
+// bouche (centre, échelle par rapport à la marionnette d'après l'écart des yeux, inclinaison de la tête).
+const POSES: Record<NomPose, {w: number; h: number; pieds: number; haut: number; yeux: number; bouche: {x: number; y: number; k: number; rot: number}}> = {
+  'bras-croises': {w: 360, h: 622, pieds: 619, haut: 2, yeux: 184, bouche: {x: 185, y: 98, k: 0.4, rot: 0}},
+  'doigt-leve': {w: 320, h: 622, pieds: 616, haut: 3, yeux: 148, bouche: {x: 148.5, y: 102, k: 0.41, rot: -2}},
+  'mains-poches': {w: 320, h: 622, pieds: 621, haut: 2, yeux: 132, bouche: {x: 132, y: 101, k: 0.4, rot: -2}},
+  'main-menton': {w: 330, h: 632, pieds: 623, haut: 0, yeux: 131, bouche: {x: 132, y: 101.5, k: 0.42, rot: -4}},
+  'haussement': {w: 450, h: 632, pieds: 625, haut: 0, yeux: 211, bouche: {x: 214, y: 98, k: 0.42, rot: -6}},
+};
+
+// Forme de la bouche à l'instant t (visèmes), ouverte selon le volume réel de la voix (0 à 1).
+export const bouche = (cles: Cle[], t: number, niveau: number): Forme => {
+  let i = cles.findIndex((c) => c.t > t) - 1;
+  if (i < -1) i = cles.length - 1;
+  let f = FORMES.R;
+  if (i >= 0) {
+    const a = FORMES[cles[i].f];
+    const n = cles[i + 1];
+    if (!n) f = a;
+    else {
+      const k = interpolate(t, [n.t - 0.05, n.t], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+      const b = FORMES[n.f];
+      f = {w: a.w + (b.w - a.w) * k, h: a.h + (b.h - a.h) * k};
+    }
+  }
+  const ouvre = niveau < 0.06 ? 0 : Math.min(1, niveau * 1.5);
+  return {w: f.w, h: Math.max(f.h, niveau > 0.3 ? 8 : 0) * ouvre};
+};
+
+const Bouche: React.FC<{b: Forme}> = ({b}) =>
+  b.h > 2 ? (
+    <>
+      <path d={`M ${-b.w / 2} 0 Q 0 -4 ${b.w / 2} 0 Q ${b.w / 2 - 2} ${b.h} 0 ${b.h + 3} Q ${-b.w / 2 + 2} ${b.h} ${-b.w / 2} 0 Z`} fill="#2b0a0e" stroke="#000" strokeWidth={3} strokeLinejoin="round" />
+      {b.h > 10 ? <ellipse cx={0} cy={b.h - 2} rx={b.w / 3.6} ry={b.h / 5} fill="#b9566a" /> : null}
+      {b.h > 6 ? (
+        <>
+          <path d={`M ${-b.w / 2 + 4} 1 l 4 9 l 4 -8 Z`} fill="#F0F2F5" />
+          <path d={`M ${b.w / 2 - 4} 1 l -4 9 l -4 -8 Z`} fill="#F0F2F5" />
+        </>
+      ) : null}
+    </>
+  ) : null;
+
+const Paupiere: React.FC<{cx: number; cy: number; rx: number; ry: number; rot: number; ferme: number; id: string}> = ({cx, cy, rx, ry, rot, ferme, id}) =>
+  ferme <= 0.01 ? null : (
+    <g transform={`rotate(${rot} ${cx} ${cy})`}>
+      <clipPath id={id}>
+        <ellipse cx={cx} cy={cy} rx={rx + 3} ry={ry + 3} />
+      </clipPath>
+      <rect x={cx - rx - 4} y={cy - ry - 4} width={2 * rx + 8} height={(2 * ry + 8) * ferme} fill="#0d0d0f" clipPath={`url(#${id})`} />
+      <path d={`M ${cx - rx} ${cy - ry + 2 * ry * ferme} Q ${cx} ${cy - ry + 2 * ry * ferme + 5} ${cx + rx} ${cy - ry + 2 * ry * ferme}`} stroke="#000" strokeWidth={3} fill="none" opacity={ferme < 0.98 ? 1 : 0} />
+    </g>
+  );
+
+export type EtatLucie = {
+  x: number;          // abscisse de la tête à l'écran
+  sol: number;        // ordonnée des pieds à l'écran
+  ecrase: number;     // écrasement vertical (1 = normal)
+  corps: number;      // inclinaison du corps (degrés)
+  tete: number;       // inclinaison de la tête (degrés, marionnette)
+  queue: number;      // balancement de la queue (degrés, marionnette)
+  ferme: number;      // paupières (0 ouvert, 1 fermé ; marionnette)
+  b: Forme;           // bouche
+  pose: NomPose | null;
+};
+
+export const Lucie: React.FC<{e: EtatLucie}> = ({e}) => {
+  if (e.pose) {
+    const p = POSES[e.pose];
+    const s = HAUTEUR / (p.pieds - p.haut);
+    return (
+      <div style={{position: 'absolute', left: e.x - p.yeux, top: e.sol - p.pieds, width: p.w, height: p.h,
+        transform: `scale(${s}, ${s * e.ecrase}) rotate(${e.corps}deg)`, transformOrigin: `${p.yeux}px ${p.pieds}px`}}>
+        <Img src={staticFile(`assets/avatar/chat_pose_${e.pose}_v01.png`)} style={{position: 'absolute', inset: 0}} />
+        <svg width={p.w} height={p.h} style={{position: 'absolute', inset: 0}}>
+          <g transform={`translate(${p.bouche.x} ${p.bouche.y}) rotate(${p.bouche.rot}) scale(${p.bouche.k})`}>
+            <Bouche b={e.b} />
+          </g>
+        </svg>
+      </div>
+    );
+  }
+  const gauche = e.x - (TETE_X - 512) * ECHELLE - 512;
+  return (
+    <div style={{position: 'absolute', left: gauche, top: e.sol - PIEDS, width: 1024, height: 1536,
+      transform: `scale(${ECHELLE}, ${ECHELLE * e.ecrase}) rotate(${e.corps}deg)`, transformOrigin: `512px ${PIEDS}px`}}>
+      <Img src={staticFile('assets/avatar/chat_queue_v01.png')} style={{position: 'absolute', inset: 0, transform: `rotate(${e.queue}deg)`, transformOrigin: '372px 870px'}} />
+      <Img src={staticFile('assets/avatar/chat_corps_v01.png')} style={{position: 'absolute', inset: 0}} />
+      <div style={{position: 'absolute', inset: 0, transform: `rotate(${e.tete}deg)`, transformOrigin: '540px 262px'}}>
+        <Img src={staticFile('assets/avatar/chat_tete_v01.png')} style={{position: 'absolute', inset: 0}} />
+        <svg width={1024} height={1536} style={{position: 'absolute', inset: 0}}>
+          <Paupiere id="pg" cx={495} cy={167} rx={27} ry={19} rot={8} ferme={e.ferme} />
+          <Paupiere id="pd" cx={591} cy={195} rx={23} ry={14} rot={-6} ferme={e.ferme} />
+          <g transform="translate(545 245)">
+            <Bouche b={e.b} />
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
+};
+
+// Centre de la tête à l'écran (pour placer les effets manga).
+export const centreTete = (e: EtatLucie) => ({x: e.x, y: e.sol - (HAUTEUR - 90) * e.ecrase});

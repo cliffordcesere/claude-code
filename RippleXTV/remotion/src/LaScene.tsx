@@ -13,16 +13,16 @@ export type ScèneProps = {
 };
 
 export const SIGNATURE = "Il y a ce qu'on regarde. Et ce qui reste.";
-const C = {abyss: '#08090C', blanc: '#F0F2F5', cyan: '#00D2FF', gris: '#8B949E', corps: '#D5D9DF'};
-const polices = `
+export const C = {abyss: '#08090C', blanc: '#F0F2F5', cyan: '#00D2FF', gris: '#8B949E', corps: '#D5D9DF'};
+export const polices = `
 @font-face { font-family: "Syne"; font-weight: 700; src: url(${staticFile('assets/fonts/syne-latin-700-normal.woff')}) format("woff"); }
 @font-face { font-family: "Syne"; font-weight: 700; src: url(${staticFile('assets/fonts/syne-latin-ext-700-normal.woff')}) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
 @font-face { font-family: "Inter"; font-weight: 600; src: url(${staticFile('assets/fonts/inter-latin-600-normal.woff')}) format("woff"); }
 @font-face { font-family: "Inter"; font-weight: 600; src: url(${staticFile('assets/fonts/inter-latin-ext-600-normal.woff')}) format("woff"); unicode-range: U+0100-024F, U+0152-0153; }
 @font-face { font-family: "Space Mono"; src: url(${staticFile('assets/fonts/space-mono-latin-400-normal.woff')}) format("woff"); }`;
 // Typographie française : espace insécable avant ? ! : ; (évite un « ? » seul en fin de ligne).
-const fr = (x: string) => x.replace(/ ([?!:;])/g, '\u00a0$1');
-const ombre = '0 3px 14px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.9)';
+export const fr = (x: string) => x.replace(/ ([?!:;])/g, '\u00a0$1');
+export const ombre = '0 3px 14px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.9)';
 
 export const calculerDuree: CalculateMetadataFunction<ScèneProps> = ({props}) => ({
   durationInFrames: Math.round((props.dureeVideo + props.dureeCarte) * 30),
@@ -75,7 +75,7 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
   );
 };
 
-const Carte: React.FC<ScèneProps> = (p) => {
+export const Carte: React.FC<Pick<ScèneProps, 'titre' | 'question' | 'afficherTitre'>> = (p) => {
   const f = useCurrentFrame();
   const fondu = interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp'});
   const sig = interpolate(f, [30, 42], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

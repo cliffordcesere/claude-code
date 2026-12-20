@@ -1,0 +1,194 @@
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {CalculateMetadataFunction} from 'remotion';
+import {C, Carte, fr, ombre, polices} from './LaScene';
+import type {Plan, SousTitre} from './LaScene';
+import {Lucie, bouche, centreTete} from './Lucie';
+import type {Cle, EtatLucie, NomPose} from './Lucie';
+
+// Modèle « Lucie » : Lucie commente un film en voix off devant une bande de la bande-annonce.
+// Mise en page (zone sûre TikTok) : en-tête 172 px, bande vidéo 250–970 px, sous-titres à 862 px (une ligne, centrés),
+// Lucie en bas à gauche (tête vers 1 080 px, contour clair pour la détacher du fond), fiches à droite (bord droit ≤ 900 px), carton final.
+export type LucieProps = {
+  video: string; voix: string;
+  fond?: {debut: number; volume: number};          // son de la bande-annonce sous la voix (à partir de « debut » s)
+  plans: Plan[]; sousTitres: SousTitre[]; visemes: Cle[]; niveaux: number[]; passages: [number, number][];
+  poses: {debut: number; fin: number; pose: NomPose}[];
+  fiches: {debut: number; fin: number; etiquette: string; lignes: string[]; grand?: boolean}[];
+  effets: {t: number; type: 'exclamation' | 'impact' | 'eclat' | 'goutte'}[];
+  plisse: [number, number][]; clins: number[]; inclinaisons: {debut: number; fin: number; angle: number}[];
+  question: string; rubrique: string; dureeVideo: number; dureeCarte: number; luminosite?: number;
+};
+
+const BANDE = {haut: 250, h: 720};
+const SOUS_TITRES = 862;   // sur le bas de la bande (dégradé)
+const SOL = 1660;          // pieds de Lucie ; tête et bouche restent au-dessus de 1 440 px
+const XBASE = 290;
+
+export const calculerDureeLucie: CalculateMetadataFunction<LucieProps> = ({props}) => ({
+  durationInFrames: Math.round((props.dureeVideo + props.dureeCarte) * 30),
+});
+
+const doux = (x: number) => x * x * (3 - 2 * x);
+const entre = (t: number, a: number, b: number, fondu = 0.1) =>
+  interpolate(t, [a, a + fondu, b - fondu, b], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+const bond = (t: number, a: number, d: number, h: number) => (t > a && t < a + d ? -Math.sin(((t - a) / d) * Math.PI) * h : 0);
+const atterrit = (t: number, a: number) => Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - a) / 0.2)) * Math.PI));
+
+export const LucieCritique: React.FC<LucieProps> = (p) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = f / fps;
+  const debutCarte = Math.round(p.dureeVideo * fps);
+
+  // --- État de Lucie ---
+  const arrivee = spring({frame: f - 2, fps, config: {damping: 13, mass: 0.55}});
+  const x = interpolate(arrivee, [0, 1], [1300, XBASE]);
+  const pose = p.poses.find((q) => t >= q.debut && t < q.fin);
+  const bornes = p.poses.flatMap((q) => [q.debut, q.fin]).filter((b) => b <= t);
+  const dernier = bornes.length ? Math.max(...bornes) : -10;
+  const parle = p.passages.some(([a, b]) => t >= a - 0.05 && t <= b + 0.05);
+  const balance = parle ? Math.sin(t * Math.PI * 2 * 1.4) * 3 : Math.sin(t * Math.PI * 2 * 0.5) * 2;
+  const saut = bond(t, 0, 0.45, 120) + bond(t, dernier, 0.26, 26);
+  const ecrase = 1 - 0.06 * atterrit(t, 0.45) - 0.05 * atterrit(t, dernier + 0.26);
+  const incl = p.inclinaisons.reduce((s, q) => s + q.angle * doux(entre(t, q.debut, q.fin, 0.2)), 0);
+  const plisse = p.plisse.reduce((s, [a, b]) => Math.max(s, 0.42 * entre(t, a, b, 0.15)), 0);
+  const cligne = p.clins.some((c) => t > c && t < c + 0.12);
+  const niveau = p.niveaux[f] ?? 0;
+  const e: EtatLucie = {
+    x, sol: SOL + balance + saut, ecrase,
+    corps: pose ? 0 : incl * 0.3,
+    tete: incl + (parle ? Math.sin((t - 0.12) * Math.PI * 2 * 1.4) * 1.5 : 0),
+    queue: Math.sin(t * Math.PI * 2 * 0.75) * 9,
+    ferme: cligne ? 1 : plisse,
+    b: bouche(p.visemes, t, niveau),
+    pose: pose ? pose.pose : null,
+  };
+  const tete = centreTete(e);
+  const st = p.sousTitres.find((s) => t >= s.debut && t < s.fin);
+
+  return (
+    <AbsoluteFill style={{backgroundColor: C.abyss, color: C.blanc}}>
+      <style>{polices}</style>
+      <Audio src={staticFile(p.voix)} />
+      {p.fond ? (
+        <Audio src={staticFile(p.video)} startFrom={Math.round(p.fond.debut * fps)}
+          volume={(i) => {
+            const s = i / fps;
+            const fin = p.dureeVideo + p.dureeCarte;
+            return interpolate(s, [0, 0.3, p.dureeVideo - 0.2, p.dureeVideo + 0.3, fin - 0.8, fin], [0, p.fond!.volume, p.fond!.volume, 0.35, 0.35, 0],
+              {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+          }} />
+      ) : null}
+
+      {/* Bande vidéo */}
+      <div style={{position: 'absolute', left: 0, top: BANDE.haut, width: 1080, height: BANDE.h, overflow: 'hidden'}}>
+        {p.plans.map((pl, i) => (
+          <Sequence key={i} from={Math.round(pl.a * fps)} durationInFrames={Math.round((pl.fin - pl.debut) * fps)}>
+            <OffthreadVideo src={staticFile(p.video)} startFrom={Math.round(pl.image * fps)} muted
+              style={{width: 1080, height: BANDE.h, objectFit: 'cover', filter: `brightness(${p.luminosite ?? 1.2}) contrast(1.05) saturate(1.05)`}} />
+          </Sequence>
+        ))}
+      </div>
+      <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.abyss} 0, ${C.abyss} ${BANDE.haut - 10}px, rgba(8,9,12,0) ${BANDE.haut + 70}px, rgba(8,9,12,0) ${BANDE.haut + BANDE.h - 160}px, ${C.abyss} ${BANDE.haut + BANDE.h}px)`}} />
+
+      {/* En-tête */}
+      <div style={{position: 'absolute', left: 64, right: 64, top: 172, display: 'flex', justifyContent: 'space-between',
+        font: '400 30px/1 "Space Mono"', letterSpacing: '.08em', textTransform: 'uppercase', textShadow: ombre}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+          <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{height: 38}} />RippleXTV
+        </div>
+        <div style={{color: C.cyan}}>{p.rubrique}</div>
+      </div>
+
+      {/* Fiches à droite de Lucie */}
+      {p.fiches.map((fi, i) => {
+        if (t < fi.debut || t >= fi.fin || f >= debutCarte) return null;
+        const pop = spring({frame: f - Math.round(fi.debut * fps), fps, config: {damping: 12, mass: 0.5}});
+        const sortie = interpolate(t, [fi.fin - 0.2, fi.fin], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        return (
+          <div key={i} style={{position: 'absolute', left: 500, width: 400, top: 1110, opacity: Math.min(pop, sortie),
+            transform: `translateY(${(1 - pop) * 30}px) scale(${0.9 + 0.1 * pop})`, transformOrigin: 'left top'}}>
+            <div style={{font: '400 26px/1 "Space Mono"', letterSpacing: '.1em', textTransform: 'uppercase', color: C.cyan, marginBottom: 16}}>{fi.etiquette}</div>
+            {fi.lignes.map((l, j) => (
+              <div key={j} style={{font: `700 ${fi.grand ? 76 : 36}px/1.08 Syne`, textTransform: 'uppercase',
+                color: fi.grand && j === fi.lignes.length - 1 ? C.cyan : C.blanc}}>{fr(l)}</div>
+            ))}
+          </div>
+        );
+      })}
+
+      {/* Lucie et ses effets manga */}
+      {f < debutCarte ? (
+        <>
+          <svg width={1080} height={1920} style={{position: 'absolute'}}>
+            {t < 0.6
+              ? Array.from({length: 18}, (_, i) => {
+                  const y = 1100 + ((i * 131) % 520);
+                  const l = 140 + ((i * 89) % 260);
+                  const x0 = x + 140 + ((i * 53) % 160);
+                  return <line key={i} x1={x0} y1={y} x2={x0 + l} y2={y} stroke={C.blanc} strokeWidth={i % 3 === 0 ? 4 : 2} opacity={interpolate(t, [0, 0.4, 0.6], [0.6, 0.6, 0])} />;
+                })
+              : null}
+            {t > 0.42 && t < 0.82 ? (
+              <ellipse cx={x - 20} cy={SOL + 2} rx={interpolate(t, [0.42, 0.82], [50, 200])} ry={interpolate(t, [0.42, 0.82], [7, 22])} fill="none" stroke={C.blanc} strokeWidth={3} opacity={interpolate(t, [0.42, 0.82], [0.7, 0])} />
+            ) : null}
+          </svg>
+          {/* Halo derrière Lucie : un chat noir sur fond noir disparaîtrait */}
+          <div style={{position: 'absolute', left: x - 330, top: SOL - 720, width: 660, height: 800,
+            background: 'radial-gradient(ellipse at 50% 55%, rgba(0,210,255,.13) 0, rgba(0,210,255,.05) 45%, rgba(0,210,255,0) 70%)'}} />
+          <div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 2px rgba(240,242,245,.7)) drop-shadow(0 0 16px rgba(0,210,255,.35))'}}>
+            <Lucie e={e} />
+          </div>
+          <svg width={1080} height={1920} style={{position: 'absolute'}}>
+            <g transform={`translate(${tete.x} ${tete.y})`}>
+              {p.effets.map((ef, i) => {
+                if (ef.type === 'exclamation')
+                  return (
+                    <g key={i} opacity={entre(t, ef.t, ef.t + 0.6, 0.08)} transform="translate(-8 -120)">
+                      <path d="M 0 -30 L 0 10" stroke={C.blanc} strokeWidth={10} strokeLinecap="round" />
+                      <circle cx={0} cy={30} r={6} fill={C.blanc} />
+                    </g>
+                  );
+                if (ef.type === 'impact') {
+                  const k = interpolate(t, [ef.t, ef.t + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+                  return t < ef.t || t > ef.t + 0.5 ? null : (
+                    <g key={i} opacity={1 - k}>
+                      {Array.from({length: 12}, (_, j) => {
+                        const a = (j / 12) * Math.PI * 2;
+                        const r0 = 110 + 40 * k;
+                        const r1 = r0 + 50 + (j % 2) * 30;
+                        return <line key={j} x1={Math.cos(a) * r0} y1={Math.sin(a) * r0} x2={Math.cos(a) * r1} y2={Math.sin(a) * r1} stroke={C.cyan} strokeWidth={5} strokeLinecap="round" />;
+                      })}
+                    </g>
+                  );
+                }
+                if (ef.type === 'eclat')
+                  return (
+                    <g key={i} opacity={entre(t, ef.t, ef.t + 0.55, 0.1)} transform={`translate(120 -60) scale(${interpolate(t, [ef.t, ef.t + 0.27, ef.t + 0.55], [0.3, 1.1, 0.3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`}>
+                      <path d="M 0 -22 L 5 -5 L 22 0 L 5 5 L 0 22 L -5 5 L -22 0 L -5 -5 Z" fill={C.blanc} />
+                    </g>
+                  );
+                return (
+                  <g key={i} opacity={entre(t, ef.t, ef.t + 0.8)} transform={`translate(105 ${-70 + (t - ef.t) * 40})`}>
+                    <path d="M 0 -24 Q 16 0 12 12 Q 0 24 -12 12 Q -16 0 0 -24 Z" fill="#cfeef8" stroke="#000" strokeWidth={4} />
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+        </>
+      ) : null}
+
+      {/* Sous-titres : une ligne, centrés, sous la bande */}
+      {st && f < debutCarte ? (
+        <div style={{position: 'absolute', left: 64, width: 952, top: SOUS_TITRES, textAlign: 'center', font: '600 58px/1.24 Inter', textShadow: ombre}}>
+          {fr(st.texte)}
+        </div>
+      ) : null}
+
+      <Sequence from={debutCarte}>
+        <Carte titre="" afficherTitre={false} question={p.question} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
