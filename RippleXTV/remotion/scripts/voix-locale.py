@@ -134,10 +134,10 @@ nv = np.array([db(x[i:i + fen]) for i in range(0, len(x), fen)])
 haut = np.percentile(nv[nv > SEUIL], 95)
 niveaux = np.clip((nv + 40) / (haut + 40), 0, 1)
 niveaux = np.convolve(niveaux, [0.25, 0.5, 0.25], mode="same")
-# Syllabes appuyées : la voix monte nettement (de +0,35 en 0,2 s) au-dessus de 0,5 ; au moins 0,45 s entre deux.
+# Syllabes appuyées : la voix monte nettement (de +0,4 en 0,2 s) au-dessus de 0,6 ; au moins 0,6 s entre deux.
 accents, dern = [], -100
 for i in range(6, len(niveaux)):
-    if niveaux[i] > 0.5 and niveaux[i] - niveaux[i - 6:i].min() > 0.35 and (i - dern) / FPS >= 0.45:
+    if niveaux[i] > 0.6 and niveaux[i] - niveaux[i - 6:i].min() > 0.4 and (i - dern) / FPS >= 0.6:
         accents.append(round(i / FPS, 3))
         dern = i
 

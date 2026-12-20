@@ -49,14 +49,17 @@ props = {
     "fond": {"debut": round(146.2 - duree_video - duree_carte, 2), "volume": 0.12},
     "plans": plans,
     "sousTitres": cal["sousTitres"], "visemes": cal["visemes"], "accents": cal["accents"], "niveaux": cal["niveaux"], "passages": cal["passages"],
-    # Moins de changements, tenus plus longtemps (retour du 20.12) : chaque pose respire, hoche la tête et cligne des yeux.
+    # Chaque pose suit ce que dit Lucie (retour du 20.12 : « parfois sa pose n'a rien à voir »). Les poses intermédiaires
+    # (mi-haussement, bras-se-croisent, montre-mi) sont insérées automatiquement au passage.
     "poses": [
-        {"debut": 2.75, "fin": 5.40, "pose": "haussement"},     # « Je sais. Tu fatigues déjà. »
-        {"debut": 5.40, "fin": 11.85, "pose": "doigt-leve"},    # « Reste. » puis Cannes, les Oscars, « Cinq. »
-        {"debut": 11.85, "fin": 15.30, "pose": "bras-croises"}, # « on m'a même pas retenue… »
-        {"debut": 15.30, "fin": 19.10, "pose": "mains-poches"}, # Vanity Fair
-        {"debut": 19.10, "fin": 22.00, "pose": "main-menton"},  # « Rien que ça. Le titre ? La boule noire. »
-        {"debut": 28.50, "fin": duree_video, "pose": "haussement"},  # la question
+        {"debut": 2.75, "fin": 5.40, "pose": "haussement"},     # « Je sais. Tu fatigues déjà. » : fataliste
+        {"debut": 5.40, "fin": 6.35, "pose": "doigt-leve"},     # « Reste. » : l'injonction
+        {"debut": 6.35, "fin": 11.85, "pose": "montre"},        # Cannes, les Oscars, « Cinq » : elle montre la bande et les fiches
+        {"debut": 11.85, "fin": 15.30, "pose": "bras-croises"}, # « on m'a même pas retenue… » : vexée
+        {"debut": 15.30, "fin": 19.10, "pose": "mains-jointes"},# Vanity Fair : citation solennelle, faussement sérieuse
+        {"debut": 19.10, "fin": 22.00, "pose": "main-menton"},  # « Rien que ça. Le titre ? La boule noire. » : sceptique, songeuse
+        {"debut": 24.76, "fin": 27.60, "pose": "montre"},       # « Au cinéma en France, sur Netflix… » : l'info pratique
+        {"debut": 27.60, "fin": duree_video, "pose": "haussement"},  # la question : à toi de voir
     ],
     "fiches": [
         {"debut": 6.35, "fin": 8.15, "etiquette": "Cannes 2026", "lignes": ["Prix de la", "mise en scène"]},

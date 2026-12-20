@@ -26,6 +26,13 @@ const SOL = 1660;          // pieds de Lucie ; tête et bouche restent au-dessus
 const XBASE = 290;
 const AVANT = 0.06;        // durée d'une transition de pose avant / après la bascule (s)
 const APRES = 0.12;
+// Pose intermédiaire par laquelle passe le geste pour atteindre (ou quitter) chaque pose.
+const INTER: Record<string, NomPose> = {haussement: 'mi-haussement', 'bras-croises': 'bras-se-croisent', montre: 'montre-mi', 'doigt-leve': 'montre-mi'};
+// Nombre pseudo-aléatoire stable entre 0 et 1 (le même à chaque rendu).
+const hasard = (i: number) => {
+  const v = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return v - Math.floor(v);
+};
 
 export const calculerDureeLucie: CalculateMetadataFunction<LucieProps> = ({props}) => ({
   durationInFrames: Math.round((props.dureeVideo + props.dureeCarte) * 30),
@@ -48,40 +55,80 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
   const arrivee = spring({frame: f - 2, fps, config: {damping: 13, mass: 0.55}});
   const derive = Math.sin((t / 5.2) * Math.PI * 2);              // report du poids d'un pied sur l'autre
   const x = interpolate(arrivee, [0, 1], [1300, XBASE]) + derive * 4;
-  const poseA = (u: number): NomPose | null => p.poses.find((q) => u >= q.debut && u < q.fin)?.pose ?? null;
-  // Changement de pose en 0,18 s : l'ancienne s'efface en se compressant, la nouvelle arrive étirée, avec un flou de mouvement.
-  const bornes = Array.from(new Set(p.poses.flatMap((q) => [q.debut, q.fin]))).filter((b) => b < p.dureeVideo).sort((a, b) => a - b);
-  const proche = bornes.find((b) => t >= b - AVANT && t < b + APRES);
-  const dernier = Math.max(-10, ...bornes.filter((b) => b <= t));
-  // La tête accompagne les syllabes appuyées (pics de la voix), alternativement d'un côté et de l'autre.
-  const accent = p.accents.reduce((s, a, i) => s + (i % 2 ? 1 : -1) * 2 * bosse(t, a - 0.04, 0.34), 0);
-  const saut = bond(t, 0, 0.45, 120) + bond(t, dernier + 0.04, 0.24, 12);
+  // Suite des poses sur toute la vidéo (marionnette = null dans les trous), avec une pose intermédiaire insérée au passage
+  // quand il en existe une (ex. mi-haussement avant le haussement) : le geste passe par une position du milieu.
+  const segs: {debut: number; fin: number; pose: NomPose | null; via: boolean}[] = [];
+  let cur = 0;
+  for (const q of [...p.poses].sort((a, b) => a.debut - b.debut)) {
+    if (q.debut > cur + 0.01) segs.push({debut: cur, fin: q.debut, pose: null, via: false});
+    segs.push({debut: q.debut, fin: q.fin, pose: q.pose, via: false});
+    cur = q.fin;
+  }
+  if (cur < p.dureeVideo) segs.push({debut: cur, fin: p.dureeVideo + 10, pose: null, via: false});
+  for (let k = segs.length - 1; k > 0; k--) {
+    const A = segs[k - 1], B = segs[k];
+    const via = (B.pose && INTER[B.pose]) || (A.pose && INTER[A.pose]) || null;
+    if (!via || via === A.pose || via === B.pose || B.debut < 0.5) continue;
+    const b = B.debut;
+    A.fin = b - 0.05; B.debut = b + 0.09;
+    segs.splice(k, 0, {debut: b - 0.05, fin: b + 0.09, pose: via, via: true});
+  }
+  const iSeg = Math.max(0, segs.findIndex((q) => t >= q.debut && t < q.fin));
+  // Fenêtre de fondu autour de chaque bascule : courte quand elle touche une pose intermédiaire.
+  const fenetre = (k: number) => (segs[k - 1].via || segs[k].via ? [0.03, 0.04] : [AVANT, APRES]);
+  let bascule = -1;
+  for (const k of [iSeg, iSeg + 1]) {
+    if (k <= 0 || k >= segs.length) continue;
+    const [av, ap] = fenetre(k);
+    if (t >= segs[k].debut - av && t < segs[k].debut + ap) bascule = k;
+  }
+  const grandes = segs.filter((q, k) => k > 0 && !q.via && !segs[k - 1].via).map((q) => q.debut)
+    .concat(segs.filter((q) => q.via).map((q) => q.debut));
+  const dernier = Math.max(-10, ...grandes.filter((b) => b <= t));
+  // Tête : un mouvement lent et irrégulier (trois oscillations de périodes sans rapport entre elles) plus de vrais hochements
+  // sur les syllabes appuyées : la tête descend vite et remonte lentement, d'une amplitude qui varie, sans alterner mécaniquement.
+  const lent = 1.1 * Math.sin(t * 1.37 + 0.4) + 0.7 * Math.sin(t * 2.29 + 1.9) + 0.45 * Math.sin(t * 3.71 + 4.2);
+  const hoche = p.accents.reduce((s, a, i) => {
+    const u = t - a + 0.05;
+    if (u < 0 || u > 0.55) return s;
+    const forme = u < 0.09 ? u / 0.09 : Math.exp(-(u - 0.09) / 0.14);
+    return s + (2.2 + 1.6 * hasard(i)) * forme;
+  }, 0);
+  const penche = p.accents.reduce((s, a, i) => {
+    const u = t - a + 0.05;
+    if (u < 0 || u > 0.8 || hasard(i + 7) < 0.6) return s;     // de temps en temps seulement, la tête penche aussi
+    return s + (hasard(i + 3) < 0.5 ? -1 : 1) * 1.8 * Math.sin(Math.min(1, u / 0.8) * Math.PI);
+  }, 0);
+  const saut = bond(t, 0, 0.45, 120) + bond(t, dernier + 0.04, 0.24, 10);
   const respire = 1 + 0.009 * Math.sin((t / 3.6) * Math.PI * 2);
-  const ecrase = respire - 0.06 * atterrit(t, 0.45) - 0.035 * atterrit(t, dernier + 0.28);
+  const ecrase = respire - 0.06 * atterrit(t, 0.45) - 0.03 * atterrit(t, dernier + 0.28);
   const incl = p.inclinaisons.reduce((s, q) => s + q.angle * doux(entre(t, q.debut, q.fin, 0.2)), 0);
   const plisse = p.plisse.reduce((s, [a, b]) => Math.max(s, 0.42 * entre(t, a, b, 0.15)), 0);
-  const cligne = [...p.clins, ...bornes.map((b) => b + 0.02)].some((c) => t > c && t < c + 0.12);
+  const cligne = [...p.clins, ...grandes.map((b) => b + 0.02)].some((c) => t > c && t < c + 0.12);
   const niveau = p.niveaux[f] ?? 0;
   const etat = (pose: NomPose | null): EtatLucie => ({
     x, sol: SOL + saut, ecrase, etire: 1,
     corps: derive * 0.8 + incl * 0.3,
-    tete: incl + accent + Math.sin((t / 4.3) * Math.PI * 2) * 1.2,
+    tete: incl + lent + penche,
+    hoche,
     queue: Math.sin(t * Math.PI * 2 * 0.6) * 7 + Math.sin(t * Math.PI * 2 * 1.3 + 1) * 3,
     ferme: cligne ? 1 : plisse,
     b: bouche(p.visemes, t, niveau),
     pose,
   });
   type Couche = {e: EtatLucie; opacite: number; flou: number; id: string};
-  let couches: Couche[] = [{e: etat(poseA(t)), opacite: 1, flou: 0, id: 'a'}];
+  let couches: Couche[] = [{e: etat(segs[iSeg].pose), opacite: 1, flou: 0, id: 'a'}];
   let pic = 0;
-  if (proche !== undefined) {
-    const w = doux(Math.min(1, Math.max(0, (t - (proche - AVANT)) / (AVANT + APRES))));
-    pic = Math.sin(Math.PI * w);
-    const avant = etat(poseA(proche - 0.001));
-    const apres = etat(poseA(proche));
+  if (bascule > 0) {
+    const [av, ap] = fenetre(bascule);
+    const b = segs[bascule].debut;
+    const w = doux(Math.min(1, Math.max(0, (t - (b - av)) / (av + ap))));
+    pic = Math.sin(Math.PI * w) * (segs[bascule].via || segs[bascule - 1].via ? 0.7 : 1);
+    const avant = etat(segs[bascule - 1].pose);
+    const apres = etat(segs[bascule].pose);
     couches = [
-      {e: {...avant, ecrase: avant.ecrase * (1 - 0.05 * pic), etire: 1 + 0.03 * pic}, opacite: w < 0.6 ? 1 : 0, flou: 3 * pic, id: 'a'},   // l'ancienne reste opaque dessous…
-      {e: {...apres, ecrase: apres.ecrase * (1 + 0.05 * (1 - w)), etire: 1 - 0.02 * (1 - w)}, opacite: Math.min(1, Math.max(0, (w - 0.15) / 0.45)), flou: 3 * pic, id: 'b'},   // …la nouvelle apparaît par-dessus
+      {e: {...avant, ecrase: avant.ecrase * (1 - 0.04 * pic), etire: 1 + 0.025 * pic}, opacite: w < 0.6 ? 1 : 0, flou: 2.5 * pic, id: 'a'},   // l'ancienne reste opaque dessous…
+      {e: {...apres, ecrase: apres.ecrase * (1 + 0.04 * (1 - w)), etire: 1 - 0.02 * (1 - w)}, opacite: Math.min(1, Math.max(0, (w - 0.15) / 0.45)), flou: 2.5 * pic, id: 'b'},   // …la nouvelle apparaît par-dessus
     ];
   }
   const e = couches[couches.length - 1].e;

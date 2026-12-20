@@ -1,4 +1,5 @@
 import {Img, interpolate, staticFile} from 'remotion';
+import poses2 from './donnees/poses2.json';
 
 // Lucie, la mascotte RippleXTV (chat noir en hoodie, « elle »). Deux rendus qui se relaient :
 // - la marionnette (calques corps / tête / queue du dessin debout) ;
@@ -13,7 +14,9 @@ const HAUTEUR = 636;             // hauteur de Lucie à l'écran, poses comprise
 
 type Forme = {w: number; h: number};
 export type Cle = {t: number; f: string};
-export type NomPose = 'bras-croises' | 'doigt-leve' | 'mains-poches' | 'main-menton' | 'haussement';
+// Poses : les 5 premières (planche du 19.12) et celles de la planche 2 (20.12, work/avatar/poses2.py) ; les intermédiaires
+// (mi-haussement, bras-se-croisent, montre-mi) ne servent qu'au passage d'une pose à l'autre.
+export type NomPose = string;
 
 const FORMES: Record<string, Forme> = {
   R: {w: 30, h: 0}, A: {w: 40, h: 24}, O: {w: 26, h: 20}, E: {w: 44, h: 12}, M: {w: 32, h: 0}, F: {w: 36, h: 6}, C: {w: 34, h: 10},
@@ -22,15 +25,16 @@ const FORMES: Record<string, Forme> = {
 // Poses : taille de l'image, bas des pieds, haut de la tête, milieu des yeux (x), cou (pivot de la tête), base de la queue,
 // yeux (centres), bouche (centre, échelle par rapport à la marionnette d'après l'écart des yeux, inclinaison de la tête).
 type DonneesPose = {
-  w: number; h: number; pieds: number; haut: number; yeux: number; cou: [number, number]; queue: [number, number];
-  oeils: [number, number][]; bouche: {x: number; y: number; k: number; rot: number};
+  w: number; h: number; pieds: number; haut: number; yeux: number; cou: [number, number]; queue?: [number, number] | null;
+  oeils: [number, number][]; bouche: {x: number; y: number; k: number; rot: number}; calques: boolean;
 };
-const POSES: Record<NomPose, DonneesPose> = {
-  'bras-croises': {w: 360, h: 622, pieds: 619, haut: 2, yeux: 184, cou: [184, 108], queue: [108, 395], oeils: [[164, 73.5], [204, 73.5]], bouche: {x: 185, y: 98, k: 0.4, rot: 0}},
-  'doigt-leve': {w: 320, h: 622, pieds: 616, haut: 3, yeux: 148, cou: [148, 110], queue: [244, 425], oeils: [[127.5, 76.5], [168.5, 74.5]], bouche: {x: 148.5, y: 102, k: 0.41, rot: -2}},
-  'mains-poches': {w: 320, h: 622, pieds: 621, haut: 2, yeux: 132, cou: [132, 110], queue: [232, 412], oeils: [[112, 75.5], [152, 73.5]], bouche: {x: 132, y: 101, k: 0.4, rot: -2}},
-  'main-menton': {w: 330, h: 632, pieds: 623, haut: 0, yeux: 131, cou: [131, 102], queue: [226, 402], oeils: [[109.5, 75.5], [152, 72.5]], bouche: {x: 132, y: 101.5, k: 0.42, rot: -4}},
-  'haussement': {w: 450, h: 632, pieds: 625, haut: 0, yeux: 211, cou: [211, 108], queue: [292, 405], oeils: [[190.5, 73], [232, 68.5]], bouche: {x: 214, y: 98, k: 0.42, rot: -6}},
+const POSES: Record<string, DonneesPose> = {
+  'bras-croises': {w: 360, h: 622, pieds: 619, haut: 2, yeux: 184, cou: [184, 108], queue: [108, 395], oeils: [[164, 73.5], [204, 73.5]], bouche: {x: 185, y: 98, k: 0.4, rot: 0}, calques: true},
+  'doigt-leve': {w: 320, h: 622, pieds: 616, haut: 3, yeux: 148, cou: [148, 110], queue: [244, 425], oeils: [[127.5, 76.5], [168.5, 74.5]], bouche: {x: 148.5, y: 102, k: 0.41, rot: -2}, calques: true},
+  'mains-poches': {w: 320, h: 622, pieds: 621, haut: 2, yeux: 132, cou: [132, 110], queue: [232, 412], oeils: [[112, 75.5], [152, 73.5]], bouche: {x: 132, y: 101, k: 0.4, rot: -2}, calques: true},
+  'main-menton': {w: 330, h: 632, pieds: 623, haut: 0, yeux: 131, cou: [131, 102], queue: [226, 402], oeils: [[109.5, 75.5], [152, 72.5]], bouche: {x: 132, y: 101.5, k: 0.42, rot: -4}, calques: true},
+  'haussement': {w: 450, h: 632, pieds: 625, haut: 0, yeux: 211, cou: [211, 108], queue: [292, 405], oeils: [[190.5, 73], [232, 68.5]], bouche: {x: 214, y: 98, k: 0.42, rot: -6}, calques: true},
+  ...(poses2 as unknown as Record<string, DonneesPose>),
 };
 
 // Forme de la bouche à l'instant t (visèmes), ouverte selon le volume réel de la voix (0 à 1).
@@ -84,6 +88,7 @@ export type EtatLucie = {
   etire: number;      // étirement horizontal (1 = normal)
   corps: number;      // inclinaison du corps autour des pieds (degrés)
   tete: number;       // inclinaison de la tête autour du cou (degrés)
+  hoche: number;      // hochement : la tête descend de tant de pixels à l'écran
   queue: number;      // balancement de la queue (degrés)
   ferme: number;      // paupières (0 ouvert, 1 fermé)
   b: Forme;           // bouche
@@ -95,12 +100,19 @@ export const Lucie: React.FC<{e: EtatLucie; id: string}> = ({e, id}) => {
     const p = POSES[e.pose];
     const s = HAUTEUR / (p.pieds - p.haut);
     const calque = (part: string) => staticFile(`assets/avatar/chat_pose_${e.pose}_${part}_v01.png`);
+    if (!p.calques)   // intermédiaire : une seule image, vue quelques images à peine
+      return (
+        <div style={{position: 'absolute', left: e.x - p.yeux, top: e.sol - p.pieds, width: p.w, height: p.h,
+          transform: `rotate(${e.corps}deg) scale(${s * e.etire}, ${s * e.ecrase})`, transformOrigin: `${p.yeux}px ${p.pieds}px`}}>
+          <Img src={staticFile(`assets/avatar/chat_pose_${e.pose}_v01.png`)} style={{position: 'absolute', inset: 0}} />
+        </div>
+      );
     return (
       <div style={{position: 'absolute', left: e.x - p.yeux, top: e.sol - p.pieds, width: p.w, height: p.h,
         transform: `rotate(${e.corps}deg) scale(${s * e.etire}, ${s * e.ecrase})`, transformOrigin: `${p.yeux}px ${p.pieds}px`}}>
-        <Img src={calque('queue')} style={{position: 'absolute', inset: 0, transform: `rotate(${e.queue}deg)`, transformOrigin: `${p.queue[0]}px ${p.queue[1]}px`}} />
+        {p.queue ? <Img src={calque('queue')} style={{position: 'absolute', inset: 0, transform: `rotate(${e.queue}deg)`, transformOrigin: `${p.queue[0]}px ${p.queue[1]}px`}} /> : null}
         <Img src={calque('corps')} style={{position: 'absolute', inset: 0}} />
-        <div style={{position: 'absolute', inset: 0, transform: `rotate(${e.tete}deg)`, transformOrigin: `${p.cou[0]}px ${p.cou[1]}px`}}>
+        <div style={{position: 'absolute', inset: 0, transform: `translateY(${e.hoche / s}px) rotate(${e.tete}deg)`, transformOrigin: `${p.cou[0]}px ${p.cou[1]}px`}}>
           <Img src={calque('tete')} style={{position: 'absolute', inset: 0}} />
           <svg width={p.w} height={p.h} style={{position: 'absolute', inset: 0}}>
             {p.oeils.map(([cx, cy], i) => (
@@ -120,7 +132,7 @@ export const Lucie: React.FC<{e: EtatLucie; id: string}> = ({e, id}) => {
       transform: `rotate(${e.corps}deg) scale(${ECHELLE * e.etire}, ${ECHELLE * e.ecrase})`, transformOrigin: `512px ${PIEDS}px`}}>
       <Img src={staticFile('assets/avatar/chat_queue_v01.png')} style={{position: 'absolute', inset: 0, transform: `rotate(${e.queue}deg)`, transformOrigin: '372px 870px'}} />
       <Img src={staticFile('assets/avatar/chat_corps_v01.png')} style={{position: 'absolute', inset: 0}} />
-      <div style={{position: 'absolute', inset: 0, transform: `rotate(${e.tete}deg)`, transformOrigin: '540px 262px'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translateY(${e.hoche / ECHELLE}px) rotate(${e.tete}deg)`, transformOrigin: '540px 262px'}}>
         <Img src={staticFile('assets/avatar/chat_tete_v01.png')} style={{position: 'absolute', inset: 0}} />
         <svg width={1024} height={1536} style={{position: 'absolute', inset: 0}}>
           <Paupiere id={`${id}-pg`} cx={495} cy={167} rx={27} ry={19} rot={8} ferme={e.ferme} />
