@@ -64,7 +64,7 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
         </div>
       ) : null}
       {st && f < debutCarte ? (
-        <div style={{position: 'absolute', left: 64, width: 952, top: 1250, textAlign: 'center', font: '600 58px/1.24 Inter', textShadow: ombre}}>
+        <div style={{position: 'absolute', left: 64, width: 952, top: 1250, textAlign: 'center', font: '600 54px/1.24 Inter', textShadow: ombre}}>
           {fr(st.texte)}
         </div>
       ) : null}
@@ -75,7 +75,7 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
   );
 };
 
-export const Carte: React.FC<Pick<ScèneProps, 'titre' | 'question' | 'afficherTitre'>> = (p) => {
+export const Carte: React.FC<Pick<ScèneProps, 'titre' | 'question' | 'afficherTitre'> & {credit?: string}> = (p) => {
   const f = useCurrentFrame();
   const fondu = interpolate(f, [0, 6], [0, 1], {extrapolateRight: 'clamp'});
   const sig = interpolate(f, [30, 42], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -93,6 +93,9 @@ export const Carte: React.FC<Pick<ScèneProps, 'titre' | 'question' | 'afficherT
           <div style={{color: C.cyan}}>{SIGNATURE.split('. ')[1]}</div>
         </div>
       </div>
+      {p.credit ? (
+        <div style={{position: 'absolute', left: 64, top: 1340, opacity: sig, font: '400 24px/1 "Space Mono"', letterSpacing: '.06em', color: C.gris}}>{p.credit}</div>
+      ) : null}
     </AbsoluteFill>
   );
 };

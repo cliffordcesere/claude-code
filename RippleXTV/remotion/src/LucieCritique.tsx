@@ -11,18 +11,21 @@ import type {Cle, EtatLucie, NomPose} from './Lucie';
 export type LucieProps = {
   video: string; voix: string;
   fond?: {debut: number; volume: number};          // son de la bande-annonce sous la voix (à partir de « debut » s)
-  plans: Plan[]; sousTitres: SousTitre[]; visemes: Cle[]; niveaux: number[]; passages: [number, number][];
+  plans: Plan[]; sousTitres: SousTitre[]; visemes: Cle[]; niveaux: number[]; passages: [number, number][]; accents: number[];
   poses: {debut: number; fin: number; pose: NomPose}[];
   fiches: {debut: number; fin: number; etiquette: string; lignes: string[]; grand?: boolean}[];
   effets: {t: number; type: 'exclamation' | 'impact' | 'eclat' | 'goutte'}[];
   plisse: [number, number][]; clins: number[]; inclinaisons: {debut: number; fin: number; angle: number}[];
   question: string; rubrique: string; dureeVideo: number; dureeCarte: number; luminosite?: number;
+  credit?: string;                                  // mention sur le carton final (ex. « Voix : elevenlabs.io »)
 };
 
 const BANDE = {haut: 250, h: 720};
 const SOUS_TITRES = 862;   // sur le bas de la bande (dégradé)
 const SOL = 1660;          // pieds de Lucie ; tête et bouche restent au-dessus de 1 440 px
 const XBASE = 290;
+const AVANT = 0.06;        // durée d'une transition de pose avant / après la bascule (s)
+const APRES = 0.12;
 
 export const calculerDureeLucie: CalculateMetadataFunction<LucieProps> = ({props}) => ({
   durationInFrames: Math.round((props.dureeVideo + props.dureeCarte) * 30),
@@ -32,6 +35,7 @@ const doux = (x: number) => x * x * (3 - 2 * x);
 const entre = (t: number, a: number, b: number, fondu = 0.1) =>
   interpolate(t, [a, a + fondu, b - fondu, b], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 const bond = (t: number, a: number, d: number, h: number) => (t > a && t < a + d ? -Math.sin(((t - a) / d) * Math.PI) * h : 0);
+const bosse = (t: number, a: number, d: number) => (t > a && t < a + d ? Math.sin(((t - a) / d) * Math.PI) : 0);
 const atterrit = (t: number, a: number) => Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - a) / 0.2)) * Math.PI));
 
 export const LucieCritique: React.FC<LucieProps> = (p) => {
@@ -42,27 +46,45 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
 
   // --- État de Lucie ---
   const arrivee = spring({frame: f - 2, fps, config: {damping: 13, mass: 0.55}});
-  const x = interpolate(arrivee, [0, 1], [1300, XBASE]);
-  const pose = p.poses.find((q) => t >= q.debut && t < q.fin);
-  const bornes = p.poses.flatMap((q) => [q.debut, q.fin]).filter((b) => b <= t);
-  const dernier = bornes.length ? Math.max(...bornes) : -10;
-  const parle = p.passages.some(([a, b]) => t >= a - 0.05 && t <= b + 0.05);
-  const balance = parle ? Math.sin(t * Math.PI * 2 * 1.4) * 3 : Math.sin(t * Math.PI * 2 * 0.5) * 2;
-  const saut = bond(t, 0, 0.45, 120) + bond(t, dernier, 0.26, 26);
-  const ecrase = 1 - 0.06 * atterrit(t, 0.45) - 0.05 * atterrit(t, dernier + 0.26);
+  const derive = Math.sin((t / 5.2) * Math.PI * 2);              // report du poids d'un pied sur l'autre
+  const x = interpolate(arrivee, [0, 1], [1300, XBASE]) + derive * 4;
+  const poseA = (u: number): NomPose | null => p.poses.find((q) => u >= q.debut && u < q.fin)?.pose ?? null;
+  // Changement de pose en 0,18 s : l'ancienne s'efface en se compressant, la nouvelle arrive étirée, avec un flou de mouvement.
+  const bornes = Array.from(new Set(p.poses.flatMap((q) => [q.debut, q.fin]))).filter((b) => b < p.dureeVideo).sort((a, b) => a - b);
+  const proche = bornes.find((b) => t >= b - AVANT && t < b + APRES);
+  const dernier = Math.max(-10, ...bornes.filter((b) => b <= t));
+  // La tête accompagne les syllabes appuyées (pics de la voix), alternativement d'un côté et de l'autre.
+  const accent = p.accents.reduce((s, a, i) => s + (i % 2 ? 1 : -1) * 2 * bosse(t, a - 0.04, 0.34), 0);
+  const saut = bond(t, 0, 0.45, 120) + bond(t, dernier + 0.04, 0.24, 12);
+  const respire = 1 + 0.009 * Math.sin((t / 3.6) * Math.PI * 2);
+  const ecrase = respire - 0.06 * atterrit(t, 0.45) - 0.035 * atterrit(t, dernier + 0.28);
   const incl = p.inclinaisons.reduce((s, q) => s + q.angle * doux(entre(t, q.debut, q.fin, 0.2)), 0);
   const plisse = p.plisse.reduce((s, [a, b]) => Math.max(s, 0.42 * entre(t, a, b, 0.15)), 0);
-  const cligne = p.clins.some((c) => t > c && t < c + 0.12);
+  const cligne = [...p.clins, ...bornes.map((b) => b + 0.02)].some((c) => t > c && t < c + 0.12);
   const niveau = p.niveaux[f] ?? 0;
-  const e: EtatLucie = {
-    x, sol: SOL + balance + saut, ecrase,
-    corps: pose ? 0 : incl * 0.3,
-    tete: incl + (parle ? Math.sin((t - 0.12) * Math.PI * 2 * 1.4) * 1.5 : 0),
-    queue: Math.sin(t * Math.PI * 2 * 0.75) * 9,
+  const etat = (pose: NomPose | null): EtatLucie => ({
+    x, sol: SOL + saut, ecrase, etire: 1,
+    corps: derive * 0.8 + incl * 0.3,
+    tete: incl + accent + Math.sin((t / 4.3) * Math.PI * 2) * 1.2,
+    queue: Math.sin(t * Math.PI * 2 * 0.6) * 7 + Math.sin(t * Math.PI * 2 * 1.3 + 1) * 3,
     ferme: cligne ? 1 : plisse,
     b: bouche(p.visemes, t, niveau),
-    pose: pose ? pose.pose : null,
-  };
+    pose,
+  });
+  type Couche = {e: EtatLucie; opacite: number; flou: number; id: string};
+  let couches: Couche[] = [{e: etat(poseA(t)), opacite: 1, flou: 0, id: 'a'}];
+  let pic = 0;
+  if (proche !== undefined) {
+    const w = doux(Math.min(1, Math.max(0, (t - (proche - AVANT)) / (AVANT + APRES))));
+    pic = Math.sin(Math.PI * w);
+    const avant = etat(poseA(proche - 0.001));
+    const apres = etat(poseA(proche));
+    couches = [
+      {e: {...avant, ecrase: avant.ecrase * (1 - 0.05 * pic), etire: 1 + 0.03 * pic}, opacite: w < 0.6 ? 1 : 0, flou: 3 * pic, id: 'a'},   // l'ancienne reste opaque dessous…
+      {e: {...apres, ecrase: apres.ecrase * (1 + 0.05 * (1 - w)), etire: 1 - 0.02 * (1 - w)}, opacite: Math.min(1, Math.max(0, (w - 0.15) / 0.45)), flou: 3 * pic, id: 'b'},   // …la nouvelle apparaît par-dessus
+    ];
+  }
+  const e = couches[couches.length - 1].e;
   const tete = centreTete(e);
   const st = p.sousTitres.find((s) => t >= s.debut && t < s.fin);
 
@@ -137,8 +159,24 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
           <div style={{position: 'absolute', left: x - 330, top: SOL - 720, width: 660, height: 800,
             background: 'radial-gradient(ellipse at 50% 55%, rgba(0,210,255,.13) 0, rgba(0,210,255,.05) 45%, rgba(0,210,255,0) 70%)'}} />
           <div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 2px rgba(240,242,245,.7)) drop-shadow(0 0 16px rgba(0,210,255,.35))'}}>
-            <Lucie e={e} />
+            {couches.map((c) => (
+              <div key={c.id} style={{position: 'absolute', inset: 0, opacity: c.opacite, filter: c.flou > 0.05 ? `blur(${c.flou.toFixed(2)}px)` : undefined}}>
+                <Lucie e={c.e} id={c.id} />
+              </div>
+            ))}
           </div>
+          {/* Traits de mouvement pendant un changement de pose */}
+          {pic > 0.05 ? (
+            <svg width={1080} height={1920} style={{position: 'absolute'}}>
+              {[-1, 1].flatMap((cote) =>
+                [0, 1, 2].map((j) => {
+                  const y = SOL - 470 + j * 70;
+                  const x0 = x + cote * (170 + j * 18);
+                  return <line key={`${cote}${j}`} x1={x0} y1={y} x2={x0 + cote * (50 + 30 * pic)} y2={y - 26} stroke={C.blanc} strokeWidth={3} strokeLinecap="round" opacity={0.55 * pic} />;
+                }),
+              )}
+            </svg>
+          ) : null}
           <svg width={1080} height={1920} style={{position: 'absolute'}}>
             <g transform={`translate(${tete.x} ${tete.y})`}>
               {p.effets.map((ef, i) => {
@@ -181,13 +219,13 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
 
       {/* Sous-titres : une ligne, centrés, sous la bande */}
       {st && f < debutCarte ? (
-        <div style={{position: 'absolute', left: 64, width: 952, top: SOUS_TITRES, textAlign: 'center', font: '600 58px/1.24 Inter', textShadow: ombre}}>
+        <div style={{position: 'absolute', left: 64, width: 952, top: SOUS_TITRES, textAlign: 'center', font: '600 54px/1.24 Inter', textShadow: ombre}}>
           {fr(st.texte)}
         </div>
       ) : null}
 
       <Sequence from={debutCarte}>
-        <Carte titre="" afficherTitre={false} question={p.question} />
+        <Carte titre="" afficherTitre={false} question={p.question} credit={p.credit} />
       </Sequence>
     </AbsoluteFill>
   );

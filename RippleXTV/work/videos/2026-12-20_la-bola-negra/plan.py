@@ -48,13 +48,14 @@ props = {
     # Son de la bande-annonce sous la voix : sa fin tombe sur la fin du carton.
     "fond": {"debut": round(146.2 - duree_video - duree_carte, 2), "volume": 0.12},
     "plans": plans,
-    "sousTitres": cal["sousTitres"], "visemes": cal["visemes"], "niveaux": cal["niveaux"], "passages": cal["passages"],
+    "sousTitres": cal["sousTitres"], "visemes": cal["visemes"], "accents": cal["accents"], "niveaux": cal["niveaux"], "passages": cal["passages"],
+    # Moins de changements, tenus plus longtemps (retour du 20.12) : chaque pose respire, hoche la tête et cligne des yeux.
     "poses": [
-        {"debut": 2.75, "fin": 4.40, "pose": "haussement"},     # « Je sais. »
-        {"debut": 5.45, "fin": 6.35, "pose": "doigt-leve"},     # « Reste. »
+        {"debut": 2.75, "fin": 5.40, "pose": "haussement"},     # « Je sais. Tu fatigues déjà. »
+        {"debut": 5.40, "fin": 11.85, "pose": "doigt-leve"},    # « Reste. » puis Cannes, les Oscars, « Cinq. »
         {"debut": 11.85, "fin": 15.30, "pose": "bras-croises"}, # « on m'a même pas retenue… »
-        {"debut": 19.10, "fin": 20.10, "pose": "mains-poches"}, # « Rien que ça. »
-        {"debut": 20.10, "fin": 22.00, "pose": "main-menton"},  # « Le titre ? La boule noire. »
+        {"debut": 15.30, "fin": 19.10, "pose": "mains-poches"}, # Vanity Fair
+        {"debut": 19.10, "fin": 22.00, "pose": "main-menton"},  # « Rien que ça. Le titre ? La boule noire. »
         {"debut": 28.50, "fin": duree_video, "pose": "haussement"},  # la question
     ],
     "fiches": [
@@ -68,10 +69,11 @@ props = {
         {"t": 15.5, "type": "eclat"}, {"t": 17.1, "type": "eclat"},
     ],
     "plisse": [[23.9, 24.75], [27.6, 28.5]],
-    "clins": [1.6, 7.4, 9.9, 16.8, 25.6],
+    "clins": [1.6, 4.4, 7.9, 10.4, 13.6, 17.4, 20.8, 25.6, 27.2, 30.3],
     "inclinaisons": [{"debut": 6.3, "fin": 8.1, "angle": 4}, {"debut": 23.9, "fin": 24.75, "angle": -6}, {"debut": 24.8, "fin": 27.4, "angle": 3}],
     "question": "Sa chance ou la boule noire ?",
     "rubrique": "Quoi lancer ce soir",   # liste de lecture des films et séries à voir (décision du 20.12)
+    "credit": "Voix : elevenlabs.io",
     "dureeVideo": duree_video, "dureeCarte": duree_carte, "luminosite": 1.3,
 }
 json.dump(props, open(ICI / "props.json", "w", encoding="utf-8"), ensure_ascii=False)

@@ -9,7 +9,7 @@ import {LucieCritique, calculerDureeLucie} from './LucieCritique';
 import type {LucieProps} from './LucieCritique';
 
 // Modèles vidéo RippleXTV (1080 × 1920, 30 i/s). Les props réelles arrivent par --props=<plan>/props.json.
-const exempleLucie: LucieProps = {video: '', voix: '', plans: [], sousTitres: [], visemes: [], niveaux: [], passages: [], poses: [], fiches: [], effets: [],
+const exempleLucie: LucieProps = {video: '', voix: '', plans: [], sousTitres: [], visemes: [], niveaux: [], passages: [], accents: [], poses: [], fiches: [], effets: [],
   plisse: [], clins: [], inclinaisons: [], question: 'Question ?', rubrique: 'Lucie', dureeVideo: 1, dureeCarte: 3};
 const exemple: ScèneProps = {video: '', titre: 'Titre', rubrique: 'La scène', plans: [], sousTitres: [], question: 'Question ?', dureeVideo: 1, dureeCarte: 3};
 

@@ -134,9 +134,15 @@ nv = np.array([db(x[i:i + fen]) for i in range(0, len(x), fen)])
 haut = np.percentile(nv[nv > SEUIL], 95)
 niveaux = np.clip((nv + 40) / (haut + 40), 0, 1)
 niveaux = np.convolve(niveaux, [0.25, 0.5, 0.25], mode="same")
+# Syllabes appuyées : la voix monte nettement (de +0,35 en 0,2 s) au-dessus de 0,5 ; au moins 0,45 s entre deux.
+accents, dern = [], -100
+for i in range(6, len(niveaux)):
+    if niveaux[i] > 0.5 and niveaux[i] - niveaux[i - 6:i].min() > 0.35 and (i - dern) / FPS >= 0.45:
+        accents.append(round(i / FPS, 3))
+        dern = i
 
 json.dump({"duree": round(duree, 3), "passages": [[round(a, 2), round(b, 2)] for a, b in passages], "sousTitres": sous,
-           "visemes": visemes, "niveaux": [round(float(v), 2) for v in niveaux]}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
-print(f"{len(passages)} passages, {len(sous)} sous-titres, {len(visemes)} visèmes, {len(niveaux)} images")
+           "visemes": visemes, "accents": accents, "niveaux": [round(float(v), 2) for v in niveaux]}, open(out, "w", encoding="utf-8"), ensure_ascii=False)
+print(f"{len(passages)} passages, {len(sous)} sous-titres, {len(visemes)} visèmes, {len(accents)} accents, {len(niveaux)} images")
 for s in sous:
     print(f"  {s['debut']:6.2f} {s['fin']:6.2f}  {s['texte']}")
