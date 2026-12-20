@@ -198,6 +198,7 @@ de cabaret), Glenn Close ; d'après une pièce inachevée de Lorca. Netflix aura
 Canada (depuis le 02.12), pas en France ; shortlists Oscars du 15.12 confirmées (5 catégories), nominations le 21.01.2027. Bande-annonce
 reçue (`work/videos/2026-12-20_la-bola-negra/`, VO espagnole) : zones à éviter (laurier, cartons, citations de presse dès ~1:42, logo
 « original M+ » et bloc de logos à la fin) dans `notes.md`. L'audio TikTok de référence envoyé le 20.12 ne contient aucune parole.
+**Voix de Lucie (20.12)** : le propriétaire la crée lui-même (création de voix d'ElevenLabs, dans l'appli ; l'API refuse la création sur le compte gratuit). Description v01 : `work/avatar/voix-lucie/description.md`. Netflix (capture du propriétaire, 19.12) : le film est sur Netflix dans son pays, durée affichée 2 h 39 (2 h 35 selon Allociné).
 
 ## Stockage (18.12)
 
