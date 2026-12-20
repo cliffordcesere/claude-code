@@ -71,7 +71,7 @@ props = {
     "clins": [1.6, 7.4, 9.9, 16.8, 25.6],
     "inclinaisons": [{"debut": 6.3, "fin": 8.1, "angle": 4}, {"debut": 23.9, "fin": 24.75, "angle": -6}, {"debut": 24.8, "fin": 27.4, "angle": 3}],
     "question": "Sa chance ou la boule noire ?",
-    "rubrique": "Lucie",
+    "rubrique": "Quoi lancer ce soir",   # liste de lecture des films et séries à voir (décision du 20.12)
     "dureeVideo": duree_video, "dureeCarte": duree_carte, "luminosite": 1.3,
 }
 json.dump(props, open(ICI / "props.json", "w", encoding="utf-8"), ensure_ascii=False)
