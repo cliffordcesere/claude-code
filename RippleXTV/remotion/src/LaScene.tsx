@@ -1,5 +1,7 @@
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
+import {Lucie} from './Lucie';
+import type {EtatLucie, NomPose} from './Lucie';
 
 // Modèle « La scène » (Vibrer) : un extrait, sous-titres courts, en-tête, puis carton final (question + X + signature).
 // Règles : charte RippleXTV (décisions du 17 et du 18.12.2026). Les props viennent du plan.py de chaque vidéo.
@@ -10,6 +12,8 @@ export type ScèneProps = {
   question: string; dureeVideo: number; dureeCarte: number; luminosite?: number;
   // Accroche écrite des premières secondes (la dernière ligne en cyan) ; titre caché = les gens le demandent en commentaire.
   accroche?: {lignes: string[]; duree: number}; afficherTitre?: boolean;
+  // Lucie, muette (décision du 20.12 : elle est dans toutes les publications) : apparitions en temps absolus, carton compris.
+  lucie?: {pose: NomPose; debut: number; fin: number; x: number; sol: number; hauteur: number}[];
 };
 
 export const SIGNATURE = "Il y a ce qu'on regarde. Et ce qui reste.";
@@ -40,6 +44,8 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
       {p.plans.map((pl, i) => (
         <Sequence key={i} from={Math.round(pl.a * fps)} durationInFrames={Math.round((pl.fin - pl.debut) * fps)}>
           <OffthreadVideo src={staticFile(p.video)} startFrom={Math.round(pl.image * fps)}
+            // Fondu sonore de 4 images à chaque coupe, pour que la musique ne claque pas d'un plan à l'autre.
+            volume={(i) => (p.plans.length > 1 ? interpolate(i, [0, 4, (pl.fin - pl.debut) * fps - 4, (pl.fin - pl.debut) * fps], [pl.a === 0 ? 1 : 0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1)}
             style={{width: 1080, height: 1920, objectFit: 'cover', filter: `brightness(${p.luminosite ?? 1.08}) contrast(1.05) saturate(1.05)`}} />
         </Sequence>
       ))}
@@ -71,6 +77,36 @@ export const LaScene: React.FC<ScèneProps> = (p) => {
       <Sequence from={debutCarte}>
         <Carte {...p} />
       </Sequence>
+      {(p.lucie ?? []).map((l, i) => (t >= l.debut && t < l.fin ? <LucieMuette key={i} l={l} t={t} id={`l${i}`} /> : null))}
+    </AbsoluteFill>
+  );
+};
+
+// Lucie qui passe sans parler : entrée en bondissant depuis la droite, respiration, clignements, sortie en glissant.
+const LucieMuette: React.FC<{l: NonNullable<ScèneProps['lucie']>[number]; t: number; id: string}> = ({l, t, id}) => {
+  const {fps} = useVideoConfig();
+  const u = t - l.debut;
+  const reste = l.fin - t;
+  const entree = spring({frame: Math.round(u * fps), fps, config: {damping: 13, mass: 0.5}});
+  const sortie = interpolate(reste, [0, 0.3], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const x = l.x + (1 - entree) * 420 + sortie * 520;
+  const saut = u < 0.4 ? -Math.sin((u / 0.4) * Math.PI) * 60 : 0;
+  const pose = Math.max(0, Math.sin(Math.min(1, Math.max(0, (u - 0.4) / 0.2)) * Math.PI));
+  const e: EtatLucie = {
+    x, sol: l.sol + saut, ecrase: 1 + 0.009 * Math.sin((u / 3.6) * Math.PI * 2) - 0.05 * pose, etire: 1,
+    corps: Math.sin(u * 1.2) * 0.6, tete: 1.2 * Math.sin(u * 1.37 + 0.4) + 0.7 * Math.sin(u * 2.29 + 1.9), hoche: 0,
+    queue: Math.sin(u * Math.PI * 2 * 0.6) * 7, ferme: [1.3, 2.9, 4.6].some((c) => u > c && u < c + 0.12) ? 1 : 0,
+    b: {w: 30, h: 0}, pose: l.pose,
+  };
+  const k = l.hauteur / 636;
+  return (
+    <AbsoluteFill style={{opacity: 1 - sortie}}>
+      <div style={{position: 'absolute', left: l.x - 260, top: l.sol - l.hauteur - 60, width: 520, height: l.hauteur + 100,
+        background: 'radial-gradient(ellipse at 50% 55%, rgba(0,210,255,.16) 0, rgba(0,210,255,.05) 45%, rgba(0,210,255,0) 70%)'}} />
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${k})`, transformOrigin: `${x}px ${l.sol}px`,
+        filter: 'drop-shadow(0 0 2px rgba(240,242,245,.75)) drop-shadow(0 0 14px rgba(0,210,255,.4))'}}>
+        <Lucie e={e} id={id} />
+      </div>
     </AbsoluteFill>
   );
 };

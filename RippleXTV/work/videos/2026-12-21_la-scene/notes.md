@@ -8,3 +8,26 @@
   **tête de porc à l'œil humain à 1:21** ; porcs visibles à la fin (1:37 → 1:40). L'accroche tient sa promesse.
 - Accroche proposée par le propriétaire : « Elle les a tous transformé en porc 🙄 » → orthographe : « transformés », « porcs ».
 - Points ouverts : place de Lucie dans « La scène » (silencieuse ?) ; durée (la révélation n'arrive qu'à 1:21) ; question du carton.
+
+## v01 (21.12.2026)
+- Montage 101 s → 71,2 s + carton 4 s (plan.py) ; tête de porc à 51 s. Fondus sonores de 4 images à chaque coupe.
+- Accroche « Elle les a tous / transformés en / porcs. » (3,4 s) ; Lucie consternée à côté (muette), puis Lucie pop-corn au carton.
+- Question : « Tu aurais touché au festin ? » ; titre caché (règle « La scène »).
+
+## Légende TikTok
+```
+Elle les a tous transformés en porcs 🙄
+Tu aurais touché au festin ?
+#lascene #cinema #film #scenedefilm #sorciere
+```
+Liste de lecture : « La scène ». Pas de voix ElevenLabs dans cette vidéo : pas de mention à faire.
+
+## Message WhatsApp
+```
+Nouvelle vidéo · La scène
+
+Elle les a tous transformés en porcs.
+Tu reconnais le film ? Et surtout : tu aurais touché au festin ?
+
+▶ [lien TikTok]
+```
