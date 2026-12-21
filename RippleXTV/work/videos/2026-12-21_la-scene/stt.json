@@ -1,0 +1,74 @@
+{
+ "langue": "fr",
+ "proba_langue": 0.966,
+ "duree": 101.31,
+ "segments": [
+  {
+   "debut": 2.45,
+   "fin": 11.01,
+   "texte": "Les hommes et leurs appétits, nous en voulons toujours plus.",
+   "mots": [
+    {
+     "t": "Les",
+     "debut": 2.45,
+     "fin": 3.03,
+     "p": 0.7
+    },
+    {
+     "t": "hommes",
+     "debut": 3.03,
+     "fin": 3.53,
+     "p": 0.98
+    },
+    {
+     "t": "et",
+     "debut": 3.53,
+     "fin": 5.23,
+     "p": 0.63
+    },
+    {
+     "t": "leurs",
+     "debut": 6.51,
+     "fin": 6.71,
+     "p": 0.88
+    },
+    {
+     "t": "appétits,",
+     "debut": 6.71,
+     "fin": 7.91,
+     "p": 0.72
+    },
+    {
+     "t": "nous",
+     "debut": 9.25,
+     "fin": 9.87,
+     "p": 0.83
+    },
+    {
+     "t": "en",
+     "debut": 9.87,
+     "fin": 10.03,
+     "p": 0.79
+    },
+    {
+     "t": "voulons",
+     "debut": 10.03,
+     "fin": 10.33,
+     "p": 0.76
+    },
+    {
+     "t": "toujours",
+     "debut": 10.33,
+     "fin": 10.61,
+     "p": 0.93
+    },
+    {
+     "t": "plus.",
+     "debut": 10.61,
+     "fin": 11.01,
+     "p": 0.99
+    }
+   ]
+  }
+ ]
+}
