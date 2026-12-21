@@ -162,11 +162,11 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
 
       {/* En-tête */}
       <div style={{position: 'absolute', left: 64, right: 64, top: 172, display: 'flex', justifyContent: 'space-between',
-        font: '400 30px/1 "Space Mono"', letterSpacing: '.08em', textTransform: 'uppercase', textShadow: ombre}}>
+        font: '500 30px/1 Inter', letterSpacing: '.01em', textShadow: ombre}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-          <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{height: 38}} />RippleXTV
+          <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{height: 34}} />RippleXTV
         </div>
-        <div style={{color: C.cyan}}>{p.rubrique}</div>
+        <div style={{color: C.cyan, fontWeight: 600}}>{p.rubrique}</div>
       </div>
 
       {/* Fiches à droite de Lucie */}
@@ -177,9 +177,9 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
         return (
           <div key={i} style={{position: 'absolute', left: 500, width: 400, top: 1110, opacity: Math.min(pop, sortie),
             transform: `translateY(${(1 - pop) * 30}px) scale(${0.9 + 0.1 * pop})`, transformOrigin: 'left top'}}>
-            <div style={{font: '400 26px/1 "Space Mono"', letterSpacing: '.1em', textTransform: 'uppercase', color: C.cyan, marginBottom: 16}}>{fi.etiquette}</div>
+            <div style={{font: '600 26px/1 Inter', letterSpacing: '.01em', color: C.cyan, marginBottom: 14}}>{fi.etiquette}</div>
             {fi.lignes.map((l, j) => (
-              <div key={j} style={{font: `700 ${fi.grand ? 76 : 36}px/1.08 Syne`, textTransform: 'uppercase',
+              <div key={j} style={{font: `600 ${fi.grand ? 68 : 40}px/1.1 Inter`, letterSpacing: '-.02em',
                 color: fi.grand && j === fi.lignes.length - 1 ? C.cyan : C.blanc}}>{fr(l)}</div>
             ))}
           </div>

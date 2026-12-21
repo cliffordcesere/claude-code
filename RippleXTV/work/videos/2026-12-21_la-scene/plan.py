@@ -30,7 +30,7 @@ props = {
     "accroche": {"lignes": ["Elle les a tous", "transformés en porcs."], "duree": 3.4},
     # Lucie muette : consternée à côté de l'accroche, puis au carton avec son pop-corn (« festin »).
     "lucie": [
-        {"pose": "consterne", "debut": 0.0, "fin": 3.4, "x": 780, "sol": 990, "hauteur": 470},
+        {"pose": "consterne", "debut": 0.0, "fin": 3.4, "x": 780, "sol": 930, "hauteur": 470},
         {"pose": "pop-corn", "debut": round(duree_video + 0.5, 2), "fin": round(duree_video + duree_carte + 1, 2), "x": 230, "sol": 1700, "hauteur": 420},
     ],
     "question": "Tu aurais touché au festin ?",
