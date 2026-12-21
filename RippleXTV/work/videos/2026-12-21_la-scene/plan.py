@@ -28,10 +28,11 @@ props = {
         {"debut": 9.25, "fin": 11.5, "texte": "nous en voulons toujours plus."},
     ],
     "accroche": {"lignes": ["Elle les a tous", "transformés en porcs."], "duree": 3.4},
-    # Lucie muette : consternée à côté de l'accroche, puis au carton avec son pop-corn (« festin »).
+    # Lucie muette : consternée à côté de l'accroche, puis au carton avec son pop-corn (« festin »), à droite de la signature
+    # (placements demandés par le propriétaire le 21.12 : plus haut ; au carton, plus haut et à droite).
     "lucie": [
-        {"pose": "consterne", "debut": 0.0, "fin": 3.4, "x": 780, "sol": 930, "hauteur": 470},
-        {"pose": "pop-corn", "debut": round(duree_video + 0.5, 2), "fin": round(duree_video + duree_carte + 1, 2), "x": 230, "sol": 1700, "hauteur": 420},
+        {"pose": "consterne", "debut": 0.0, "fin": 3.4, "x": 780, "sol": 860, "hauteur": 470},
+        {"pose": "pop-corn", "debut": round(duree_video + 0.5, 2), "fin": round(duree_video + duree_carte + 1, 2), "x": 770, "sol": 1430, "hauteur": 420},
     ],
     "question": "Tu aurais touché au festin ?",
     "dureeVideo": duree_video, "dureeCarte": duree_carte, "luminosite": 1.15,
