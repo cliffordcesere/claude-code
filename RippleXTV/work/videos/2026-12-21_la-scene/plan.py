@@ -22,10 +22,14 @@ props = {
     "video": "videos/2026-12-21_la-scene/extrait.mp4",
     "titre": "The Odyssey", "afficherTitre": False, "rubrique": "La scène",
     "plans": plans,
-    # Une seule réplique (Whisper, stt.json) : « Les hommes et leurs appétits, nous en voulons toujours plus. »
+    # Une seule réplique, en trois écrans calés sur la voix (demande du propriétaire, 21.12) : chaque morceau apparaît quand elle le dit.
+    # Temps relevés en transcrivant la réplique par tranches (Whisper) et sur l'énergie de la voix : « Les hommes » vers 2,85 s,
+    # « et » à 6,4 s (pas à 3,5 s comme dans la transcription d'ensemble), « vous » à 9,75 s.
+    # Texte : « vous en voulez » (entendu par le propriétaire ; Whisper comprend « nous en voulons »).
     "sousTitres": [
-        {"debut": 2.45, "fin": 8.6, "texte": "Les hommes et leurs appétits,"},
-        {"debut": 9.25, "fin": 11.5, "texte": "nous en voulons toujours plus."},
+        {"debut": 2.85, "fin": 6.38, "texte": "Les hommes,"},
+        {"debut": 6.38, "fin": 8.8, "texte": "et leurs appétits."},
+        {"debut": 9.72, "fin": 11.6, "texte": "Vous en voulez toujours plus."},
     ],
     "accroche": {"lignes": ["Elle les a tous", "transformés en porcs."], "duree": 3.4},
     # Lucie muette : consternée à côté de l'accroche, puis au carton avec son pop-corn (« festin »), à droite de la signature
