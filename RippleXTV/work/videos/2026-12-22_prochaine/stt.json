@@ -1,0 +1,170 @@
+{
+ "langue": "fr",
+ "proba_langue": 0.968,
+ "duree": 14.98,
+ "segments": [
+  {
+   "debut": 0.0,
+   "fin": 11.14,
+   "texte": "Ne fais pas la même erreur, n'entre pas par la porte principale prête à être couvert des loges, dissimule ton apparence, prends ton temps, observe.",
+   "mots": [
+    {
+     "t": "Ne",
+     "debut": 0.0,
+     "fin": 0.24,
+     "p": 0.9
+    },
+    {
+     "t": "fais",
+     "debut": 0.24,
+     "fin": 0.4,
+     "p": 0.9
+    },
+    {
+     "t": "pas",
+     "debut": 0.4,
+     "fin": 0.6,
+     "p": 1.0
+    },
+    {
+     "t": "la",
+     "debut": 0.6,
+     "fin": 0.74,
+     "p": 0.99
+    },
+    {
+     "t": "même",
+     "debut": 0.74,
+     "fin": 0.92,
+     "p": 0.99
+    },
+    {
+     "t": "erreur,",
+     "debut": 0.92,
+     "fin": 2.36,
+     "p": 1.0
+    },
+    {
+     "t": "n",
+     "debut": 2.54,
+     "fin": 2.66,
+     "p": 0.84
+    },
+    {
+     "t": "'entre",
+     "debut": 2.66,
+     "fin": 2.82,
+     "p": 0.92
+    },
+    {
+     "t": "pas",
+     "debut": 2.82,
+     "fin": 3.08,
+     "p": 0.9
+    },
+    {
+     "t": "par",
+     "debut": 3.08,
+     "fin": 3.3,
+     "p": 0.95
+    },
+    {
+     "t": "la",
+     "debut": 3.3,
+     "fin": 3.42,
+     "p": 1.0
+    },
+    {
+     "t": "porte",
+     "debut": 3.42,
+     "fin": 3.62,
+     "p": 0.48
+    },
+    {
+     "t": "principale",
+     "debut": 3.62,
+     "fin": 4.4,
+     "p": 0.97
+    },
+    {
+     "t": "prête",
+     "debut": 4.4,
+     "fin": 4.68,
+     "p": 0.44
+    },
+    {
+     "t": "à",
+     "debut": 4.68,
+     "fin": 4.74,
+     "p": 0.85
+    },
+    {
+     "t": "être",
+     "debut": 4.74,
+     "fin": 4.88,
+     "p": 0.99
+    },
+    {
+     "t": "couvert",
+     "debut": 4.88,
+     "fin": 5.24,
+     "p": 0.97
+    },
+    {
+     "t": "des",
+     "debut": 5.24,
+     "fin": 5.4,
+     "p": 0.96
+    },
+    {
+     "t": "loges,",
+     "debut": 5.4,
+     "fin": 6.2,
+     "p": 0.96
+    },
+    {
+     "t": "dissimule",
+     "debut": 6.34,
+     "fin": 6.92,
+     "p": 0.87
+    },
+    {
+     "t": "ton",
+     "debut": 6.92,
+     "fin": 7.08,
+     "p": 0.99
+    },
+    {
+     "t": "apparence,",
+     "debut": 7.08,
+     "fin": 7.82,
+     "p": 0.96
+    },
+    {
+     "t": "prends",
+     "debut": 8.68,
+     "fin": 8.86,
+     "p": 0.74
+    },
+    {
+     "t": "ton",
+     "debut": 8.86,
+     "fin": 9.08,
+     "p": 1.0
+    },
+    {
+     "t": "temps,",
+     "debut": 9.08,
+     "fin": 9.38,
+     "p": 1.0
+    },
+    {
+     "t": "observe.",
+     "debut": 10.76,
+     "fin": 11.14,
+     "p": 0.77
+    }
+   ]
+  }
+ ]
+}
