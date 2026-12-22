@@ -16,7 +16,7 @@
 
 ## Légende TikTok (v2, même règle : ne pas répéter la vidéo)
 ```
-Changés en bêtes pour avoir trop voulu. L'histoire a près de 3 000 ans, et elle parle encore de nous.
+Elle leur a servi un festin. Ils en sont sortis à quatre pattes.
 Tu as reconnu le film ?
 #lascene #cinema #film #scenedefilm #mythologie
 ```

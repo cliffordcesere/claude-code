@@ -13,10 +13,9 @@
 - Accroche : « Il est rentré de la guerre. / Sa femme l'a tué. » (3 s). Lucie surprise à gauche (muette), puis songeuse au carton.
 - Question : « Tu serais rentré par la grande porte ? » ; titre caché.
 
-## Légende TikTok (v2, après le retour du 22.12 : la v1 répétait la vidéo)
+## Légende TikTok (v3 : la v1 répétait la vidéo, la v2 avait un tic d'IA, « ce n'est pas X, c'est Y »)
 ```
-Ce conseil a plus de 2 500 ans. Il n'a pas pris une ride.
-Le plus dur, ce n'est pas de se cacher. C'est d'attendre.
+Ce conseil a plus de 2 500 ans. Celui qui le donne est mort de ne pas l'avoir suivi.
 Tu as reconnu le film ?
 #lascene #cinema #film #scenedefilm #mythologie
 ```
