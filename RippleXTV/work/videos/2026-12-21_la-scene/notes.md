@@ -14,13 +14,13 @@
 - Accroche « Elle les a tous / transformés en / porcs. » (3,4 s) ; Lucie consternée à côté (muette), puis Lucie pop-corn au carton.
 - Question : « Tu aurais touché au festin ? » ; titre caché (règle « La scène »).
 
-## Légende TikTok
+## Légende TikTok (v2, même règle : ne pas répéter la vidéo)
 ```
-Elle les a tous transformés en porcs 🙄
-Tu aurais touché au festin ?
-#lascene #cinema #film #scenedefilm #sorciere
+Changés en bêtes pour avoir trop voulu. L'histoire a près de 3 000 ans, et elle parle encore de nous.
+Tu as reconnu le film ?
+#lascene #cinema #film #scenedefilm #mythologie
 ```
-Liste de lecture : « La scène ». Pas de voix ElevenLabs dans cette vidéo : pas de mention à faire.
+Liste de lecture : « La scène ». Pas de voix ElevenLabs : pas de mention.
 
 ## Message WhatsApp
 ```
