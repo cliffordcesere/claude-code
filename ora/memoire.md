@@ -17,6 +17,12 @@ Tout nouveau slogan proposé est étiqueté **candidat**, jamais présenté comm
 Premiers **1 000 abonnés qui font confiance à ORA** (communauté fidèle, pas du volume brut).
 La charte évolue avec la pratique : chaque ajustement est proposé, puis versionné par le propriétaire (§21).
 
+## Contrainte de production permanente (propriétaire, 2026-12-27) — à relire avant chaque proposition
+
+**Le propriétaire n'a pas accès aux produits ni aux appareils pour filmer. Il n'a pas de B-roll.** Les captures d'écran viennent de sa copine, au cas par cas. Ses seuls apports réguliers : sa voix, et parfois une vidéo qu'il a déjà (atelier, enregistrement d'écran) quand il la propose lui-même.
+→ Par défaut, **toute vidéo se fait en motion design** (Remotion, `ora/remotion/`), avec sa voix. Ne jamais faire dépendre une vidéo d'images à filmer ou de captures à obtenir ; ne pas lui demander de « liste de plans ». Écrans de réglages : illustrations stylisées, pas de fausses copies d'écran présentées comme exactes.
+Erreur de Claude corrigée : le 2026-12-27, script batterie livré avec une liste de 6 plans à filmer, alors que cette contrainte était connue.
+
 ## Décision : la voix d'ORA (propriétaire, 2026-11-06)
 
 **Toutes les voix off sont la voix du propriétaire. Jamais de voix IA.** Raison : compte sans visage (faceless) ; la voix est le seul élément humain qui construit la confiance. Si la voix n'est pas disponible, on attend plutôt que de publier avec une voix IA.
