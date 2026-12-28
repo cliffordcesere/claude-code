@@ -226,6 +226,8 @@ Le 20.12, le propriétaire décide de prendre **Starter** (6 $/mois ; l'offre à
 
 **Retour du 27.12** : la durée de 38 s vient d'une musique de fond et d'un autre extrait ajoutés par le propriétaire à la publication. Et surtout : « tu ne fais que répéter que tout se joue dans les 3 premières secondes, on le sait, le répéter n'a rien changé ». Juste : on n'a jamais changé le mécanisme d'ouverture (toujours une accroche écrite sur l'extrait), seulement le texte. **Ne plus énoncer ce principe : proposer un mécanisme concret, différent, et le tester.** Tests proposés : (A) « Devine le film » en jeu explicite (titre caché assumé, Lucie lance le défi à 0:00, indices, réponse à la fin) ; (B) Lucie en réaction par-dessus l'extrait, qui le met en pause et revient en arrière (point de vue). Mesure : part de spectateurs encore là à 0:03, et commentaires. Demandé : les 3 vidéos les plus vues du compte, pour savoir quels sujets marchent auprès de ce public.
 
+**Ce qui a marché (dit par le propriétaire le 28.12)** : **Spartacus: House of Ashur** — c'est avec cette série que le compte a fait 2 M de vues et gagné ses abonnés. Premier épisode de « Devine le film » (en fait « Devine la série ») sur ce titre. Voix de la série modifiée : « trouve le titre » (films et séries). Demander la vidéo à 2 M pour comprendre ce qui a accroché (ouverture, durée, son).
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au
