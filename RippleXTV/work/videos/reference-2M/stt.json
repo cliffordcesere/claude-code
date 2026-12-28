@@ -1,0 +1,857 @@
+{
+ "langue": "fr",
+ "proba_langue": 0.976,
+ "duree": 60.91,
+ "segments": [
+  {
+   "debut": 0.72,
+   "fin": 2.22,
+   "texte": "Aquillia, présente-toi.",
+   "mots": [
+    {
+     "t": "Aquillia,",
+     "debut": 0.72,
+     "fin": 1.16,
+     "p": 0.45
+    },
+    {
+     "t": "présente",
+     "debut": 1.54,
+     "fin": 1.92,
+     "p": 0.99
+    },
+    {
+     "t": "-toi.",
+     "debut": 1.92,
+     "fin": 2.22,
+     "p": 0.95
+    }
+   ]
+  },
+  {
+   "debut": 10.69,
+   "fin": 11.37,
+   "texte": "Elle est incroyable.",
+   "mots": [
+    {
+     "t": "Elle",
+     "debut": 10.69,
+     "fin": 10.83,
+     "p": 0.79
+    },
+    {
+     "t": "est",
+     "debut": 10.83,
+     "fin": 10.95,
+     "p": 0.84
+    },
+    {
+     "t": "incroyable.",
+     "debut": 10.95,
+     "fin": 11.37,
+     "p": 0.94
+    }
+   ]
+  },
+  {
+   "debut": 13.14,
+   "fin": 15.66,
+   "texte": "Elle a eu du mal à se remettre de son duel dans l'arrêt.",
+   "mots": [
+    {
+     "t": "Elle",
+     "debut": 13.14,
+     "fin": 13.32,
+     "p": 0.91
+    },
+    {
+     "t": "a",
+     "debut": 13.32,
+     "fin": 13.44,
+     "p": 0.97
+    },
+    {
+     "t": "eu",
+     "debut": 13.44,
+     "fin": 13.56,
+     "p": 0.97
+    },
+    {
+     "t": "du",
+     "debut": 13.56,
+     "fin": 13.66,
+     "p": 1.0
+    },
+    {
+     "t": "mal",
+     "debut": 13.66,
+     "fin": 13.9,
+     "p": 1.0
+    },
+    {
+     "t": "à",
+     "debut": 13.9,
+     "fin": 14.08,
+     "p": 0.99
+    },
+    {
+     "t": "se",
+     "debut": 14.08,
+     "fin": 14.2,
+     "p": 0.99
+    },
+    {
+     "t": "remettre",
+     "debut": 14.2,
+     "fin": 14.54,
+     "p": 1.0
+    },
+    {
+     "t": "de",
+     "debut": 14.54,
+     "fin": 14.72,
+     "p": 0.98
+    },
+    {
+     "t": "son",
+     "debut": 14.72,
+     "fin": 14.88,
+     "p": 0.99
+    },
+    {
+     "t": "duel",
+     "debut": 14.88,
+     "fin": 15.14,
+     "p": 0.88
+    },
+    {
+     "t": "dans",
+     "debut": 15.14,
+     "fin": 15.32,
+     "p": 0.99
+    },
+    {
+     "t": "l",
+     "debut": 15.32,
+     "fin": 15.44,
+     "p": 0.82
+    },
+    {
+     "t": "'arrêt.",
+     "debut": 15.44,
+     "fin": 15.66,
+     "p": 0.95
+    }
+   ]
+  },
+  {
+   "debut": 15.78,
+   "fin": 19.6,
+   "texte": "Mais elle a survécu, mais a été victorieuse face à un adversaire plus grand et plus expérimenté.",
+   "mots": [
+    {
+     "t": "Mais",
+     "debut": 15.78,
+     "fin": 15.92,
+     "p": 0.91
+    },
+    {
+     "t": "elle",
+     "debut": 15.92,
+     "fin": 16.04,
+     "p": 0.92
+    },
+    {
+     "t": "a",
+     "debut": 16.04,
+     "fin": 16.08,
+     "p": 0.99
+    },
+    {
+     "t": "survécu,",
+     "debut": 16.08,
+     "fin": 16.62,
+     "p": 0.97
+    },
+    {
+     "t": "mais",
+     "debut": 16.86,
+     "fin": 16.88,
+     "p": 0.86
+    },
+    {
+     "t": "a",
+     "debut": 16.88,
+     "fin": 16.98,
+     "p": 0.31
+    },
+    {
+     "t": "été",
+     "debut": 16.98,
+     "fin": 17.16,
+     "p": 1.0
+    },
+    {
+     "t": "victorieuse",
+     "debut": 17.16,
+     "fin": 17.76,
+     "p": 0.97
+    },
+    {
+     "t": "face",
+     "debut": 17.76,
+     "fin": 17.94,
+     "p": 0.55
+    },
+    {
+     "t": "à",
+     "debut": 17.94,
+     "fin": 18.18,
+     "p": 0.98
+    },
+    {
+     "t": "un",
+     "debut": 18.18,
+     "fin": 18.28,
+     "p": 0.97
+    },
+    {
+     "t": "adversaire",
+     "debut": 18.28,
+     "fin": 18.72,
+     "p": 0.98
+    },
+    {
+     "t": "plus",
+     "debut": 18.72,
+     "fin": 18.92,
+     "p": 0.98
+    },
+    {
+     "t": "grand",
+     "debut": 18.92,
+     "fin": 19.14,
+     "p": 1.0
+    },
+    {
+     "t": "et",
+     "debut": 19.14,
+     "fin": 19.26,
+     "p": 0.98
+    },
+    {
+     "t": "plus",
+     "debut": 19.26,
+     "fin": 19.38,
+     "p": 0.96
+    },
+    {
+     "t": "expérimenté.",
+     "debut": 19.38,
+     "fin": 19.6,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 20.16,
+   "fin": 22.4,
+   "texte": "J'aimerais estimer son mérite de mes yeux.",
+   "mots": [
+    {
+     "t": "J",
+     "debut": 20.16,
+     "fin": 20.26,
+     "p": 0.94
+    },
+    {
+     "t": "'aimerais",
+     "debut": 20.26,
+     "fin": 20.48,
+     "p": 0.92
+    },
+    {
+     "t": "estimer",
+     "debut": 20.48,
+     "fin": 20.92,
+     "p": 0.98
+    },
+    {
+     "t": "son",
+     "debut": 20.92,
+     "fin": 21.12,
+     "p": 0.99
+    },
+    {
+     "t": "mérite",
+     "debut": 21.12,
+     "fin": 21.6,
+     "p": 0.96
+    },
+    {
+     "t": "de",
+     "debut": 21.6,
+     "fin": 21.98,
+     "p": 0.91
+    },
+    {
+     "t": "mes",
+     "debut": 21.98,
+     "fin": 22.16,
+     "p": 0.99
+    },
+    {
+     "t": "yeux.",
+     "debut": 22.16,
+     "fin": 22.4,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 23.28,
+   "fin": 25.8,
+   "texte": "Quoi que le console désire à jour peut le fournir.",
+   "mots": [
+    {
+     "t": "Quoi",
+     "debut": 23.28,
+     "fin": 23.46,
+     "p": 0.84
+    },
+    {
+     "t": "que",
+     "debut": 23.46,
+     "fin": 23.6,
+     "p": 0.98
+    },
+    {
+     "t": "le",
+     "debut": 23.6,
+     "fin": 23.74,
+     "p": 0.99
+    },
+    {
+     "t": "console",
+     "debut": 23.74,
+     "fin": 23.94,
+     "p": 0.21
+    },
+    {
+     "t": "désire",
+     "debut": 23.94,
+     "fin": 24.5,
+     "p": 0.73
+    },
+    {
+     "t": "à",
+     "debut": 24.5,
+     "fin": 24.7,
+     "p": 0.42
+    },
+    {
+     "t": "jour",
+     "debut": 24.7,
+     "fin": 24.98,
+     "p": 0.64
+    },
+    {
+     "t": "peut",
+     "debut": 24.98,
+     "fin": 25.26,
+     "p": 0.86
+    },
+    {
+     "t": "le",
+     "debut": 25.26,
+     "fin": 25.42,
+     "p": 0.99
+    },
+    {
+     "t": "fournir.",
+     "debut": 25.42,
+     "fin": 25.8,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 26.84,
+   "fin": 28.98,
+   "texte": "Choisissez parmi mes hommes qui l'affrontera.",
+   "mots": [
+    {
+     "t": "Choisissez",
+     "debut": 26.84,
+     "fin": 27.28,
+     "p": 0.82
+    },
+    {
+     "t": "parmi",
+     "debut": 27.28,
+     "fin": 27.72,
+     "p": 0.77
+    },
+    {
+     "t": "mes",
+     "debut": 27.72,
+     "fin": 27.88,
+     "p": 0.99
+    },
+    {
+     "t": "hommes",
+     "debut": 27.88,
+     "fin": 28.14,
+     "p": 1.0
+    },
+    {
+     "t": "qui",
+     "debut": 28.14,
+     "fin": 28.34,
+     "p": 0.73
+    },
+    {
+     "t": "l",
+     "debut": 28.34,
+     "fin": 28.48,
+     "p": 0.98
+    },
+    {
+     "t": "'affrontera.",
+     "debut": 28.48,
+     "fin": 28.98,
+     "p": 0.74
+    }
+   ]
+  },
+  {
+   "debut": 29.14,
+   "fin": 32.58,
+   "texte": "Ce sont tous des titans et ils feront d'excellents adversaires.",
+   "mots": [
+    {
+     "t": "Ce",
+     "debut": 29.14,
+     "fin": 29.2,
+     "p": 0.95
+    },
+    {
+     "t": "sont",
+     "debut": 29.2,
+     "fin": 29.36,
+     "p": 1.0
+    },
+    {
+     "t": "tous",
+     "debut": 29.36,
+     "fin": 29.62,
+     "p": 0.99
+    },
+    {
+     "t": "des",
+     "debut": 29.62,
+     "fin": 29.8,
+     "p": 0.99
+    },
+    {
+     "t": "titans",
+     "debut": 29.8,
+     "fin": 30.18,
+     "p": 0.78
+    },
+    {
+     "t": "et",
+     "debut": 30.18,
+     "fin": 30.84,
+     "p": 0.52
+    },
+    {
+     "t": "ils",
+     "debut": 30.84,
+     "fin": 30.96,
+     "p": 0.95
+    },
+    {
+     "t": "feront",
+     "debut": 30.96,
+     "fin": 31.28,
+     "p": 0.99
+    },
+    {
+     "t": "d",
+     "debut": 31.28,
+     "fin": 31.54,
+     "p": 0.98
+    },
+    {
+     "t": "'excellents",
+     "debut": 31.54,
+     "fin": 31.88,
+     "p": 0.85
+    },
+    {
+     "t": "adversaires.",
+     "debut": 31.88,
+     "fin": 32.58,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 34.12,
+   "fin": 35.76,
+   "texte": "Celui-là peut-être ?",
+   "mots": [
+    {
+     "t": "Celui",
+     "debut": 34.12,
+     "fin": 34.56,
+     "p": 0.98
+    },
+    {
+     "t": "-là",
+     "debut": 34.56,
+     "fin": 34.7,
+     "p": 0.91
+    },
+    {
+     "t": "peut",
+     "debut": 34.7,
+     "fin": 34.92,
+     "p": 0.92
+    },
+    {
+     "t": "-être",
+     "debut": 34.92,
+     "fin": 35.14,
+     "p": 0.89
+    },
+    {
+     "t": "?",
+     "debut": 35.14,
+     "fin": 35.76,
+     "p": 0.34
+    }
+   ]
+  },
+  {
+   "debut": 41.78,
+   "fin": 43.16,
+   "texte": "Toutes mes excuses, console.",
+   "mots": [
+    {
+     "t": "Toutes",
+     "debut": 41.78,
+     "fin": 42.16,
+     "p": 0.98
+    },
+    {
+     "t": "mes",
+     "debut": 42.16,
+     "fin": 42.26,
+     "p": 0.99
+    },
+    {
+     "t": "excuses,",
+     "debut": 42.26,
+     "fin": 42.62,
+     "p": 0.99
+    },
+    {
+     "t": "console.",
+     "debut": 42.88,
+     "fin": 43.16,
+     "p": 0.44
+    }
+   ]
+  },
+  {
+   "debut": 43.84,
+   "fin": 46.26,
+   "texte": "Ce combattant n'est pas assez coriasse.",
+   "mots": [
+    {
+     "t": "Ce",
+     "debut": 43.84,
+     "fin": 44.36,
+     "p": 0.52
+    },
+    {
+     "t": "combattant",
+     "debut": 44.36,
+     "fin": 44.88,
+     "p": 0.87
+    },
+    {
+     "t": "n",
+     "debut": 44.88,
+     "fin": 45.0,
+     "p": 0.92
+    },
+    {
+     "t": "'est",
+     "debut": 45.0,
+     "fin": 45.06,
+     "p": 1.0
+    },
+    {
+     "t": "pas",
+     "debut": 45.06,
+     "fin": 45.18,
+     "p": 1.0
+    },
+    {
+     "t": "assez",
+     "debut": 45.18,
+     "fin": 45.42,
+     "p": 0.59
+    },
+    {
+     "t": "coriasse.",
+     "debut": 45.42,
+     "fin": 46.26,
+     "p": 0.62
+    }
+   ]
+  },
+  {
+   "debut": 46.78,
+   "fin": 50.98,
+   "texte": "J'aimerais vous offrir un spectacle qui soit digne de ma renommée.",
+   "mots": [
+    {
+     "t": "J",
+     "debut": 46.78,
+     "fin": 47.3,
+     "p": 0.98
+    },
+    {
+     "t": "'aimerais",
+     "debut": 47.3,
+     "fin": 47.62,
+     "p": 0.98
+    },
+    {
+     "t": "vous",
+     "debut": 47.62,
+     "fin": 47.72,
+     "p": 1.0
+    },
+    {
+     "t": "offrir",
+     "debut": 47.72,
+     "fin": 48.1,
+     "p": 1.0
+    },
+    {
+     "t": "un",
+     "debut": 48.1,
+     "fin": 48.32,
+     "p": 0.99
+    },
+    {
+     "t": "spectacle",
+     "debut": 48.32,
+     "fin": 48.78,
+     "p": 0.99
+    },
+    {
+     "t": "qui",
+     "debut": 48.78,
+     "fin": 49.52,
+     "p": 0.81
+    },
+    {
+     "t": "soit",
+     "debut": 49.52,
+     "fin": 49.76,
+     "p": 0.98
+    },
+    {
+     "t": "digne",
+     "debut": 49.76,
+     "fin": 50.2,
+     "p": 0.98
+    },
+    {
+     "t": "de",
+     "debut": 50.2,
+     "fin": 50.36,
+     "p": 0.99
+    },
+    {
+     "t": "ma",
+     "debut": 50.36,
+     "fin": 50.48,
+     "p": 0.72
+    },
+    {
+     "t": "renommée.",
+     "debut": 50.48,
+     "fin": 50.98,
+     "p": 0.97
+    }
+   ]
+  },
+  {
+   "debut": 51.52,
+   "fin": 54.2,
+   "texte": "Une sauvage, je vous l'avais dit.",
+   "mots": [
+    {
+     "t": "Une",
+     "debut": 51.52,
+     "fin": 51.72,
+     "p": 0.93
+    },
+    {
+     "t": "sauvage,",
+     "debut": 51.72,
+     "fin": 52.6,
+     "p": 0.97
+    },
+    {
+     "t": "je",
+     "debut": 53.08,
+     "fin": 53.34,
+     "p": 0.95
+    },
+    {
+     "t": "vous",
+     "debut": 53.34,
+     "fin": 53.54,
+     "p": 0.99
+    },
+    {
+     "t": "l",
+     "debut": 53.54,
+     "fin": 53.64,
+     "p": 0.99
+    },
+    {
+     "t": "'avais",
+     "debut": 53.64,
+     "fin": 53.78,
+     "p": 0.91
+    },
+    {
+     "t": "dit.",
+     "debut": 53.78,
+     "fin": 54.2,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 54.3,
+   "fin": 57.16,
+   "texte": "Je la punirai pour avoir osé vous adresser la parole sans autorisation.",
+   "mots": [
+    {
+     "t": "Je",
+     "debut": 54.3,
+     "fin": 54.4,
+     "p": 0.99
+    },
+    {
+     "t": "la",
+     "debut": 54.4,
+     "fin": 54.52,
+     "p": 0.7
+    },
+    {
+     "t": "punirai",
+     "debut": 54.52,
+     "fin": 54.92,
+     "p": 0.94
+    },
+    {
+     "t": "pour",
+     "debut": 54.92,
+     "fin": 55.08,
+     "p": 0.98
+    },
+    {
+     "t": "avoir",
+     "debut": 55.08,
+     "fin": 55.22,
+     "p": 0.99
+    },
+    {
+     "t": "osé",
+     "debut": 55.22,
+     "fin": 55.52,
+     "p": 0.94
+    },
+    {
+     "t": "vous",
+     "debut": 55.52,
+     "fin": 55.62,
+     "p": 0.99
+    },
+    {
+     "t": "adresser",
+     "debut": 55.62,
+     "fin": 55.94,
+     "p": 0.93
+    },
+    {
+     "t": "la",
+     "debut": 55.94,
+     "fin": 56.14,
+     "p": 0.98
+    },
+    {
+     "t": "parole",
+     "debut": 56.14,
+     "fin": 56.38,
+     "p": 0.99
+    },
+    {
+     "t": "sans",
+     "debut": 56.38,
+     "fin": 56.6,
+     "p": 0.91
+    },
+    {
+     "t": "autorisation.",
+     "debut": 56.6,
+     "fin": 57.16,
+     "p": 0.98
+    }
+   ]
+  },
+  {
+   "debut": 58.04,
+   "fin": 59.08,
+   "texte": "Doctoret !",
+   "mots": [
+    {
+     "t": "Doctoret",
+     "debut": 58.04,
+     "fin": 58.56,
+     "p": 0.48
+    },
+    {
+     "t": "!",
+     "debut": 58.56,
+     "fin": 59.08,
+     "p": 0.26
+    }
+   ]
+  },
+  {
+   "debut": 59.08,
+   "fin": 59.62,
+   "texte": "Attends.",
+   "mots": [
+    {
+     "t": "Attends.",
+     "debut": 59.08,
+     "fin": 59.62,
+     "p": 0.89
+    }
+   ]
+  }
+ ]
+}

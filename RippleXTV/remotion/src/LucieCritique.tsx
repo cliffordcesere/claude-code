@@ -11,19 +11,26 @@ import type {Cle, EtatLucie, NomPose} from './Lucie';
 export type LucieProps = {
   video: string; voix: string;
   fond?: {debut: number; volume: number};          // son de la bande-annonce sous la voix (à partir de « debut » s)
-  plans: Plan[]; sousTitres: SousTitre[]; visemes: Cle[]; niveaux: number[]; passages: [number, number][]; accents: number[];
+  plans: PlanPlus[]; sousTitres: SousTitre[]; visemes: Cle[]; niveaux: number[]; passages: [number, number][]; accents: number[];
   poses: {debut: number; fin: number; pose: NomPose}[];
   fiches: {debut: number; fin: number; etiquette: string; lignes: string[]; grand?: boolean}[];
   effets: {t: number; type: 'exclamation' | 'impact' | 'eclat' | 'goutte'}[];
   plisse: [number, number][]; clins: number[]; inclinaisons: {debut: number; fin: number; angle: number}[];
   question: string; rubrique: string; dureeVideo: number; dureeCarte: number; luminosite?: number;
   credit?: string;                                  // mention sur le carton final (ex. « Voix : elevenlabs.io »)
+  // Format « Devine le titre » (27.12) : vidéo plein écran, en-tête réduit au X, étiquettes au centre, pas de carton (dureeCarte 0).
+  plein?: boolean;
+  entete?: 'complet' | 'logo';
+  positions?: {sousTitres?: number; sol?: number; x?: number};
+  etiquettes?: {debut: number; fin: number; texte: string; style: 'indice' | 'compte' | 'titre' | 'info'; sur?: string}[];
 };
+// Un plan peut être flouté (px), recadré (cadre : position horizontale de l'image, en %), et garder son propre son (volume).
+type PlanPlus = Plan & {flou?: number; cadre?: number; volume?: number};
 
 const BANDE = {haut: 250, h: 720};
-const SOUS_TITRES = 862;   // sur le bas de la bande (dégradé)
-const SOL = 1660;          // pieds de Lucie ; tête et bouche restent au-dessus de 1 440 px
-const XBASE = 290;
+const SOUS_TITRES_DEFAUT = 862;   // sur le bas de la bande (dégradé)
+const SOL_DEFAUT = 1660;          // pieds de Lucie ; tête et bouche restent au-dessus de 1 440 px
+const XBASE_DEFAUT = 290;
 const AVANT = 0.06;        // durée d'une transition de pose avant / après la bascule (s)
 const APRES = 0.12;
 // Pose intermédiaire par laquelle passe le geste pour atteindre (ou quitter) chaque pose.
@@ -50,6 +57,9 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
   const {fps} = useVideoConfig();
   const t = f / fps;
   const debutCarte = Math.round(p.dureeVideo * fps);
+  const SOUS_TITRES = p.positions?.sousTitres ?? SOUS_TITRES_DEFAUT;
+  const SOL = p.positions?.sol ?? SOL_DEFAUT;
+  const XBASE = p.positions?.x ?? XBASE_DEFAUT;
 
   // --- État de Lucie ---
   const arrivee = spring({frame: f - 2, fps, config: {damping: 13, mass: 0.55}});
@@ -149,18 +159,30 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
           }} />
       ) : null}
 
-      {/* Bande vidéo */}
-      <div style={{position: 'absolute', left: 0, top: BANDE.haut, width: 1080, height: BANDE.h, overflow: 'hidden'}}>
-        {p.plans.map((pl, i) => (
-          <Sequence key={i} from={Math.round(pl.a * fps)} durationInFrames={Math.round((pl.fin - pl.debut) * fps)}>
-            <OffthreadVideo src={staticFile(p.video)} startFrom={Math.round(pl.image * fps)} muted
-              style={{width: 1080, height: BANDE.h, objectFit: 'cover', filter: `brightness(${p.luminosite ?? 1.2}) contrast(1.05) saturate(1.05)`}} />
-          </Sequence>
-        ))}
+      {/* Vidéo : bande (format Lucie) ou plein écran (format « Devine le titre ») */}
+      <div style={{position: 'absolute', left: 0, top: p.plein ? 0 : BANDE.haut, width: 1080, height: p.plein ? 1920 : BANDE.h, overflow: 'hidden'}}>
+        {p.plans.map((pl, i) => {
+          const n = Math.round((pl.fin - pl.debut) * fps);
+          return (
+            <Sequence key={i} from={Math.round(pl.a * fps)} durationInFrames={n}>
+              <OffthreadVideo src={staticFile(p.video)} startFrom={Math.round(pl.image * fps)} muted={pl.volume === undefined}
+                volume={(j) => (pl.volume ?? 0) * interpolate(j, [0, 4, n - 4, n], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+                style={{width: 1080, height: p.plein ? 1920 : BANDE.h, objectFit: 'cover', objectPosition: `${pl.cadre ?? 50}% 50%`,
+                  filter: `brightness(${p.luminosite ?? 1.2}) contrast(1.05) saturate(1.05)${pl.flou ? ` blur(${pl.flou}px)` : ''}`}} />
+            </Sequence>
+          );
+        })}
       </div>
-      <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.abyss} 0, ${C.abyss} ${BANDE.haut - 10}px, rgba(8,9,12,0) ${BANDE.haut + 70}px, rgba(8,9,12,0) ${BANDE.haut + BANDE.h - 160}px, ${C.abyss} ${BANDE.haut + BANDE.h}px)`}} />
+      {p.plein ? (
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,9,12,.6) 0, rgba(8,9,12,0) 300px, rgba(8,9,12,0) 860px, rgba(8,9,12,.55) 1080px, rgba(8,9,12,.85) 1700px)'}} />
+      ) : (
+        <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.abyss} 0, ${C.abyss} ${BANDE.haut - 10}px, rgba(8,9,12,0) ${BANDE.haut + 70}px, rgba(8,9,12,0) ${BANDE.haut + BANDE.h - 160}px, ${C.abyss} ${BANDE.haut + BANDE.h}px)`}} />
+      )}
 
-      {/* En-tête */}
+      {/* En-tête (ou seulement le X, en petit, dans le format « Devine le titre ») */}
+      {p.entete === 'logo' ? (
+        <Img src={staticFile('assets/logos/RXTV_monogramme_blanc_v01.svg')} style={{position: 'absolute', left: 64, top: 172, height: 34, opacity: 0.9}} />
+      ) : (
       <div style={{position: 'absolute', left: 64, right: 64, top: 172, display: 'flex', justifyContent: 'space-between',
         font: '500 30px/1 Inter', letterSpacing: '.01em', textShadow: ombre}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
@@ -168,6 +190,39 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
         </div>
         <div style={{color: C.cyan, fontWeight: 600}}>{p.rubrique}</div>
       </div>
+      )}
+
+      {/* Étiquettes au centre : indice, compte à rebours, titre révélé, information */}
+      {(p.etiquettes ?? []).map((et, i) => {
+        if (t < et.debut || t >= et.fin) return null;
+        const d0 = Math.round(et.debut * fps);
+        const pop = spring({frame: f - d0, fps, config: {damping: 11, mass: 0.45}});
+        const sortie = interpolate(t, [et.fin - 0.15, et.fin], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        const base: React.CSSProperties = {position: 'absolute', left: 90, right: 90, display: 'flex', flexDirection: 'column', alignItems: 'center',
+          opacity: Math.min(1, pop * 1.5) * sortie, transform: `scale(${0.85 + 0.15 * pop})`, textShadow: ombre};
+        if (et.style === 'indice')
+          return (
+            <div key={i} style={{...base, top: 330}}>
+              <div style={{font: '600 44px/1 Inter', padding: '16px 34px', borderRadius: 999, border: `2px solid ${C.cyan}`, background: 'rgba(8,9,12,.55)', textShadow: 'none'}}>{et.texte}</div>
+            </div>
+          );
+        if (et.style === 'compte')
+          return (
+            <div key={i} style={{...base, top: 560, font: '600 280px/1 Inter', color: C.cyan, letterSpacing: '-.04em'}}>{et.texte}</div>
+          );
+        if (et.style === 'titre')
+          return (
+            <div key={i} style={{...base, top: 520, textAlign: 'center'}}>
+              {et.sur ? <div style={{font: '500 40px/1.2 Inter', color: C.blanc, marginBottom: 10}}>{et.sur}</div> : null}
+              <div style={{font: '600 104px/1.0 Inter', letterSpacing: '-.03em', color: C.blanc}}>{fr(et.texte)}</div>
+            </div>
+          );
+        return (
+          <div key={i} style={{...base, top: 790}}>
+            <div style={{font: '600 40px/1 Inter', padding: '14px 30px', borderRadius: 999, background: C.cyan, color: C.abyss, textShadow: 'none'}}>{fr(et.texte)}</div>
+          </div>
+        );
+      })}
 
       {/* Fiches à droite de Lucie */}
       {p.fiches.map((fi, i) => {
@@ -271,9 +326,11 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
         </div>
       ) : null}
 
-      <Sequence from={debutCarte}>
-        <Carte titre="" afficherTitre={false} question={p.question} credit={p.credit} />
-      </Sequence>
+      {p.dureeCarte > 0 ? (
+        <Sequence from={debutCarte}>
+          <Carte titre="" afficherTitre={false} question={p.question} credit={p.credit} />
+        </Sequence>
+      ) : null}
     </AbsoluteFill>
   );
 };

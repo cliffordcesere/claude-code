@@ -1,0 +1,348 @@
+{
+ "langue": "fr",
+ "proba_langue": 1,
+ "duree": 19.15,
+ "segments": [
+  {
+   "debut": 0.0,
+   "fin": 0.68,
+   "texte": "Trois indices.",
+   "mots": [
+    {
+     "t": "Trois",
+     "debut": 0.0,
+     "fin": 0.44,
+     "p": 0.9
+    },
+    {
+     "t": "indices.",
+     "debut": 0.44,
+     "fin": 0.68,
+     "p": 0.97
+    }
+   ]
+  },
+  {
+   "debut": 1.3,
+   "fin": 4.84,
+   "texte": "Trouve le titre avant le troisième et écrit-lu en commentaire.",
+   "mots": [
+    {
+     "t": "Trouve",
+     "debut": 1.3,
+     "fin": 1.72,
+     "p": 0.93
+    },
+    {
+     "t": "le",
+     "debut": 1.72,
+     "fin": 1.84,
+     "p": 0.97
+    },
+    {
+     "t": "titre",
+     "debut": 1.84,
+     "fin": 2.08,
+     "p": 1.0
+    },
+    {
+     "t": "avant",
+     "debut": 2.08,
+     "fin": 2.28,
+     "p": 1.0
+    },
+    {
+     "t": "le",
+     "debut": 2.28,
+     "fin": 2.42,
+     "p": 0.99
+    },
+    {
+     "t": "troisième",
+     "debut": 2.42,
+     "fin": 2.78,
+     "p": 0.94
+    },
+    {
+     "t": "et",
+     "debut": 2.78,
+     "fin": 3.38,
+     "p": 0.86
+    },
+    {
+     "t": "écrit",
+     "debut": 3.38,
+     "fin": 3.76,
+     "p": 0.63
+    },
+    {
+     "t": "-lu",
+     "debut": 3.76,
+     "fin": 3.94,
+     "p": 0.91
+    },
+    {
+     "t": "en",
+     "debut": 3.94,
+     "fin": 4.06,
+     "p": 0.52
+    },
+    {
+     "t": "commentaire.",
+     "debut": 4.06,
+     "fin": 4.84,
+     "p": 0.95
+    }
+   ]
+  },
+  {
+   "debut": 5.2,
+   "fin": 5.94,
+   "texte": "Je te regarde.",
+   "mots": [
+    {
+     "t": "Je",
+     "debut": 5.2,
+     "fin": 5.38,
+     "p": 0.91
+    },
+    {
+     "t": "te",
+     "debut": 5.38,
+     "fin": 5.48,
+     "p": 0.99
+    },
+    {
+     "t": "regarde.",
+     "debut": 5.48,
+     "fin": 5.94,
+     "p": 0.99
+    }
+   ]
+  },
+  {
+   "debut": 6.58,
+   "fin": 7.28,
+   "texte": "Indice 1.",
+   "mots": [
+    {
+     "t": "Indice",
+     "debut": 6.58,
+     "fin": 7.04,
+     "p": 0.86
+    },
+    {
+     "t": "1.",
+     "debut": 7.04,
+     "fin": 7.28,
+     "p": 0.8
+    }
+   ]
+  },
+  {
+   "debut": 7.8,
+   "fin": 8.52,
+   "texte": "Indice 2.",
+   "mots": [
+    {
+     "t": "Indice",
+     "debut": 7.8,
+     "fin": 8.28,
+     "p": 0.99
+    },
+    {
+     "t": "2.",
+     "debut": 8.28,
+     "fin": 8.52,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "debut": 8.9,
+   "fin": 10.08,
+   "texte": "Là, ça devient facile.",
+   "mots": [
+    {
+     "t": "Là,",
+     "debut": 8.9,
+     "fin": 9.22,
+     "p": 0.99
+    },
+    {
+     "t": "ça",
+     "debut": 9.36,
+     "fin": 9.48,
+     "p": 0.99
+    },
+    {
+     "t": "devient",
+     "debut": 9.48,
+     "fin": 9.64,
+     "p": 1.0
+    },
+    {
+     "t": "facile.",
+     "debut": 9.64,
+     "fin": 10.08,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "debut": 10.5,
+   "fin": 11.28,
+   "texte": "Indice 3.",
+   "mots": [
+    {
+     "t": "Indice",
+     "debut": 10.5,
+     "fin": 11.02,
+     "p": 1.0
+    },
+    {
+     "t": "3.",
+     "debut": 11.02,
+     "fin": 11.28,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "debut": 11.78,
+   "fin": 13.98,
+   "texte": "Si tu ne trouves pas maintenant...",
+   "mots": [
+    {
+     "t": "Si",
+     "debut": 11.78,
+     "fin": 12.38,
+     "p": 0.54
+    },
+    {
+     "t": "tu",
+     "debut": 12.38,
+     "fin": 12.52,
+     "p": 1.0
+    },
+    {
+     "t": "ne",
+     "debut": 12.52,
+     "fin": 12.6,
+     "p": 0.99
+    },
+    {
+     "t": "trouves",
+     "debut": 12.6,
+     "fin": 12.88,
+     "p": 0.98
+    },
+    {
+     "t": "pas",
+     "debut": 12.88,
+     "fin": 13.02,
+     "p": 1.0
+    },
+    {
+     "t": "maintenant...",
+     "debut": 13.02,
+     "fin": 13.98,
+     "p": 0.64
+    }
+   ]
+  },
+  {
+   "debut": 13.98,
+   "fin": 14.7,
+   "texte": "La réponse.",
+   "mots": [
+    {
+     "t": "La",
+     "debut": 13.98,
+     "fin": 14.26,
+     "p": 0.66
+    },
+    {
+     "t": "réponse.",
+     "debut": 14.26,
+     "fin": 14.7,
+     "p": 0.98
+    }
+   ]
+  },
+  {
+   "debut": 15.8,
+   "fin": 17.52,
+   "texte": "Alors, tu l'avais ?",
+   "mots": [
+    {
+     "t": "Alors,",
+     "debut": 15.8,
+     "fin": 16.4,
+     "p": 0.83
+    },
+    {
+     "t": "tu",
+     "debut": 16.7,
+     "fin": 16.84,
+     "p": 1.0
+    },
+    {
+     "t": "l",
+     "debut": 16.84,
+     "fin": 16.96,
+     "p": 0.98
+    },
+    {
+     "t": "'avais",
+     "debut": 16.96,
+     "fin": 17.14,
+     "p": 0.99
+    },
+    {
+     "t": "?",
+     "debut": 17.14,
+     "fin": 17.52,
+     "p": 0.75
+    }
+   ]
+  },
+  {
+   "debut": 17.52,
+   "fin": 18.98,
+   "texte": "Sois honnête, je le saurais.",
+   "mots": [
+    {
+     "t": "Sois",
+     "debut": 17.52,
+     "fin": 17.84,
+     "p": 0.87
+    },
+    {
+     "t": "honnête,",
+     "debut": 17.84,
+     "fin": 18.18,
+     "p": 0.99
+    },
+    {
+     "t": "je",
+     "debut": 18.46,
+     "fin": 18.54,
+     "p": 1.0
+    },
+    {
+     "t": "le",
+     "debut": 18.54,
+     "fin": 18.68,
+     "p": 0.97
+    },
+    {
+     "t": "saurais.",
+     "debut": 18.68,
+     "fin": 18.98,
+     "p": 0.84
+    }
+   ]
+  }
+ ]
+}

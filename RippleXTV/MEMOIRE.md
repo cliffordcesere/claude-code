@@ -228,6 +228,8 @@ Le 20.12, le propriétaire décide de prendre **Starter** (6 $/mois ; l'offre à
 
 **Ce qui a marché (dit par le propriétaire le 28.12)** : **Spartacus: House of Ashur** — c'est avec cette série que le compte a fait 2 M de vues et gagné ses abonnés. Premier épisode de « Devine le film » (en fait « Devine la série ») sur ce titre. Voix de la série modifiée : « trouve le titre » (films et séries). Demander la vidéo à 2 M pour comprendre ce qui a accroché (ouverture, durée, son).
 
+**Format « Devine le titre » (28.12)** : épisode 1 « Devine la série » = Spartacus: House of Ashur, v01 rendue (`work/videos/devine-le-film/ep01-house-of-ashur/`). Modèle LucieCritique en mode plein écran (`plein`, `entete: 'logo'`, `etiquettes` indice / compte / titre / info, `positions`, son propre à chaque plan, `dureeCarte: 0`). Voix de Lucie commune à la série (`work/videos/devine-le-film/voix-lucie-serie-v01.mp3`, 19 s), espacée au montage selon les indices ; `voix-locale.py` accepte une pause minimale (4e argument) et n'enjambe plus deux phrases. **Vidéo de référence à 2,6 M** analysée : `work/videos/reference-2M/notes.md` (VF dès 0,7 s, image lumineuse, surnom « La déesse de la mort 💀 » en petit texte, aucun habillage, suspense final ; recherches « achillia », « la déesse de la mort »). Légende : ne jamais y mettre le titre d'un « Devine le titre ».
+
 ## Stockage (18.12)
 
 **Les vidéos finies ne sont plus stockées dans le dépôt** (`RippleXTV/.gitignore` : `exports/**/*.mp4`, `.mov`). Elles sont envoyées au

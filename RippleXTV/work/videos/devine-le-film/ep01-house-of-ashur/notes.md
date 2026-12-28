@@ -12,3 +12,27 @@ Indices retenus (du plus discret au plus évident), sans nudité ni sang :
 2. 1:13–1:15 — une gladiatrice qui saute dans l'arène.
 3. 0:07 et 0:43 — gros plans du personnage le plus présent : **à confirmer par le propriétaire que c'est Ashur**.
 Réponse : le titre écrit par nous (pas le logo de la série) sur l'arène pleine (1:11–1:12), avec « Saison 2 confirmée ».
+
+## v01 (28.12.2026)
+- Plein écran, 27,6 s, pas de carton final. Voix de Lucie de la série, espacée au montage (voix-montee.wav ; morceaux dans voix-montee.json).
+- 0:00 défi de Lucie sur images floues ; indices 1 (1,3 s), 2 (52,4 s), 3 (71,5 s) ; compte à rebours ; « Spartacus / House of Ashur »
+  + « Saison 2 confirmée ». Débuts des indices décalés après les fondus au noir de la bande-annonce ; carton « THIS WINTER » évité.
+- Indice 3 (la gladiatrice) remplace les gros plans de l'homme : pas besoin de confirmer qu'il s'agit d'Ashur.
+
+## Légende TikTok (le titre n'y figure pas : ce serait la réponse)
+```
+À quel indice tu as trouvé : 1, 2 ou 3 ?
+Indice bonus pour ceux qui étaient là en février : la déesse de la mort.
+Voix : elevenlabs.io
+#devinelaserie #serie #series #gladiateurs #quiz
+```
+Liste de lecture : nouvelle liste « Devine le titre » proposée. Pas de case adulte (combats, rien d'explicite).
+
+## Message WhatsApp
+```
+Nouvelle vidéo · Devine le titre
+
+Trois indices. Lucie te met au défi de trouver la série avant le troisième.
+
+▶ [lien TikTok]
+```

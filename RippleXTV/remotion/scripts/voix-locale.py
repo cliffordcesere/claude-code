@@ -1,5 +1,5 @@
 """Calage d'une voix off sans API (remplace l'alignement ElevenLabs, bloqué depuis le 20.12.2026).
-Usage : python3 -I scripts/voix-locale.py voix.mp3 morceaux.json sortie.json
+Usage : python3 -I scripts/voix-locale.py voix.mp3 morceaux.json sortie.json [pause_min]
 - morceaux.json : liste des morceaux de phrase dans l'ordre, un par passage parlé (séparés par une pause dans l'audio).
 - Détection des passages : silence sous -38 dBFS pendant au moins 0,18 s. Le script s'arrête si leur nombre diffère de celui des morceaux.
 - Sortie : sousTitres (une ligne, 6 mots et 30 caractères au plus), visemes (mêmes classes que visemes.py),
@@ -12,7 +12,8 @@ import sys
 import numpy as np
 
 src, fmorceaux, out = sys.argv[1], sys.argv[2], sys.argv[3]
-SR, FPS, SEUIL, PAUSE = 16000, 30, -38.0, 0.18
+# 4e argument facultatif : pause minimale entre deux passages (0,18 s par défaut ; plus long pour une voix déjà espacée au montage).
+SR, FPS, SEUIL, PAUSE = 16000, 30, -38.0, (float(sys.argv[4]) if len(sys.argv) > 4 else 0.18)
 morceaux = json.load(open(fmorceaux, encoding="utf-8"))
 
 pcm = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
@@ -99,7 +100,9 @@ def couper(txt):
             fins = [m[-1].lower() for m in acc[:-1]]
             mauvaises = sum(1 for w in fins if w in PETITS or w.endswith("'"))
             virgules = sum(1 for w in fins if w[-1] in ",;:")
-            cle = (len(acc) + 1.1 * mauvaises - 0.3 * virgules, max(len(" ".join(m)) for m in acc))
+            # Une ligne n'enjambe pas la fin d'une phrase (« Trois indices. Trouve » est interdit).
+            enjambe = sum(1 for m in acc for w in m[:-1] if w[-1] in ".?!…")
+            cle = (len(acc) + 1.1 * mauvaises - 0.3 * virgules + 2.0 * enjambe, max(len(" ".join(m)) for m in acc))
             if best is None or cle < best[0]:
                 best = (cle, [list(m) for m in acc])
             return
