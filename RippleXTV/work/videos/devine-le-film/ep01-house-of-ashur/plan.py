@@ -11,12 +11,12 @@ FPS = 30
 cal = json.load(open(ICI / "voix-calage.json", encoding="utf-8"))
 # (début dans la bande-annonce, durée, flou px, volume du son d'origine, cadre %)
 PLANS = [
-    (81.4, 3.80, 26, 0.15, 50), (63.6, 2.55, 26, 0.15, 50),      # 0:00 défi de Lucie, images floues en mouvement
-    (1.3, 4.00, 0, 0.30, 50),                                     # indice 1 : la maison des gladiateurs (0,7–1,2 s : fondu au noir)
-    (52.4, 4.00, 0, 0.30, 50),                                    # indice 2 : les combats
-    (71.5, 4.00, 0, 0.30, 50),                                    # indice 3 : la gladiatrice dans l'arène (71,1–71,4 s : fondu au noir)
-    (72.9, 1.55, 18, 0.25, 50),                                   # compte à rebours (le saut, flou ; 75,8 s = carton « THIS WINTER »)
-    (97.6, 2.60, 0, 0.40, 50), (89.9, 2.00, 0, 0.40, 50), (81.4, 3.10, 0, 0.40, 50),   # la réponse
+    (81.4, 3.80, 26, 0.08, 50), (63.6, 2.55, 26, 0.08, 50),      # 0:00 défi de Lucie, images floues en mouvement
+    (1.3, 4.00, 0, 0.14, 50),                                     # indice 1 : la maison des gladiateurs (0,7–1,2 s : fondu au noir)
+    (52.4, 4.00, 0, 0.14, 50),                                    # indice 2 : les combats
+    (71.5, 4.00, 0, 0.14, 50),                                    # indice 3 : la gladiatrice dans l'arène (71,1–71,4 s : fondu au noir)
+    (72.9, 1.55, 18, 0.12, 50),                                   # compte à rebours (le saut, flou ; 75,8 s = carton « THIS WINTER »)
+    (97.6, 2.60, 0, 0.20, 50), (89.9, 2.00, 0, 0.20, 50), (81.4, 3.10, 0, 0.20, 50),   # la réponse
 ]
 plans, cur = [], 0
 for image, d, flou, vol, cadre in PLANS:
@@ -29,11 +29,15 @@ duree = round(cur / FPS, 3)
 props = {
     "video": "videos/devine-le-film/ep01-house-of-ashur/bande-annonce.mp4",
     "voix": "videos/devine-le-film/ep01-house-of-ashur/voix-montee.wav",
+    # Retour du 28.12 : coupes trop visibles → fondu enchaîné de 8 images ; série trop forte sous la voix → volumes baissés
+    # (anglais, en fond) et son divisé par 2,5 quand Lucie parle ; accroche écrite ajoutée (petit texte en haut, 0–3,2 s).
+    "fondu": 8, "sourdine": 0.4,
     "plein": True, "entete": "logo", "rubrique": "", "question": "", "fiches": [],
     "positions": {"sousTitres": 960, "sol": 1690, "x": 290},
     "plans": plans,
     "sousTitres": cal["sousTitres"], "visemes": cal["visemes"], "accents": cal["accents"], "niveaux": cal["niveaux"], "passages": cal["passages"],
     "etiquettes": [
+        {"debut": 0.0, "fin": 3.2, "texte": "Les vrais fans trouvent au premier indice.", "style": "accroche"},
         {"debut": 6.35, "fin": 10.25, "texte": "Indice 1", "style": "indice"},
         {"debut": 10.35, "fin": 14.25, "texte": "Indice 2", "style": "indice"},
         {"debut": 14.35, "fin": 18.25, "texte": "Indice 3", "style": "indice"},

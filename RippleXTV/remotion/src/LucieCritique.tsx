@@ -22,7 +22,9 @@ export type LucieProps = {
   plein?: boolean;
   entete?: 'complet' | 'logo';
   positions?: {sousTitres?: number; sol?: number; x?: number};
-  etiquettes?: {debut: number; fin: number; texte: string; style: 'indice' | 'compte' | 'titre' | 'info'; sur?: string}[];
+  etiquettes?: {debut: number; fin: number; texte: string; style: 'indice' | 'compte' | 'titre' | 'info' | 'accroche'; sur?: string}[];
+  fondu?: number;          // fondu enchaîné entre deux plans, en images (0 = coupe franche)
+  sourdine?: number;       // facteur appliqué au son des plans pendant que Lucie parle (1 = aucun)
 };
 // Un plan peut être flouté (px), recadré (cadre : position horizontale de l'image, en %), et garder son propre son (volume).
 type PlanPlus = Plan & {flou?: number; cadre?: number; volume?: number};
@@ -162,13 +164,25 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
       {/* Vidéo : bande (format Lucie) ou plein écran (format « Devine le titre ») */}
       <div style={{position: 'absolute', left: 0, top: p.plein ? 0 : BANDE.haut, width: 1080, height: p.plein ? 1920 : BANDE.h, overflow: 'hidden'}}>
         {p.plans.map((pl, i) => {
+          // Fondu enchaîné : chaque plan (sauf le premier) commence F images plus tôt, en montant par-dessus le précédent ;
+          // son contenu est décalé d'autant pour rester calé. Le son se croise de la même façon, et baisse quand Lucie parle.
+          const F = i > 0 ? (p.fondu ?? 0) : 0;
           const n = Math.round((pl.fin - pl.debut) * fps);
+          const d0 = Math.round(pl.a * fps) - F;
+          const sortieF = i < p.plans.length - 1 ? (p.fondu ?? 0) : 0;
           return (
-            <Sequence key={i} from={Math.round(pl.a * fps)} durationInFrames={n}>
-              <OffthreadVideo src={staticFile(p.video)} startFrom={Math.round(pl.image * fps)} muted={pl.volume === undefined}
-                volume={(j) => (pl.volume ?? 0) * interpolate(j, [0, 4, n - 4, n], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
-                style={{width: 1080, height: p.plein ? 1920 : BANDE.h, objectFit: 'cover', objectPosition: `${pl.cadre ?? 50}% 50%`,
-                  filter: `brightness(${p.luminosite ?? 1.2}) contrast(1.05) saturate(1.05)${pl.flou ? ` blur(${pl.flou}px)` : ''}`}} />
+            <Sequence key={i} from={d0} durationInFrames={n + F + sortieF}>
+              <AbsoluteFill style={{opacity: F ? interpolate(f - d0, [0, F], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 1}}>
+                <OffthreadVideo src={staticFile(p.video)} startFrom={Math.max(0, Math.round(pl.image * fps) - F)} muted={pl.volume === undefined}
+                  volume={(j) => {
+                    const g = (d0 + j) / fps;
+                    const enVoix = p.passages.some(([a, b]) => g >= a - 0.15 && g <= b + 0.15);
+                    const bords = interpolate(j, [0, Math.max(4, F), n + F + sortieF - Math.max(4, sortieF), n + F + sortieF], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+                    return (pl.volume ?? 0) * bords * (enVoix ? p.sourdine ?? 1 : 1);
+                  }}
+                  style={{width: 1080, height: p.plein ? 1920 : BANDE.h, objectFit: 'cover', objectPosition: `${pl.cadre ?? 50}% 50%`,
+                    filter: `brightness(${p.luminosite ?? 1.2}) contrast(1.05) saturate(1.05)${pl.flou ? ` blur(${pl.flou}px)` : ''}`}} />
+              </AbsoluteFill>
             </Sequence>
           );
         })}
@@ -204,6 +218,12 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
           return (
             <div key={i} style={{...base, top: 330}}>
               <div style={{font: '600 44px/1 Inter', padding: '16px 34px', borderRadius: 999, border: `2px solid ${C.cyan}`, background: 'rgba(8,9,12,.55)', textShadow: 'none'}}>{et.texte}</div>
+            </div>
+          );
+        if (et.style === 'accroche')   // petit texte de curiosité en haut, à la manière d'un texte TikTok (leçon de la vidéo à 2,6 M)
+          return (
+            <div key={i} style={{...base, top: 250}}>
+              <div style={{font: '600 38px/1.2 Inter', padding: '12px 26px', borderRadius: 14, background: 'rgba(240,242,245,.94)', color: C.abyss, textShadow: 'none', textAlign: 'center'}}>{fr(et.texte)}</div>
             </div>
           );
         if (et.style === 'compte')

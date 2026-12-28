@@ -36,3 +36,8 @@ Trois indices. Lucie te met au défi de trouver la série avant le troisième.
 
 ▶ [lien TikTok]
 ```
+
+## v02 (28.12.2026) — retours du propriétaire
+- Accroche écrite ajoutée (0–3,2 s, petit texte en haut) : « Les vrais fans trouvent au premier indice. »
+- Fondus enchaînés de 8 images entre tous les plans (image et son) : les coupes ne claquent plus.
+- Son de la série baissé (0,08 à 0,20 au lieu de 0,15 à 0,40) et divisé par 2,5 pendant que Lucie parle.
