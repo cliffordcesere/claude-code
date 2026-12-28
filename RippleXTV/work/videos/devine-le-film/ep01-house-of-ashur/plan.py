@@ -37,7 +37,7 @@ props = {
     "plans": plans,
     "sousTitres": cal["sousTitres"], "visemes": cal["visemes"], "accents": cal["accents"], "niveaux": cal["niveaux"], "passages": cal["passages"],
     "etiquettes": [
-        {"debut": 0.0, "fin": 3.2, "texte": "Les vrais fans trouvent au premier indice.", "style": "accroche"},
+        {"debut": 0.0, "fin": 3.2, "texte": "Les vrais fans trouvent\nau premier indice.", "style": "accroche"},
         {"debut": 6.35, "fin": 10.25, "texte": "Indice 1", "style": "indice"},
         {"debut": 10.35, "fin": 14.25, "texte": "Indice 2", "style": "indice"},
         {"debut": 14.35, "fin": 18.25, "texte": "Indice 3", "style": "indice"},

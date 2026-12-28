@@ -41,3 +41,8 @@ Trois indices. Lucie te met au défi de trouver la série avant le troisième.
 - Accroche écrite ajoutée (0–3,2 s, petit texte en haut) : « Les vrais fans trouvent au premier indice. »
 - Fondus enchaînés de 8 images entre tous les plans (image et son) : les coupes ne claquent plus.
 - Son de la série baissé (0,08 à 0,20 au lieu de 0,15 à 0,40) et divisé par 2,5 pendant que Lucie parle.
+
+## v03 (28.12.2026) — retours du propriétaire
+- Accroche au style de la marque (Inter 54 px, deux lignes, la seconde en cyan, en haut à 300 px), plus de pastille.
+- Bouche : elle bougeait avant la parole sur les souffles et rires des balises ([laughs] avant « Alors » : 23,2 s → 23,6 s).
+  Elle ne s'ouvre plus que pendant les mots datés par Whisper (stt-voix-montee.json, 5e argument de voix-locale.py).

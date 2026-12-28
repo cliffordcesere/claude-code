@@ -1,5 +1,5 @@
 """Calage d'une voix off sans API (remplace l'alignement ElevenLabs, bloqué depuis le 20.12.2026).
-Usage : python3 -I scripts/voix-locale.py voix.mp3 morceaux.json sortie.json [pause_min]
+Usage : python3 -I scripts/voix-locale.py voix.mp3 morceaux.json sortie.json [pause_min] [whisper.json]
 - morceaux.json : liste des morceaux de phrase dans l'ordre, un par passage parlé (séparés par une pause dans l'audio).
 - Détection des passages : silence sous -38 dBFS pendant au moins 0,18 s. Le script s'arrête si leur nombre diffère de celui des morceaux.
 - Sortie : sousTitres (une ligne, 6 mots et 30 caractères au plus), visemes (mêmes classes que visemes.py),
@@ -137,6 +137,15 @@ nv = np.array([db(x[i:i + fen]) for i in range(0, len(x), fen)])
 haut = np.percentile(nv[nv > SEUIL], 95)
 niveaux = np.clip((nv + 40) / (haut + 40), 0, 1)
 niveaux = np.convolve(niveaux, [0.25, 0.5, 0.25], mode="same")
+# 5e argument facultatif : la transcription Whisper de cette voix (transcrire.py). La bouche ne s'ouvre alors que pendant les mots :
+# les souffles, soupirs et rires ajoutés par les balises d'ElevenLabs ([sighs], [laughs]…) ne la font plus bouger avant la parole.
+if len(sys.argv) > 5:
+    mots = [w for seg in json.load(open(sys.argv[5], encoding="utf-8"))["segments"] for w in seg["mots"]]
+    t_img = np.arange(len(niveaux)) / FPS
+    dans = np.zeros(len(niveaux), bool)
+    for w in mots:
+        dans |= (t_img >= w["debut"] - 0.04) & (t_img <= w["fin"] + 0.04)
+    niveaux = np.where(dans, niveaux, 0.0)
 # Syllabes appuyées : la voix monte nettement (de +0,4 en 0,2 s) au-dessus de 0,6 ; au moins 0,6 s entre deux.
 accents, dern = [], -100
 for i in range(6, len(niveaux)):

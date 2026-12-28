@@ -220,10 +220,13 @@ export const LucieCritique: React.FC<LucieProps> = (p) => {
               <div style={{font: '600 44px/1 Inter', padding: '16px 34px', borderRadius: 999, border: `2px solid ${C.cyan}`, background: 'rgba(8,9,12,.55)', textShadow: 'none'}}>{et.texte}</div>
             </div>
           );
-        if (et.style === 'accroche')   // petit texte de curiosité en haut, à la manière d'un texte TikTok (leçon de la vidéo à 2,6 M)
+        if (et.style === 'accroche')   // même accroche que les autres vidéos : Inter, deux lignes, la dernière en cyan (« \n » sépare les lignes)
           return (
-            <div key={i} style={{...base, top: 250}}>
-              <div style={{font: '600 38px/1.2 Inter', padding: '12px 26px', borderRadius: 14, background: 'rgba(240,242,245,.94)', color: C.abyss, textShadow: 'none', textAlign: 'center'}}>{fr(et.texte)}</div>
+            <div key={i} style={{position: 'absolute', left: 64, width: 900, top: 300, font: '600 54px/1.12 Inter', letterSpacing: '-.02em',
+              textShadow: ombre, opacity: interpolate(t, [et.fin - 0.3, et.fin], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+              {et.texte.split('\n').map((l, j, tout) => (
+                <div key={j} style={{color: j === tout.length - 1 ? C.cyan : C.blanc}}>{fr(l)}</div>
+              ))}
             </div>
           );
         if (et.style === 'compte')
