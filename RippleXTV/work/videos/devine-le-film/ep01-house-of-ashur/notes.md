@@ -1,0 +1,14 @@
+# Devine la série, épisode 1 : Spartacus: House of Ashur (28.12.2026)
+
+Source : bande-annonce du propriétaire (Drive 1gXO-qj5qADTuJvVHfEgHu5we7eaFO0mJ), anglais (pas de version française),
+1920 × 1080, 118 s.
+
+**Attention : logo « SPARTACUS HOUSE OF ASHUR | STARZ » incrusté en haut à droite sur presque tous les plans.** Il donnerait la
+réponse : la bande vidéo sera agrandie d'environ 10 % vers le bas pour couper le haut de l'image. À éviter aussi : 0:19 (STARZ),
+1:16–1:26 (cartons « THIS WINTER », « NEW ERA »), 1:40 → fin (titre, STARZ).
+
+Indices retenus (du plus discret au plus évident), sans nudité ni sang :
+1. 0:02–0:04 — la maison des gladiateurs (balcon, gladiateurs alignés).
+2. 1:13–1:15 — une gladiatrice qui saute dans l'arène.
+3. 0:07 et 0:43 — gros plans du personnage le plus présent : **à confirmer par le propriétaire que c'est Ashur**.
+Réponse : le titre écrit par nous (pas le logo de la série) sur l'arène pleine (1:11–1:12), avec « Saison 2 confirmée ».
