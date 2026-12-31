@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Smartphone Solution · Bonne année 2027</title>
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond[wght].ttf);font-weight:300 700}
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-Italic[wght].ttf);font-weight:300 700;font-style:italic}
+@font-face{font-family:Jost;src:url(../../ora/fonts/Jost-Variable.ttf);font-weight:100 900}
+:root{
+  --fond:#0B0C0E;
+  --titane:linear-gradient(135deg,#7C7F84 0%,#F3F2EE 20%,#A3A6AA 38%,#ECEAE4 55%,#7A7D82 74%,#DCDAD4 100%);
+  --texte:#ECEBE7; --doux:#A9AAAE; --discret:#7D7F84;
+}
+*{box-sizing:border-box;margin:0}
+html,body{width:var(--w);height:var(--h);background:#050506;overflow:hidden}
+body{font-family:Jost,sans-serif;color:var(--texte);-webkit-font-smoothing:antialiased}
+.page{position:relative;width:var(--w);height:var(--h);
+  background:radial-gradient(ellipse 80% 55% at 50% 42%,#1D1F23 0%,#101114 45%,#060607 100%)}
+/* grain très léger */
+.page::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* cadre en titane, comme la tranche d'un téléphone */
+.cadre{position:absolute;inset:34px;border-radius:118px;padding:3px;background:var(--titane);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ombre{position:absolute;inset:37px;border-radius:115px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 140px rgba(0,0,0,.6)}
+.ilot{position:absolute;left:50%;top:var(--ilot);translate:-50% 0;height:104px;padding:0 30px 0 44px;border-radius:52px;background:#000;
+  display:flex;align-items:center;gap:26px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.6)}
+.ilot b{font:500 23px/1 Jost;letter-spacing:.32em;color:#D9D9D6;padding-left:.32em;white-space:nowrap}
+.ilot i{width:40px;height:40px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 36% 34%,#5E7FA6 0 6%,#16263A 22%,#05080D 55%,#000 70%);box-shadow:0 0 0 3px #1A1B1E,0 0 0 4.5px #3A3C40}
+.centre{position:absolute;left:0;right:0;top:var(--haut);text-align:center}
+.voeux{font:italic 400 var(--voeux)/1 Cormorant,serif;letter-spacing:.005em;
+  background:var(--titane);-webkit-background-clip:text;background-clip:text;color:transparent}
+.annee{position:relative;display:inline-flex;align-items:baseline;justify-content:center;margin-top:var(--ecart);
+  font:300 var(--annee)/.82 Cormorant,serif;font-variant-numeric:lining-nums;letter-spacing:-.015em}
+.annee span{background:var(--titane);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* le « 0 » est un objectif photo */
+.objectif{position:relative;display:inline-block;width:.6em;height:.6em;margin:0 .03em;border-radius:50%;translate:0 .005em;
+  background:conic-gradient(from 25deg,#6B6E73,#F4F4F1,#8C8F94,#E4E2DC,#5D6065,#D3D2CD,#6B6E73);
+  box-shadow:0 .02em .06em rgba(0,0,0,.8)}
+.objectif::before{content:"";position:absolute;inset:7%;border-radius:50%;background:#08090A;box-shadow:inset 0 0 0 .006em rgba(255,255,255,.12)}
+.objectif .verre{position:absolute;inset:16%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#020305 0 26%,#0B1626 40%,#132A45 52%,#060A10 68%,#000 100%);
+  box-shadow:inset 0 0 0 .012em #1E2024,inset 0 0 .05em rgba(0,0,0,.9)}
+.objectif .reflet{position:absolute;left:26%;top:23%;width:22%;height:13%;border-radius:50%;rotate:-38deg;
+  background:radial-gradient(ellipse,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.objectif .teinte{position:absolute;inset:22%;border-radius:50%;
+  background:conic-gradient(from 200deg,transparent 0 55%,rgba(120,90,200,.35) 62%,rgba(70,160,210,.35) 70%,transparent 78%);filter:blur(.006em)}
+.objectif .point{position:absolute;left:58%;top:60%;width:6%;height:6%;border-radius:50%;background:rgba(170,205,255,.75);filter:blur(.003em)}
+/* reflet horizontal derrière l'année */
+.eclat{position:absolute;left:-12%;right:-12%;top:46%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0,rgba(150,190,255,.12) 25%,rgba(205,225,255,.7) 50%,rgba(150,190,255,.12) 75%,transparent 100%);
+  box-shadow:0 0 18px 3px rgba(140,180,255,.18)}
+.halo{position:absolute;left:50%;top:46%;width:520px;height:220px;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(120,160,230,.13),transparent 65%)}
+.message{margin:var(--msg) auto 0;max-width:780px;font:300 var(--corps)/1.45 Jost;color:var(--doux)}
+.services{margin-top:var(--srv);font:500 22px/1 Jost;letter-spacing:.34em;text-transform:uppercase;color:var(--discret);padding-left:.34em}
+.services em{font-style:normal;color:#55575B;margin:0 .5em}
+.contact{position:absolute;left:110px;right:110px;bottom:var(--bas);text-align:center}
+.filet{height:1px;margin:0 auto 46px;width:62%;background:linear-gradient(90deg,transparent,rgba(220,220,215,.45),transparent)}
+.tels{display:flex;justify-content:center;align-items:center;gap:28px;font:400 var(--tel)/1 Jost;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--texte)}
+.tels .sep{width:1px;height:38px;background:#3C3E42}
+.ligne{display:inline-flex;align-items:center;gap:16px}
+.ligne svg{width:.82em;height:.82em;flex:none}
+.adresse{margin-top:28px;font:400 var(--adr)/1 Jost;letter-spacing:.04em;color:var(--doux)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="ombre"></div><div class="cadre"></div>
+  <div class="ilot"><b>SMARTPHONE SOLUTION</b><i></i></div>
+  <div class="centre">
+    <div class="voeux">Bonne année</div>
+    <div class="annee">
+      <div class="halo"></div><div class="eclat"></div>
+      <span>2</span><div class="objectif"><div class="verre"></div><div class="teinte"></div><div class="reflet"></div><div class="point"></div></div><span>27</span>
+    </div>
+    <p class="message">Merci pour votre confiance en 2026.<br>Que 2027 vous apporte santé, paix et réussite.</p>
+    <div class="services">Vente<em>·</em>Décodage<em>·</em>Réparation</div>
+  </div>
+  <div class="contact">
+    <div class="filet"></div>
+    <div class="tels">
+      <span class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="#C9C8C4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>+509 4630 2424</span>
+      <span class="sep"></span>
+      <span>+509 4343 5476</span>
+    </div>
+    <div class="adresse"><span class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="#A9AAAE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Maïs Gâté 18 #38</span></div>
+  </div>
+</div>
+<script>
+// Deux formats : ?f=carre (1080×1350, publication / WhatsApp) et ?f=story (1080×1920, statut WhatsApp / story).
+const f = new URLSearchParams(location.search).get('f') || 'carre';
+const v = f === 'story'
+  ? {w:1080,h:1920,ilot:'150px',haut:'500px',voeux:'150px',annee:'420px',ecart:'0px',msg:'90px',corps:'38px',srv:'80px',bas:'250px',tel:'42px',adr:'32px'}
+  : {w:1080,h:1350,ilot:'92px',haut:'284px',voeux:'124px',annee:'380px',ecart:'-6px',msg:'44px',corps:'33px',srv:'40px',bas:'96px',tel:'40px',adr:'30px'};
+for (const [k, x] of Object.entries(v)) document.documentElement.style.setProperty('--' + k, typeof x === 'number' ? x + 'px' : x);
+</script>
+</body>
+</html>
