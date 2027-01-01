@@ -5,23 +5,28 @@
 <title>ORA — vœux 2027</title>
 <link rel="stylesheet" href="../../templates/ora.css">
 <style>
-  /* Pilier MARQUE (charte v3.2 §5, §9) : tout centré, logo centré autorisé.
+  /* Pilier MARQUE (charte v3.2 §5, §9) : tout centré.
      Idée : un compteur. Le dernier chiffre vient de basculer : le 6 s'efface vers le haut, le 7 arrive, en cuivre.
-     Cuivre : le 7 (trait fin) et le logo, bien sous 5 %. Lumière : une seule chute douce derrière l'année (§5, dégradé de lumière).
+     Cuivre : le 7 seul, bien sous 5 %. Lumière : une seule chute douce derrière l'année (§5, dégradé de lumière),
+     avec un grain à peine visible pour éviter les marches de couleur après compression WhatsApp.
+     v03 (décision du propriétaire, 2027-01-01) : pas de logo sur ce format, le logo horizontal se lisait « OORA » ;
+     le nom ORA est écrit en tête, en texte.
      ?f=post → 1080 × 1350 · ?f=story → 1080 × 1920 (zones sûres : 250 px en haut, 320 px en bas). */
   .canvas.post  { --W: 1080; --H: 1350; }
   .canvas.story { --W: 1080; --H: 1920; }
   .lumiere { position: absolute; inset: 0;
              background: radial-gradient(ellipse 58% 34% at 50% var(--ly), rgba(250,250,250,.075) 0%, rgba(250,250,250,.02) 48%, transparent 74%); }
-  .post  { --ly: 50%; --haut: 140px; --annee-y: 505px; --bas: 130px; }
+  .grain { position: absolute; inset: 0; opacity: .05;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .post  { --ly: 50%; --haut: 140px; --annee-y: 505px; --bas: 110px; }
   .story { --ly: 47%; --haut: 320px; --annee-y: 770px; --bas: 380px; }
 
   .haut { position: absolute; left: var(--marge); right: var(--marge); top: var(--haut); text-align: center; }
-  .haut .label { margin-bottom: 26px; letter-spacing: .22em; }
+  .haut .label { margin-bottom: 26px; font-size: 30px; letter-spacing: .34em; color: var(--blanc); padding-left: .34em; }
   .haut .titre { font-size: calc(var(--W) * 0.1px); }
 
   .annee { position: absolute; left: 0; right: 0; top: var(--annee-y); display: flex; justify-content: center;
-           font-weight: 200; font-size: 330px; line-height: 1; letter-spacing: -0.03em; color: var(--blanc);
+           font-weight: 300; font-size: 330px; line-height: 1; letter-spacing: -0.03em; color: var(--blanc);
            font-variant-numeric: tabular-nums; }
   .story .annee { font-size: 350px; }
   /* La case du compteur monte au-dessus de la ligne : on y voit le 6 qui sort par le haut, en s'effaçant. */
@@ -35,29 +40,27 @@
   .story .merci { top: calc(var(--annee-y) + 410px); }
 
   .bas { position: absolute; left: var(--marge); right: var(--marge); bottom: var(--bas); text-align: center; }
-  .metiers { font-size: 25px; font-weight: 500; letter-spacing: .16em; color: var(--gris); }
+  .metiers { font-size: 28px; font-weight: 400; letter-spacing: .05em; color: var(--gris); }
   .tel { margin-top: 22px; font-size: 32px; font-weight: 500; letter-spacing: .04em; color: var(--blanc); }
   .tel span { color: var(--gris); margin: 0 18px; }
   .adresse { margin-top: 10px; font-size: 27px; font-weight: 300; color: var(--gris); }
-  .canvas .logo { left: 50%; right: auto; width: 104px; margin-left: -52px; bottom: var(--marge); }
-  .story .logo { bottom: 300px; }
 </style>
 </head>
 <body>
 <div class="canvas" id="canvas">
   <div class="lumiere"></div>
+  <div class="grain"></div>
   <div class="haut">
-    <div class="label">1er janvier</div>
+    <div class="label">ORA</div>
     <h1 class="titre">Bonne année.</h1>
   </div>
   <div class="annee" aria-label="2027">202<span class="compteur"><span class="ancien">6</span><span class="nouveau">7</span></span></div>
   <p class="merci">Merci pour votre confiance.</p>
   <div class="bas">
-    <p class="metiers">SMARTPHONES · DÉCODAGE · RÉPARATION</p>
+    <p class="metiers">Smartphones · Décodage · Réparation</p>
     <p class="tel">+509 4630 2424<span>·</span>+509 4343 5476</p>
     <p class="adresse">Maïs Gâté 18 #38 · Gérald Bataille</p>
   </div>
-  <img class="logo" src="../../logo/svg/ORA_logo_horizontal_cuivre-sur-noir.svg" alt="ORA">
 </div>
 <script>
   const f = new URLSearchParams(location.search).get('f') || 'post';

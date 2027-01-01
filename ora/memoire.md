@@ -304,6 +304,8 @@ question rhétorique sur le visuel Joker ; police serif sur le visuel « 100 % �
 
 Voir §21 de la charte. Ne pas dupliquer ici.
 
+**À reporter au §21 lors de la prochaine version (propriétaire, 2027-01-01) :** sur les petits formats de type flyer ou miniature, le logo horizontal se lit « OORA » (l'anneau passe pour un O). Sur ces formats : pas de logo ; le nom ORA est écrit en tête, en texte (micro-label blanc cassé, capitales espacées). Écart au §5 décidé par le propriétaire. Exemple : flyer vœux 2027 v03. Au passage, la ligne des métiers repasse en minuscules (les capitales sont réservées aux micro-labels de 2 mots).
+
 ## Informations manquantes — à fournir par le propriétaire
 
 Tant qu'elles manquent, placeholder obligatoire, jamais d'invention.
