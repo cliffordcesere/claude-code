@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SmartSolutions — vœux 2027</title>
+<style>
+  /* Flyer pour SmartSolutions (ami du propriétaire d'ORA, même adresse, mêmes métiers).
+     Volontairement différent d'ORA : serif classique (Cormorant Garamond), or métallisé, cadre à double filet,
+     esprit carte de vœux. Couleurs reprises de leur flyer : blanc et or sur noir.
+     ?f=story → 1080 × 1920 (statut WhatsApp : texte entre 250 px et 1600 px) · ?f=post → 1080 × 1350. */
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Variable.ttf"); font-weight: 300 700; }
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Italic-Variable.ttf"); font-weight: 300 700; font-style: italic; }
+  :root { --noir: #080808; --ivoire: #F4F0E6; --sourd: #A59E90; --or: #C9A55A;
+          --or-metal: linear-gradient(172deg, #8E6B2F 0%, #E8CD89 30%, #B88E40 52%, #F2DFA4 70%, #9A7433 100%); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--noir); }
+  .canvas { position: relative; width: 1080px; overflow: hidden; background: var(--noir); color: var(--ivoire);
+            font-family: "Cormorant", Georgia, serif; text-align: center; }
+  .story { height: 1920px; --nom: 250px; --annee: 640px; --merci: 1150px; --bas: 330px; }
+  .post  { height: 1350px; --nom: 120px; --annee: 350px; --merci: 815px; --bas: 110px; }
+
+  .lumiere { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 30% at 50% 44%, rgba(232,205,137,.10) 0%, rgba(232,205,137,.03) 45%, transparent 72%); }
+  .post .lumiere { background: radial-gradient(ellipse 62% 32% at 50% 42%, rgba(232,205,137,.10) 0%, rgba(232,205,137,.03) 45%, transparent 72%); }
+  .grain { position: absolute; inset: 0; opacity: .05;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* Cadre : double filet d'or */
+  .cadre { position: absolute; inset: 44px; border: 1.5px solid rgba(201,165,90,.75); }
+  .cadre::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(201,165,90,.35); }
+
+  .nom { position: absolute; left: 0; right: 0; top: var(--nom); }
+  .nom h2 { font-size: 66px; font-weight: 600; letter-spacing: .005em; line-height: 1; }
+  .nom h2 span { background: var(--or-metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nom p { margin-top: 22px; font-size: 21px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--sourd); padding-left: .2em; }
+
+  .voeux { position: absolute; left: 0; right: 0; top: var(--annee); }
+  .voeux .bonne { font-style: italic; font-weight: 400; font-size: 118px; line-height: 1; }
+  .voeux .annee { margin-top: -4px; font-weight: 400; font-size: 330px; line-height: .95; letter-spacing: .01em;
+                  font-variant-numeric: lining-nums; background: var(--or-metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .voeux .bonne { font-size: 104px; }
+  .post .voeux .annee { font-size: 290px; }
+
+  .filet { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 34px; width: 360px; }
+  .filet::before, .filet::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--or)); }
+  .filet::after { background: linear-gradient(90deg, var(--or), transparent); }
+  .filet i { width: 9px; height: 9px; rotate: 45deg; background: var(--or); }
+
+  .merci { position: absolute; left: 100px; right: 100px; top: var(--merci); }
+  .merci p { font-size: 46px; font-weight: 500; line-height: 1.25; }
+  .merci p + p { margin-top: 10px; font-style: italic; font-weight: 500; color: var(--or); }
+  .post .merci p { font-size: 42px; }
+
+  .bas { position: absolute; left: 0; right: 0; bottom: var(--bas); }
+  .bas .tel { font-size: 42px; font-weight: 600; letter-spacing: .03em; font-variant-numeric: lining-nums; }
+  .bas .tel span { color: var(--or); margin: 0 20px; }
+  .bas .adresse { margin-top: 10px; font-size: 32px; font-weight: 500; color: var(--sourd); font-variant-numeric: lining-nums; }
+  .post .bas .tel { font-size: 38px; }
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+  <div class="lumiere"></div>
+  <div class="grain"></div>
+  <div class="cadre"></div>
+  <div class="nom">
+    <h2>Smart<span>Solutions</span></h2>
+    <p>Smartphones · Réparation · Décodage · Accessoires</p>
+  </div>
+  <div class="voeux">
+    <div class="bonne">Bonne année</div>
+    <div class="annee">2027</div>
+  </div>
+  <div class="merci">
+    <div class="filet"><i></i></div>
+    <p>Merci pour votre confiance.</p>
+    <p>Santé, bonheur et réussite.</p>
+  </div>
+  <div class="bas">
+    <p class="tel">+509 4352 1936<span>·</span>+509 3834 3682</p>
+    <p class="adresse">Maïs Gâté 18 #38</p>
+  </div>
+</div>
+<script>
+  const f = new URLSearchParams(location.search).get('f') || 'story';
+  document.getElementById('canvas').classList.add(f);
+</script>
+</body>
+</html>
