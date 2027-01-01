@@ -23,6 +23,10 @@ La charte évolue avec la pratique : chaque ajustement est proposé, puis versio
 → Par défaut, **toute vidéo se fait en motion design** (Remotion, `ora/remotion/`), avec sa voix. Ne jamais faire dépendre une vidéo d'images à filmer ou de captures à obtenir ; ne pas lui demander de « liste de plans ». Écrans de réglages : illustrations stylisées, pas de fausses copies d'écran présentées comme exactes.
 Erreur de Claude corrigée : le 2026-12-27, script batterie livré avec une liste de 6 plans à filmer, alors que cette contrainte était connue.
 
+## Règle des légendes (propriétaire, 2027-01-01)
+
+**La légende n'a pas le droit de répéter ce que la vidéo ou le visuel dit déjà.** Elle apporte autre chose : le contexte, la promesse ORA, un détail vrai, ou le mot que les gens cherchent quand il est exact. Erreur de Claude corrigée : légende des vœux 2027 « Bonne année. Merci pour votre confiance. », identique au texte à l'écran.
+
 ## Décision : la voix d'ORA (propriétaire, 2026-11-06)
 
 **Toutes les voix off sont la voix du propriétaire. Jamais de voix IA.** Raison : compte sans visage (faceless) ; la voix est le seul élément humain qui construit la confiance. Si la voix n'est pas disponible, on attend plutôt que de publier avec une voix IA.
